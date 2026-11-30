@@ -33,6 +33,8 @@
     "/stake-2611/*",
     "/stake-2611",
     "/zarobitok",
-    "/zarobitok/*"
+    "/zarobitok/*",
+    "/advent",
+    "/advent/*"
   ]
 }

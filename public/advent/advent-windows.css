@@ -1,0 +1,478 @@
+/* =====================================================================
+   AI-АДВЕНТ HOLYSTUDIO · віконця адвент-календаря
+   Стиль «Оксамитове Різдво»: оксамитові подарунки в стрічках і будиночки
+   з піксельними бантами, дахами, замками й вінками.
+
+   Адаптив: 3 колонки (телефон) → 4 (планшет, від 560px) → 6 (компʼютер, від 900px).
+   24 віконця завжди складаються в рівний прямокутник, 25-те — на всю ширину.
+   Усе всередині віконця масштабується від його ширини (container queries, cqi),
+   тож на будь-якому екрані пропорції однакові.
+   ===================================================================== */
+
+@font-face{font-family:'Unbounded';font-weight:600;font-display:swap;src:url(/advent/assets/fonts/unbounded-cyrillic-600-normal.woff2) format('woff2');unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:'Unbounded';font-weight:600;font-display:swap;src:url(/advent/assets/fonts/unbounded-latin-600-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+2074,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Unbounded';font-weight:700;font-display:swap;src:url(/advent/assets/fonts/unbounded-cyrillic-700-normal.woff2) format('woff2');unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:'Unbounded';font-weight:700;font-display:swap;src:url(/advent/assets/fonts/unbounded-latin-700-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+2074,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Unbounded';font-weight:800;font-display:swap;src:url(/advent/assets/fonts/unbounded-cyrillic-800-normal.woff2) format('woff2');unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:'Unbounded';font-weight:800;font-display:swap;src:url(/advent/assets/fonts/unbounded-latin-800-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+2074,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+
+/* ---------------- сітка ---------------- */
+.aw-grid{
+  --aw-ink:#2a0c12;
+  --aw-cream:#f7eedb;
+  --aw-gold:#e6c37a;
+  --aw-crimson:#b81d2c;
+  --aw-gap:clamp(10px,2.2vw,24px);
+  --aw-row-gap:clamp(22px,3.6vw,40px);
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:var(--aw-row-gap) var(--aw-gap);
+  width:100%;
+  max-width:1200px;
+  margin:0 auto;
+  padding:10px 0 calc(var(--aw-row-gap) * .7);
+  overflow:clip;                 /* промені «сьогоднішнього» віконця не дають горизонтальний скрол */
+  font-family:'Unbounded',system-ui,sans-serif;
+}
+@supports not (overflow:clip){ .aw-grid{overflow:hidden} }
+@media (min-width:560px){ .aw-grid{grid-template-columns:repeat(4,minmax(0,1fr))} }
+@media (min-width:900px){ .aw-grid{grid-template-columns:repeat(6,minmax(0,1fr))} }
+
+/* ---------------- віконце ---------------- */
+.aw{
+  container:aw / inline-size;
+  position:relative;
+  display:block;
+  width:100%;
+  aspect-ratio:4/5;
+  margin:0; padding:0; border:0;
+  background:none; color:inherit; font:inherit; text-align:center;
+  cursor:pointer;
+  -webkit-tap-highlight-color:transparent;
+  touch-action:manipulation;
+  outline:none;
+  isolation:isolate;
+}
+.aw.is-locked{cursor:default}
+.aw-art{
+  container:awart / inline-size;
+  position:absolute; inset:0;
+  z-index:1;
+  filter:drop-shadow(0 1.8cqi 1.6cqi rgba(24,0,6,.55));
+  transition:transform .3s cubic-bezier(.3,1.4,.5,1), filter .3s;
+}
+.aw-art > *{position:absolute; display:block}
+@media (hover:hover){
+  .aw:not(.is-locked):hover .aw-art{transform:translateY(-2.4cqi)}
+}
+.aw:focus-visible .aw-art{outline:max(2px,.9cqi) dashed #ffe3a3; outline-offset:max(4px,2cqi); border-radius:2cqi}
+
+/* кольори коробки / фасаду */
+.aw[data-color=red]  {--c1:#e2495b;--c2:#b81d2c;--c3:#7d0f1c;--pat:rgba(255,236,190,.2); --snow:url(/advent/assets/img/snow-light.png)}
+.aw[data-color=wine] {--c1:#9e2536;--c2:#6e0f1a;--c3:#3c0a10;--pat:rgba(255,226,170,.16);--snow:url(/advent/assets/img/snow-light.png)}
+.aw[data-color=green]{--c1:#3f8a60;--c2:#1f5c3d;--c3:#0e2a1c;--pat:rgba(255,236,190,.17);--snow:url(/advent/assets/img/snow-light.png)}
+.aw[data-color=cream]{--c1:#fffbf2;--c2:#f3e6cc;--c3:#d6c29c;--pat:rgba(184,29,44,.17); --snow:url(/advent/assets/img/snow-dark.png)}
+.aw[data-color=gold] {--c1:#fdecc0;--c2:#edcd86;--c3:#c29a50;--pat:rgba(125,15,28,.17); --snow:url(/advent/assets/img/snow-dark.png)}
+/* кольори стрічки / даху й дверей */
+.aw[data-accent=red]  {--a1:#f2596c;--a2:#c8283a;--a3:#7d0f1c}
+.aw[data-accent=wine] {--a1:#a8283a;--a2:#7a1220;--a3:#3c0a10}
+.aw[data-accent=green]{--a1:#55a275;--a2:#24684a;--a3:#0e2a1c}
+.aw[data-accent=cream]{--a1:#ffffff;--a2:#f5e9d2;--a3:#bfa77c}
+.aw[data-accent=gold] {--a1:#fff2c9;--a2:#e6c37a;--a3:#a9823c}
+
+/* оксамит: колір + фотофактура оксамиту + візерунок обгортки */
+.aw-body,.aw-lid,.aw-facade{
+  background-color:var(--c2);
+  background-image:var(--aw-pattern,linear-gradient(transparent,transparent)),
+                   url(/advent/assets/img/velvet-texture.jpg),
+                   linear-gradient(165deg,var(--c1) 0%,var(--c2) 48%,var(--c3) 100%);
+  background-size:var(--aw-pattern-size,auto),cover,auto;
+  background-position:center,center,center;
+  background-blend-mode:normal,soft-light,normal;
+  image-rendering:auto;
+}
+.aw[data-pattern=dots]    .aw-body,.aw[data-pattern=dots]    .aw-lid{--aw-pattern:radial-gradient(circle,var(--pat) 0 21%,transparent 23%);--aw-pattern-size:8.5cqi 8.5cqi}
+.aw[data-pattern=stripes] .aw-body,.aw[data-pattern=stripes] .aw-lid{--aw-pattern:repeating-linear-gradient(135deg,var(--pat) 0 2.6cqi,transparent 2.6cqi 6.4cqi)}
+.aw[data-pattern=check]   .aw-body,.aw[data-pattern=check]   .aw-lid{--aw-pattern:conic-gradient(var(--pat) 25%,transparent 0 50%,var(--pat) 0 75%,transparent 0);--aw-pattern-size:9cqi 9cqi}
+.aw[data-pattern=snow]    .aw-body,.aw[data-pattern=snow]    .aw-lid{--aw-pattern:var(--snow);--aw-pattern-size:18cqi 18cqi}
+.aw[data-pattern=snow] .aw-body,.aw[data-pattern=snow] .aw-lid{image-rendering:pixelated}
+
+/* =====================================================================
+   ПОДАРУНОК
+   ===================================================================== */
+.aw--box .aw-lid{
+  left:3%; right:3%; top:21.5%; height:13.5%;
+  z-index:4;
+  border-radius:1.4cqi;
+  box-shadow:inset 0 -1cqi 0 rgba(0,0,0,.2), inset 0 .8cqi 0 rgba(255,255,255,.16), 0 0 0 .8cqi var(--aw-ink), 0 1.4cqi 0 .8cqi rgba(30,0,8,.32);
+  transform-origin:12% 100%;
+  transition:transform .65s cubic-bezier(.3,1.5,.5,1);
+}
+.aw--box .aw-body{
+  left:7%; right:7%; top:34%; bottom:2.5%;
+  z-index:3;
+  overflow:visible;
+  border-radius:0 0 1.4cqi 1.4cqi;
+  box-shadow:inset 0 -2.4cqi 3cqi rgba(0,0,0,.22), inset 0 2.4cqi 1.6cqi rgba(0,0,0,.3), 0 0 0 .8cqi var(--aw-ink);
+}
+.aw-rib{position:absolute; display:block; transition:transform .45s ease-in, opacity .3s}
+.aw-rib-v{
+  left:50%; top:0; bottom:0; width:17%;
+  transform:translateX(-50%);
+  transform-origin:50% 0;
+  background:linear-gradient(90deg,var(--a3) 0 9%,var(--a2) 9% 36%,var(--a1) 36% 52%,var(--a2) 52% 91%,var(--a3) 91%);
+  box-shadow:0 0 1.4cqi rgba(0,0,0,.25);
+}
+.aw-lid .aw-rib-v{width:15.6%}
+.aw-rib-h{
+  left:0; right:0; top:44%; height:15%;
+  transform-origin:50% 50%;
+  background:linear-gradient(180deg,var(--a3) 0 9%,var(--a2) 9% 36%,var(--a1) 36% 52%,var(--a2) 52% 91%,var(--a3) 91%);
+  box-shadow:0 0 1.4cqi rgba(0,0,0,.25);
+}
+.aw-bow{
+  left:50%; top:1.2%; width:58%; height:auto; aspect-ratio:19/12;
+  z-index:6;
+  transform:translateX(-50%);
+  transform-origin:50% 65%;
+  overflow:visible;
+  filter:drop-shadow(0 .8cqi 0 rgba(30,0,8,.35));
+  transition:transform .55s cubic-bezier(.2,.8,.3,1), opacity .4s .1s;
+}
+.aw-glow{
+  left:0; right:0; top:0; height:55%;
+  background:radial-gradient(ellipse at 50% 0,rgba(255,240,196,.98) 0,rgba(255,206,120,.7) 30%,rgba(255,180,90,0) 72%);
+  opacity:0;
+  transition:opacity .5s .2s;
+}
+.aw-beam{
+  left:-6%; right:-6%; top:-6%; height:46%;
+  z-index:2;
+  background:
+    repeating-conic-gradient(from -60deg at 50% 100%,rgba(255,236,180,.75) 0 5deg,rgba(255,236,180,0) 5deg 15deg),
+    radial-gradient(ellipse at 50% 100%,rgba(255,244,210,1) 0,rgba(255,214,130,.6) 30%,rgba(255,200,110,0) 66%);
+  -webkit-mask:radial-gradient(ellipse 50% 100% at 50% 100%,#000 30%,transparent 100%);
+          mask:radial-gradient(ellipse 50% 100% at 50% 100%,#000 30%,transparent 100%);
+  opacity:0;
+  transition:opacity .5s .25s;
+}
+
+/* ярлик з номером */
+.aw-tag{
+  left:50%; top:66%;
+  z-index:7;
+  min-width:54%;
+  transform:translate(-50%,-50%);
+  display:flex !important; flex-direction:column; align-items:center; gap:1.2cqi;
+  padding:3cqi 3.2cqi 2.8cqi;
+  background:var(--aw-cream);
+  color:var(--aw-ink);
+  border:.9cqi solid var(--aw-ink);
+  border-radius:2.6cqi;
+  box-shadow:0 1.2cqi 0 rgba(30,0,8,.38);
+  transition:transform .4s cubic-bezier(.3,1.4,.5,1);
+}
+.aw--box .aw-tag::before{                 /* кільце, яким ярлик привʼязаний до стрічки */
+  content:''; position:absolute; left:50%; top:-3.6cqi;
+  width:4.4cqi; height:4.4cqi; border-radius:50%;
+  transform:translateX(-50%);
+  background:var(--a2);
+  border:.9cqi solid var(--aw-ink);
+}
+.aw-num{
+  display:block;
+  font-weight:800; font-size:20cqi; line-height:.86; letter-spacing:-.03em;
+  color:var(--aw-crimson);
+  font-variant-numeric:tabular-nums;
+}
+.aw-date{display:block; font-weight:600; font-size:6.2cqi; line-height:1.1; white-space:nowrap; text-transform:lowercase}
+.aw-label{display:none}
+
+/* =====================================================================
+   БУДИНОЧОК
+   ===================================================================== */
+.aw-roof{
+  left:0; top:.8%; width:100%; height:auto; aspect-ratio:22/13;
+  z-index:5;
+  overflow:visible;
+  filter:drop-shadow(0 .9cqi 0 rgba(30,0,8,.35));
+}
+.aw--house .aw-facade{
+  left:9%; right:9%; top:37%; bottom:2.5%;
+  z-index:3;
+  border-radius:0 0 1.2cqi 1.2cqi;
+  box-shadow:inset 0 -2.4cqi 3cqi rgba(0,0,0,.2), inset 0 3cqi 2cqi rgba(0,0,0,.25), 0 0 0 .8cqi var(--aw-ink);
+}
+.aw--house .aw-tag{top:48%; transform:translateX(-50%); min-width:52%; padding:2.4cqi 3cqi 2.2cqi; gap:1cqi}
+.aw--house .aw-num{font-size:16.5cqi}
+.aw--house .aw-date{font-size:5.6cqi}
+
+.aw-win{
+  position:absolute; display:block;
+  bottom:12%; width:19%; aspect-ratio:1;
+  background:
+    linear-gradient(var(--c3),var(--c3)) center/14% 100% no-repeat,
+    linear-gradient(var(--c3),var(--c3)) center/100% 14% no-repeat,
+    radial-gradient(circle at 38% 36%,#fff4cf 0,#f5c870 55%,#d99540 100%);
+  box-shadow:0 0 0 1.1cqi var(--c3), 0 0 4cqi rgba(255,200,110,.6);
+}
+.aw-win-l{left:9%}
+.aw-win-r{right:9%}
+.aw-doorway{
+  position:absolute; display:block;
+  left:50%; bottom:0; width:30%; aspect-ratio:8/10;
+  transform:translateX(-50%);
+  perspective:60cqi;
+}
+.aw-doorway-svg{position:absolute; inset:0; width:100%; height:100%}
+.aw-doorgift{
+  position:absolute; left:50%; bottom:13%; width:62%;
+  transform:translateX(-50%);
+  image-rendering:pixelated;
+}
+.aw-door{
+  position:absolute; display:block;
+  left:12.5%; top:10%; width:75%; height:80%;
+  transform-origin:0 50%;
+  transition:transform .7s cubic-bezier(.3,1.2,.5,1);
+}
+.aw-door-svg{position:absolute; inset:0; width:100%; height:100%}
+.aw-wreath{position:absolute; left:50%; top:12%; width:66%; height:auto; aspect-ratio:7/8; transform:translateX(-50%)}
+
+/* =====================================================================
+   ЗАМОК · ПРОМЕНІ · ІСКРИ · ПЛАШКА «СЬОГОДНІ»
+   ===================================================================== */
+.aw-lock{
+  position:absolute; z-index:8; display:none;
+  width:12%; height:auto; aspect-ratio:8/9;
+  right:5%; top:23.5%;
+  filter:drop-shadow(0 .7cqi 0 rgba(20,0,6,.45));
+}
+.aw--house .aw-lock{right:auto; top:auto; left:45%; width:10%; bottom:6.5%}
+.is-locked .aw-lock{display:block}
+.is-locked .aw-art{filter:drop-shadow(0 1.8cqi 1.6cqi rgba(24,0,6,.55)) saturate(.82) brightness(.86)}
+
+.aw-rays{
+  position:absolute; z-index:0; display:block;
+  left:50%; top:50%; width:150%; aspect-ratio:1;
+  transform:translate(-50%,-50%);
+  background:repeating-conic-gradient(from 0deg,rgba(255,226,160,.42) 0 6deg,rgba(255,226,160,0) 6deg 20deg);
+  -webkit-mask:radial-gradient(circle,#000 0 18%,transparent 66%);
+          mask:radial-gradient(circle,#000 0 18%,transparent 66%);
+  opacity:0;
+  pointer-events:none;
+  transition:opacity .4s;
+}
+.is-today .aw-rays{opacity:1; animation:aw-spin 30s linear infinite}
+
+.aw-sparks{inset:0; z-index:9; pointer-events:none}
+.aw-sparks i{position:absolute; width:9%; opacity:0}
+.aw-sparks i:nth-child(1){left:4%;  top:14%}
+.aw-sparks i:nth-child(2){right:2%; top:40%; width:7%}
+.aw-sparks i:nth-child(3){left:10%; top:58%; width:6%}
+.aw-spark{display:block; width:100%; height:auto; aspect-ratio:1}
+.is-today .aw-sparks i{animation:aw-twinkle 2.2s ease-in-out infinite}
+.is-today .aw-sparks i:nth-child(2){animation-delay:.7s}
+.is-today .aw-sparks i:nth-child(3){animation-delay:1.4s}
+
+.aw-chip{
+  position:absolute; z-index:10; display:none;
+  left:50%; bottom:0;
+  transform:translate(-50%,55%);
+  padding:max(5px,2.3cqi) max(9px,3.8cqi);
+  border-radius:999px;
+  background:var(--aw-gold); color:var(--aw-ink);
+  font-weight:800; font-size:max(9px,6.2cqi); line-height:1; letter-spacing:.02em;
+  white-space:nowrap;
+  box-shadow:0 0 0 max(2px,.8cqi) var(--aw-ink), 0 max(3px,1.2cqi) 0 max(2px,.8cqi) rgba(24,0,6,.45);
+  font-variant-numeric:tabular-nums;
+}
+.is-today .aw-chip,.is-next .aw-chip{display:block}
+.is-next .aw-chip{background:var(--aw-cream)}
+.aw-chip:empty{display:none !important}
+@container aw (max-width:120px){ .aw-chip-pre{display:none} }
+
+/* =====================================================================
+   СТАНИ
+   ===================================================================== */
+/* сьогодні: світиться, бант погойдується */
+.is-today{z-index:2}
+.is-today .aw-art{
+  filter:drop-shadow(0 0 1.4cqi rgba(255,224,150,.95)) drop-shadow(0 0 5cqi rgba(255,190,90,.55));
+  animation:aw-bob 2.6s ease-in-out infinite;
+}
+.is-today .aw-bow{animation:aw-wiggle 2.6s ease-in-out infinite}
+.is-today .aw-win{animation:aw-flicker 2.6s ease-in-out infinite}
+
+/* відкривається: бант злітає, стрічки сповзають, кришка піднімається / двері відчиняються */
+.is-opening .aw-bow,.is-opened .aw-bow{transform:translate(-50%,-45%) scale(1.2) rotate(-10deg); opacity:0; animation:none}
+.is-opening .aw-rib-v,.is-opened .aw-rib-v{transform:translateX(-50%) scaleY(0)}
+.is-opening .aw-rib-h,.is-opened .aw-rib-h{transform:scaleX(0)}
+.is-opening .aw-lid,.is-opened .aw-lid{transform:translate(3%,-46%) rotate(-11deg)}
+.is-opening .aw-glow,.is-opened .aw-glow,
+.is-opening .aw-beam,.is-opened .aw-beam{opacity:1}
+.is-opening .aw-door,.is-opened .aw-door{transform:rotateY(-72deg)}
+.is-opening .aw-art{animation:aw-pop .95s ease-out}
+.is-opening .aw-rays{opacity:1; animation:aw-spin 6s linear infinite}
+.is-opening .aw-sparks i{animation:aw-burst .9s ease-out forwards}
+.is-opening .aw-sparks i:nth-child(2){animation-delay:.1s}
+.is-opening .aw-sparks i:nth-child(3){animation-delay:.2s}
+.is-opening .aw-lock,.is-opened .aw-lock{display:none}
+
+/* відкрите: кришка лежить відкрита, всередині світло */
+.is-opened .aw-tag{transform:translate(-50%,-50%)}
+.aw--house.is-opened .aw-tag{transform:translateX(-50%)}
+
+/* закрите: трясеться при натисканні */
+.is-shake .aw-art,.is-shake .aw-lock{animation:aw-shake .45s ease}
+
+/* =====================================================================
+   25 · ВЕЛИКИЙ ПОДАРУНОК НА ВСЮ ШИРИНУ
+   ===================================================================== */
+.aw--finale{grid-column:1 / -1; aspect-ratio:2/1; margin-top:calc(var(--aw-row-gap) * .2)}
+@media (min-width:560px){ .aw--finale{aspect-ratio:5/2} }
+@media (min-width:900px){ .aw--finale{aspect-ratio:3/1} }
+.aw--finale .aw-art{left:50%; right:auto; width:auto; height:100%; aspect-ratio:1.55/1; transform:translateX(-50%)}
+@media (hover:hover){ .aw--finale:not(.is-locked):hover .aw-art{transform:translate(-50%,-1.6cqi)} }
+.aw--finale .aw-lid{left:5%; right:5%; top:26%; height:15%}
+.aw--finale .aw-body{left:9%; right:9%; top:39.5%; bottom:3%}
+.aw--finale .aw-rib-v{width:12%}
+.aw--finale .aw-lid .aw-rib-v{width:11.2%}
+.aw--finale .aw-rib-h{top:41%; height:17%}
+.aw--finale .aw-bow{width:40%; top:.4%}
+.aw--finale .aw-beam{top:6%; height:34%}
+.aw--finale .aw-tag{top:69%; min-width:42%; padding:2.2cqi 3cqi 2cqi; gap:.8cqi}
+.aw--finale .aw-num{font-size:12.5cqi}
+.aw--finale .aw-label{display:block; font-weight:800; font-size:4.6cqi; line-height:1; letter-spacing:.04em; text-transform:uppercase; color:var(--aw-ink)}
+.aw--finale .aw-date{font-size:2.9cqi; text-transform:none}
+.aw--finale .aw-date::first-letter{text-transform:lowercase}
+.aw--finale .aw-lock{width:auto; height:12%; right:auto; left:50%; top:27.5%; transform:translateX(-50%)}
+.aw--finale .aw-sparks i:nth-child(1){left:12%; top:18%; width:5%}
+.aw--finale .aw-sparks i:nth-child(2){right:10%; top:34%; width:4%}
+.aw--finale .aw-sparks i:nth-child(3){left:6%; top:62%; width:3.5%}
+.aw--finale .aw-rays{width:min(130%,90cqi)}
+.aw--finale .aw-chip{font-size:max(10px,2.2cqi); padding:max(6px,1.1cqi) max(12px,2cqi)}
+.aw-pile{position:absolute; display:none; image-rendering:pixelated; height:auto; z-index:2}
+@container aw (min-width:620px){
+  .aw-pile{display:block}
+  .aw-pile-l {left:-30%; bottom:3%; width:20%}
+  .aw-pile-l2{left:-20%; bottom:24%; width:14%}
+  .aw-pile-r {right:-30%; bottom:3%; width:20%}
+  .aw-pile-r2{right:-19%; bottom:24%; width:13%}
+}
+
+/* =====================================================================
+   МАЛЕНЬКІ ВІКОНЦЯ (телефон): ховаємо дрібниці, щоб не було тісно
+   ===================================================================== */
+@container aw (max-width:132px){
+  .aw-date{display:none}
+  .aw-tag{padding:2.6cqi 3cqi 2.4cqi}
+  .aw-num{font-size:23cqi}
+  .aw--house .aw-num{font-size:19cqi}
+  .aw-win{width:17%; bottom:14%}
+}
+
+/* =====================================================================
+   ПІДКАЗКА ДЛЯ ЗАКРИТОГО ВІКОНЦЯ
+   ===================================================================== */
+.aw-toast{
+  position:fixed; left:50%; bottom:max(18px,env(safe-area-inset-bottom));
+  z-index:1000;
+  max-width:min(92vw,460px);
+  padding:14px 22px;
+  transform:translate(-50%,calc(100% + 40px));
+  background:#f7eedb; color:#2a0c12;
+  font:700 14px/1.4 'Unbounded',system-ui,sans-serif;
+  text-align:center;
+  border-radius:16px;
+  box-shadow:0 0 0 3px #2a0c12, 0 12px 30px rgba(0,0,0,.45);
+  transition:transform .4s cubic-bezier(.2,1.3,.4,1);
+  pointer-events:none;
+}
+.aw-toast.is-on{transform:translate(-50%,0)}
+
+/* =====================================================================
+   ВІКНО ПОДАРУНКА (вбудоване; можна замінити своєю сторінкою подарунка)
+   ===================================================================== */
+.aw-modal{
+  width:min(92vw,500px); max-width:none; max-height:none;
+  margin:auto; padding:0; border:0;
+  background:transparent; color:#2a0c12;
+  overflow:visible;
+}
+.aw-modal::backdrop{background:rgba(28,4,10,.74); -webkit-backdrop-filter:blur(4px); backdrop-filter:blur(4px)}
+.aw-modal[open]{animation:aw-modal-in .45s cubic-bezier(.2,1.3,.4,1)}
+.aw-modal-card{
+  position:relative;
+  margin-top:52px;
+  padding:64px clamp(20px,6vw,36px) 28px;
+  background:#f7eedb;
+  border-radius:24px;
+  text-align:center;
+  font-family:'Unbounded',system-ui,sans-serif;
+  box-shadow:0 0 0 4px #2a0c12, 0 0 0 10px #e6c37a, 0 0 0 13px #2a0c12, 0 28px 70px rgba(0,0,0,.55);
+}
+.aw-modal-num{
+  position:absolute; left:50%; top:-48px;
+  width:96px; height:96px;
+  transform:translateX(-50%);
+  display:grid; place-items:center;
+  border-radius:18px;
+  background:linear-gradient(165deg,#9e2536,#6e0f1a 50%,#3c0a10);
+  box-shadow:0 0 0 4px #e6c37a, 0 0 0 7px #2a0c12, 0 0 34px rgba(255,210,120,.65);
+}
+.aw-modal-num span{
+  font-weight:800; font-size:44px; line-height:1; letter-spacing:-.03em;
+  background:linear-gradient(180deg,#fff2c9 0%,#e6c37a 42%,#b08a43 56%,#fff2c9 70%,#e0bd6f 100%);
+  -webkit-background-clip:text; background-clip:text;
+  color:transparent;
+}
+.aw-modal-date{margin:0 0 12px; font-weight:700; font-size:13px; letter-spacing:.14em; color:#b81d2c}
+.aw-modal-title{margin:0 0 14px; font-weight:800; font-size:clamp(18px,4.6vw,24px); line-height:1.18; letter-spacing:-.01em}
+.aw-modal-text{margin:0 auto 24px; max-width:34ch; font-weight:500; font-size:15px; line-height:1.55}
+.aw-btn{
+  display:inline-block; width:100%; max-width:340px;
+  padding:17px 22px;
+  border-radius:16px;
+  background:#e6c37a; color:#2a0c12;
+  font-weight:800; font-size:15px; letter-spacing:.02em; text-decoration:none;
+  box-shadow:0 0 0 3px #2a0c12, 0 5px 0 3px #2a0c12;
+  transition:transform .15s, box-shadow .15s;
+  cursor:pointer;
+}
+.aw-btn:hover{transform:translateY(-2px); box-shadow:0 0 0 3px #2a0c12, 0 7px 0 3px #2a0c12}
+.aw-btn:active{transform:translateY(3px); box-shadow:0 0 0 3px #2a0c12, 0 2px 0 3px #2a0c12}
+.aw-btn[aria-disabled=true]{opacity:.5; cursor:not-allowed; transform:none}
+.aw-modal-next{margin:18px 0 0; font-weight:600; font-size:12px; line-height:1.4; color:#6e0f1a}
+.aw-modal-next:empty{display:none}
+.aw-modal-x{
+  position:absolute; right:14px; top:14px;
+  width:40px; height:40px; padding:11px;
+  border:0; border-radius:12px;
+  background:#efe2c6;
+  cursor:pointer;
+}
+.aw-modal-x svg{display:block; width:100%; height:100%}
+.aw-modal-x:focus-visible{outline:3px solid #b81d2c; outline-offset:2px}
+
+/* =====================================================================
+   АНІМАЦІЇ
+   ===================================================================== */
+@keyframes aw-spin{to{transform:translate(-50%,-50%) rotate(360deg)}}
+@keyframes aw-bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-2.2cqi)}}
+@keyframes aw-wiggle{0%,100%{transform:translateX(-50%) rotate(0)}20%{transform:translateX(-50%) rotate(-5deg)}40%{transform:translateX(-50%) rotate(4deg)}60%{transform:translateX(-50%) rotate(0)}}
+@keyframes aw-twinkle{0%,100%{opacity:0; transform:scale(.4)}45%,55%{opacity:1; transform:scale(1)}}
+@keyframes aw-flicker{0%,100%{filter:brightness(1)}50%{filter:brightness(1.18)}}
+@keyframes aw-pop{0%{transform:scale(1)}18%{transform:scale(.95)}45%{transform:scale(1.06)}100%{transform:scale(1)}}
+@keyframes aw-burst{0%{opacity:0; transform:scale(.3)}40%{opacity:1; transform:scale(1.3)}100%{opacity:0; transform:scale(.8) translateY(-6cqi)}}
+@keyframes aw-shake{0%,100%{translate:0 0}20%{translate:-3cqi 0}40%{translate:3cqi 0}60%{translate:-2cqi 0}80%{translate:2cqi 0}}
+@keyframes aw-modal-in{from{opacity:0; transform:translateY(24px) scale(.94)}to{opacity:1; transform:none}}
+.aw--finale.is-today .aw-art{animation:aw-bob-f 2.6s ease-in-out infinite}
+.aw--finale.is-opening .aw-art{animation:none}
+@keyframes aw-bob-f{0%,100%{transform:translate(-50%,0)}50%{transform:translate(-50%,-1.4cqi)}}
+
+@media (prefers-reduced-motion:reduce){
+  .aw *,.aw{animation:none !important; transition:none !important}
+  .aw-modal[open]{animation:none}
+}
+.is-opened .aw-tag::before,.is-opening .aw-tag::before{opacity:0; transition:opacity .3s}
