@@ -6,3 +6,12 @@
 /assets/*
   Cache-Control: public, max-age=31536000, immutable
 
+
+/advent/advent-config.js
+  Cache-Control: public, max-age=0, must-revalidate
+
+/advent/
+  Cache-Control: public, max-age=0, must-revalidate
+
+/advent/index.html
+  Cache-Control: public, max-age=0, must-revalidate
