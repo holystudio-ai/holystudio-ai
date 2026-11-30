@@ -37,7 +37,7 @@ window.ADVENT_CONFIG = {
     { day: 9,  kind: 'box',   color: 'red',   accent: 'cream', pattern: 'plain',   title: "Плівкові оверлеї, переходи та ефекти для відео", text: "Готові темплейти до монтажу: цифровий шум, плівкове зерно, переходи й оверлеї — щоб додати ролику теплий вайб старого кіно.", url: "https://fex.net/ru/s/fndvckc" },
     { day: 10, kind: 'house', color: 'cream', accent: 'red',   chimney: true,      title: "Сайт-портфоліо з Claude", text: "Покрокова інструкція, як з нуля зібрати власний сайт і красиво показати свої роботи.", url: "" },
     { day: 11, kind: 'box',   color: 'red',   accent: 'gold',  pattern: 'stripes', title: "Як витримувати один стиль у генераціях", text: "Урок по Midjourney та як генерувати в одному єдиному стилі.", url: "https://youtu.be/OUZIb7qQasM" },
-    { day: 12, kind: 'house', color: 'green', accent: 'gold',                      title: "Ідеальна структура промпту для генерації із зображенням", text: "Готова формула, яку достатньо заповнити під своє завдання.", url: "" },
+    { day: 12, kind: 'house', color: 'green', accent: 'gold',                      title: "Монтаж через Claude: від сирих дублів до готового рілсу", text: "Даня показує, як Claude збирає рілс зі змінами планів і анімованими субтитрами — без DaVinci та Premiere.", url: "" },
     { day: 13, kind: 'house', color: 'gold',  accent: 'green', chimney: true,      title: "Кольорові схеми кадру", text: "Добірка кольорових рішень для кадру з готовим промптом до кожного.", url: "https://guide-color.holystudio.ai" },
     { day: 14, kind: 'box',   color: 'wine',  accent: 'gold',  pattern: 'dots',    title: "AI-артист, якого обирають: як вирізнитися серед конкурентів", text: "Ринок AI-продакшну росте разом із конкуренцією. Розбираємо, як упакувати себе, знайти клієнтів і зайняти своє місце в діджитал-сфері.", url: "https://youtu.be/syZ086gjkpk" },
     { day: 15, kind: 'house', color: 'gold',  accent: 'red',                       title: "Як перенести будь-який стиль з кіно на свою генерацію", text: "Як працювати з кольором і забрати палітру та настрій з будь-якого зображення. Готові промпти всередині.", url: "" },
@@ -53,6 +53,6 @@ window.ADVENT_CONFIG = {
 
     /* 25 — великий фінальний подарунок на всю ширину */
     { day: 25, kind: 'box',   color: 'green', accent: 'gold',  pattern: 'snow', finale: true,
-      title: 'Сюрприз', text: 'ще не розповідаємо, що всередині. відкриється на Різдво.', url: '' }
+      title: 'Ідеальна структура промпту для генерації із зображенням', text: 'Женя ділиться готовою формулою, яку достатньо заповнити під своє завдання, щоб отримати сильний результат.', url: '' }
   ]
 };
