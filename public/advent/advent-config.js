@@ -49,7 +49,7 @@ window.ADVENT_CONFIG = {
     { day: 21, kind: 'box',   color: 'red',   accent: 'gold',  pattern: 'snow',    title: "Генерації в Midjourney без обмежень", text: "Короткий гайд для тих, хто хоче генерувати у Midjourney без обмежень.", url: "" },
     { day: 22, kind: 'house', color: 'gold',  accent: 'wine',                      title: "Де шукати тренди, коли закінчились ідеї", text: "Джерела й прості способи щодня знаходити свіжі ідеї для контенту.", url: "" },
     { day: 23, kind: 'box',   color: 'red',   accent: 'cream', pattern: 'dots',    title: "Станьте Санта Клаусом", text: "Готовий промпт, який перетворить ваше фото на новорічний портрет Санти.", url: "" },
-    { day: 24, kind: 'house', color: 'green', accent: 'red',   chimney: true,      title: "Кінематографічні LUT-и", text: "Добірка кольорових профілів, які одразу змінюють настрій кадру й роблять картинку дорожчою.", url: "https://fex.net/ru/s/fndvckc" },
+    { day: 24, kind: 'house', color: 'green', accent: 'red',   chimney: true,      title: "Кінематографічні LUT-и", text: "Добірка кольорових профілів, які одразу змінюють настрій кадру й роблять картинку дорожчою.", url: "https://fex.net/ru/s/zxo4zy4" },
 
     /* 25 — великий фінальний подарунок на всю ширину */
     { day: 25, kind: 'box',   color: 'green', accent: 'gold',  pattern: 'snow', finale: true,
