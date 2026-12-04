@@ -33,9 +33,9 @@ window.ADVENT_CONFIG = {
     { day: 5,  kind: 'house', color: 'green', accent: 'red',   chimney: true,      title: "Recraft: як писати ідеальні промпти під будь-яку модель", text: "Розбираємо структуру промпту (матеріали, світло, композицію) і збираємо власну базу знань з AI-асистентом.", url: "https://youtu.be/pSdyT4yC4sg" },
     { day: 6,  kind: 'box',   color: 'wine',  accent: 'gold',  pattern: 'snow',    title: "Заміна обличчя, одягу й локації", text: "Як змінити ключові елементи кадру й зберегти реалістичність генерації.", url: "" },
     { day: 7,  kind: 'box',   color: 'green', accent: 'red',   pattern: 'check',   title: "Покроковий розбір реклами Stake", text: "Як почати заробляти на AI-контенті: розбираємо рекламу Stake крок за кроком.", url: "https://youtube.com/live/2QZl5szD1-w?feature=share" },
-    { day: 8,  kind: 'house', color: 'cream', accent: 'green',                     title: "Вірусна музика: як знайти трек, з яким ролик залетить", text: "Де шукати трендові звуки й як обрати той, що підсилить охоплення.", url: "" },
+    { day: 8,  kind: 'house', color: 'cream', accent: 'green',                     title: "Вірусна музика: як знайти трек, з яким ролик залетить", text: "Де шукати трендові звуки й як обрати той, що підсилить охоплення.", url: "https://claude.ai/artifact/4kpxjLXp3yErH9xjMQaTsL" },
     { day: 9,  kind: 'box',   color: 'red',   accent: 'cream', pattern: 'plain',   title: "Плівкові оверлеї, переходи та ефекти для відео", text: "Готові темплейти до монтажу: цифровий шум, плівкове зерно, переходи й оверлеї — щоб додати ролику теплий вайб старого кіно.", url: "https://fex.net/ru/s/fndvckc" },
-    { day: 10, kind: 'house', color: 'cream', accent: 'red',   chimney: true,      title: "Сайт-портфоліо з Claude", text: "Покрокова інструкція, як з нуля зібрати власний сайт і красиво показати свої роботи.", url: "" },
+    { day: 10, kind: 'house', color: 'cream', accent: 'red',   chimney: true,      title: "Сайт-портфоліо з Claude", text: "Покрокова інструкція, як з нуля зібрати власний сайт і красиво показати свої роботи.", url: "https://claude.ai/artifact/GxgtiSb84m3gPeKUkGNARs" },
     { day: 11, kind: 'box',   color: 'red',   accent: 'gold',  pattern: 'stripes', title: "Як витримувати один стиль у генераціях", text: "Урок по Midjourney та як генерувати в одному єдиному стилі.", url: "https://youtu.be/OUZIb7qQasM" },
     { day: 12, kind: 'house', color: 'green', accent: 'gold',                      title: "Монтаж через Claude: від сирих дублів до готового рілсу", text: "Даня показує, як Claude збирає рілс зі змінами планів і анімованими субтитрами — без DaVinci та Premiere.", url: "" },
     { day: 13, kind: 'house', color: 'gold',  accent: 'green', chimney: true,      title: "Кольорові схеми кадру", text: "Добірка кольорових рішень для кадру з готовим промптом до кожного.", url: "https://guide-color.holystudio.ai" },
@@ -47,12 +47,12 @@ window.ADVENT_CONFIG = {
     { day: 19, kind: 'box',   color: 'green', accent: 'gold',  pattern: 'plain',   title: "Каруселі з Claude: від ідеї до готових слайдів", text: "Як зібрати карусель для соцмереж, яку гортають до останнього слайда.", url: "" },
     { day: 20, kind: 'house', color: 'cream', accent: 'green', chimney: true,      title: "Як влаштований AI-ринок генерації в 2026", text: "Та як на ньому заробити від 2000$.", url: "https://youtu.be/imwA7cGkPkE" },
     { day: 21, kind: 'box',   color: 'red',   accent: 'gold',  pattern: 'snow',    title: "Генерації в Midjourney без обмежень", text: "Короткий гайд для тих, хто хоче генерувати у Midjourney без обмежень.", url: "" },
-    { day: 22, kind: 'house', color: 'gold',  accent: 'wine',                      title: "Де шукати тренди, коли закінчились ідеї", text: "Джерела й прості способи щодня знаходити свіжі ідеї для контенту.", url: "" },
+    { day: 22, kind: 'house', color: 'gold',  accent: 'wine',                      title: "Де шукати тренди, коли закінчились ідеї", text: "Джерела й прості способи щодня знаходити свіжі ідеї для контенту.", url: "https://claude.ai/artifact/VmHN6Qz6YKsDsLQtqGc6JN" },
     { day: 23, kind: 'box',   color: 'red',   accent: 'cream', pattern: 'dots',    title: "Станьте Санта Клаусом", text: "Готовий промпт, який перетворить ваше фото на новорічний портрет Санти.", url: "" },
     { day: 24, kind: 'house', color: 'green', accent: 'red',   chimney: true,      title: "Кінематографічні LUT-и", text: "Добірка кольорових профілів, які одразу змінюють настрій кадру й роблять картинку дорожчою.", url: "https://fex.net/ru/s/zxo4zy4" },
 
     /* 25 — великий фінальний подарунок на всю ширину */
     { day: 25, kind: 'box',   color: 'green', accent: 'gold',  pattern: 'snow', finale: true,
-      title: 'Ідеальна структура промпту для генерації із зображенням', text: 'Женя ділиться готовою формулою, яку достатньо заповнити під своє завдання, щоб отримати сильний результат.', url: '' }
+      title: 'Ідеальна структура промпту для генерації із зображенням', text: 'Женя ділиться готовою формулою, яку достатньо заповнити під своє завдання, щоб отримати сильний результат.', url: "https://claude.ai/artifact/5PF7e9qrQsTxdC1RcSS12L" }
   ]
 };
