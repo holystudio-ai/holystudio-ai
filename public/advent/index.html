@@ -608,7 +608,7 @@ h1 .sel{text-shadow:none;outline-offset:0}
 @media (max-width:560px){.h1b{white-space:normal}}
 
 </style>
-<link rel="stylesheet" href="/advent/advent-windows.css?v=20261206a">
+<link rel="stylesheet" href="/advent/advent-windows.css?v=20261206b">
 </head>
 <body class="lock">
 
@@ -838,8 +838,8 @@ h1 .sel{text-shadow:none;outline-offset:0}
 
 Завтра - новий подарунок. Не пропусти: **instagram.com/holystudio.ai**
 </script>
-<script src="/advent/advent-config.js?v=20261206a"></script>
-<script src="/advent/advent-windows.js?v=20261206a"></script>
+<script src="/advent/advent-config.js?v=20261206b"></script>
+<script src="/advent/advent-windows.js?v=20261206b"></script>
 <script>
 {
 /* ================= НАЛАШТУВАННЯ ================= */
@@ -1024,7 +1024,11 @@ const isPreview=n=>!isOpen(n)&&CONFIG.previewDays.includes(n);
 const canView=n=>isOpen(n)||isPreview(n);
 function currentDay(){let c=0;for(let n=1;n<=CONFIG.days;n++)if(isOpen(n))c=n;return c}
 const featured=()=>currentDay()||CONFIG.previewDays[0]||1;
-const tgOf=n=>safeUrl((GUIDES[n]||{}).tg)||safeUrl(CONFIG.channel);
+/* Єдине джерело правди — ADVENT_CONFIG.days (advent-config.js).
+   GUIDES залишається лише як запасний варіант, щоб посилання дня
+   не падало на CONFIG.channel, коли url уже заданий у конфізі. */
+const cfgDay=n=>((window.ADVENT_CONFIG||{}).days||[]).find(d=>d.day===n)||{};
+const tgOf=n=>safeUrl(cfgDay(n).url)||safeUrl((GUIDES[n]||{}).tg)||safeUrl(CONFIG.channel);
 const todayKey=()=>{const p=tzParts(Date.now());return p.year+'-'+p.month+'-'+p.day};
 function dateWidget(){const p=tzParts(Date.now());const wd=new Date(Date.UTC(+p.year,+p.month-1,+p.day)).getUTCDay();
   const mEl=$('#dwMonth');if(!mEl)return;
@@ -1387,7 +1391,10 @@ ${Array.from({length:30},(_,i)=>`<rect x="${(i*97)%800}" y="${(i*53)%260}" width
 <path d="M80 390l44-120 44 120z" fill="#171208"/><path d="M640 390l40-104 40 104z" fill="#1d170f"/></svg>`;
 function renderGift(){
   const w=$('#giftWrap');if(!w)return;
-  const n=featured(),g=GUIDES[n];
+  const n=featured(),c=cfgDay(n);
+  /* назву й опис теж беремо з ADVENT_CONFIG, щоб блок «подарунок дня»
+     не показував старий зміст після заміни днів */
+  const g=GUIDES[n]?Object.assign({},GUIDES[n],c.title?{title:c.title}:{},c.text?{lead:c.text}:{}):null;
   if(!g){w.innerHTML=`<span class="dbadge">День ${pad(n)} · ${dateOf(n)}</span><h2>Подарунок уже в Telegram</h2><div class="tgcta"><a class="btn" href="${esc(tgOf(n))}" target="_blank" rel="noopener">${IC.tg}Забрати в Telegram</a></div>`;return}
   const mdText=g.md?($('#'+g.md.el)||{}).textContent||'':'';
   const kb=Math.max(1,Math.round(new Blob([mdText]).size/1024));
