@@ -12,3 +12,9 @@
 
 /advent/*
   Cache-Control: public, max-age=0, must-revalidate
+
+/advent-2027
+  Cache-Control: public, max-age=0, must-revalidate
+
+/advent-2027/*
+  Cache-Control: public, max-age=0, must-revalidate
