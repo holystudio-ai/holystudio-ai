@@ -48,7 +48,7 @@ window.ADVENT_CONFIG = {
     { day: 20, kind: 'house', color: 'cream', accent: 'green', chimney: true,      title: "Як влаштований AI-ринок генерації в 2026", text: "Та як на ньому заробити від 2000$.", url: "https://youtu.be/imwA7cGkPkE" },
     { day: 21, kind: 'box',   color: 'red',   accent: 'gold',  pattern: 'snow',    title: "Генерації в Midjourney без обмежень", text: "Короткий гайд для тих, хто хоче генерувати у Midjourney без обмежень.", url: "https://holystudio.ai/advent/files/midjourney-fast-hours.pdf" },
     { day: 22, kind: 'house', color: 'gold',  accent: 'wine',                      title: "Де шукати тренди, коли закінчились ідеї", text: "Джерела й прості способи щодня знаходити свіжі ідеї для контенту.", url: "https://claude.ai/artifact/VmHN6Qz6YKsDsLQtqGc6JN" },
-    { day: 23, kind: 'box',   color: 'red',   accent: 'cream', pattern: 'dots',    title: "Станьте Санта Клаусом", text: "Готовий промпт, який перетворить ваше фото на новорічний портрет Санти.", url: "" },
+    { day: 23, kind: 'box',   color: 'red',   accent: 'cream', pattern: 'dots',    title: "Новорічні постери: 3 готові промпти", text: "Постер HELLO, 2027!, зимова зйомка зі сніговиком і подарунок у снігу. Підставте своє фото — обличчя залишиться вашим.", url: "https://holystudio.ai/advent/prompts-newyear/" },
     { day: 24, kind: 'house', color: 'green', accent: 'red',   chimney: true,      title: "Кінематографічні LUT-и", text: "Добірка кольорових профілів, які одразу змінюють настрій кадру й роблять картинку дорожчою.", url: "https://fex.net/ru/s/zxo4zy4" },
 
     /* 25 — великий фінальний подарунок на всю ширину */

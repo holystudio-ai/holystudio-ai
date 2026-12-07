@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Новорічні постери · 3 промпти · AI-адвент HOLYSTUDIO</title>
+<meta name="description" content="Три готові промпти для святкового портрета: постер HELLO, 2027!, зимова зйомка зі сніговиком і подарунок у снігу. Підставте своє фото.">
+<meta name="robots" content="noindex">
+<meta property="og:title" content="Новорічні постери · 3 промпти">
+<meta property="og:description" content="Три готові промпти для святкового портрета. Підставте своє фото.">
+<meta property="og:image" content="https://holystudio.ai/advent/files/prompts/hello-2027-example.jpg">
+<link rel="icon" href="/favicon.png">
+<style>
+@font-face{font-family:'Unbounded';font-weight:600;font-display:swap;src:url(/advent/assets/fonts/unbounded-cyrillic-600-normal.woff2) format('woff2');unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:'Unbounded';font-weight:600;font-display:swap;src:url(/advent/assets/fonts/unbounded-latin-600-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+2074,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Unbounded';font-weight:800;font-display:swap;src:url(/advent/assets/fonts/unbounded-cyrillic-800-normal.woff2) format('woff2');unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:'Unbounded';font-weight:800;font-display:swap;src:url(/advent/assets/fonts/unbounded-latin-800-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+2074,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+
+*{box-sizing:border-box}
+:root{
+  --ink:#2a0c12;
+  --cream:#f7eedb;
+  --gold:#e6c37a;
+  --crimson:#b81d2c;
+  --muted:rgba(247,238,219,.62);
+  --line:rgba(230,195,122,.26);
+}
+html,body{margin:0;padding:0}
+body{
+  background:
+    radial-gradient(1100px 620px at 18% -12%, rgba(184,29,44,.30), transparent 62%),
+    radial-gradient(900px 560px at 88% 4%, rgba(230,195,122,.14), transparent 60%),
+    var(--ink);
+  background-attachment:fixed;
+  color:var(--cream);
+  font-family:'Unbounded',system-ui,-apple-system,sans-serif;
+  -webkit-font-smoothing:antialiased;
+  line-height:1.6;
+}
+.wrap{max-width:1080px;margin:0 auto;padding:clamp(28px,6vw,72px) clamp(16px,4vw,32px) clamp(60px,10vw,110px)}
+
+.back{
+  display:inline-flex;align-items:center;gap:.5em;
+  color:var(--muted);text-decoration:none;
+  font-size:clamp(12px,2.4vw,13px);font-weight:600;
+  letter-spacing:.14em;text-transform:uppercase;
+  margin-bottom:clamp(22px,4vw,34px);
+  transition:color .2s;
+}
+.back:hover{color:var(--gold)}
+
+.eyebrow{
+  color:var(--gold);font-weight:600;
+  font-size:clamp(11px,2.3vw,12.5px);
+  letter-spacing:.22em;text-transform:uppercase;
+  margin:0 0 .9em;
+}
+h1{
+  font-weight:800;
+  font-size:clamp(28px,6.4vw,54px);
+  line-height:1.08;
+  letter-spacing:-.01em;
+  margin:0 0 .5em;
+  text-wrap:balance;
+}
+.lede{
+  color:var(--muted);
+  font-size:clamp(14px,2.9vw,17px);
+  font-weight:600;
+  max-width:60ch;
+  margin:0 0 clamp(30px,5vw,44px);
+}
+
+.how{
+  border:1px solid var(--line);
+  border-radius:16px;
+  background:rgba(247,238,219,.035);
+  padding:clamp(18px,3.6vw,26px);
+  margin:0 0 clamp(36px,6vw,56px);
+}
+.how h2{
+  font-size:clamp(13px,2.5vw,14px);font-weight:800;
+  letter-spacing:.16em;text-transform:uppercase;
+  color:var(--gold);margin:0 0 .9em;
+}
+.how ol{margin:0;padding-left:1.35em;color:var(--muted);font-weight:600;font-size:clamp(13.5px,2.7vw,15px)}
+.how li{margin:.42em 0}
+.how b{color:var(--cream)}
+
+.card{
+  border:1px solid var(--line);
+  border-radius:20px;
+  background:rgba(247,238,219,.04);
+  overflow:hidden;
+  margin:0 0 clamp(30px,5vw,46px);
+}
+.card-head{
+  display:flex;align-items:baseline;gap:.7em;flex-wrap:wrap;
+  padding:clamp(18px,3.4vw,26px) clamp(18px,3.4vw,28px) 0;
+}
+.num{
+  color:var(--crimson);
+  -webkit-text-stroke:1px var(--gold);
+  font-weight:800;font-size:clamp(26px,5.4vw,38px);line-height:1;
+}
+.card-head h3{
+  font-size:clamp(17px,3.5vw,24px);font-weight:800;
+  margin:0;letter-spacing:-.01em;
+}
+.card-sub{
+  color:var(--muted);font-weight:600;
+  font-size:clamp(13px,2.6vw,14.5px);
+  padding:.5em clamp(18px,3.4vw,28px) 0;
+  margin:0;
+}
+
+.card-body{
+  display:grid;
+  grid-template-columns:1fr;
+  gap:clamp(16px,3vw,26px);
+  padding:clamp(16px,3.2vw,26px) clamp(18px,3.4vw,28px) clamp(20px,3.6vw,28px);
+}
+@media (min-width:820px){
+  .card-body{grid-template-columns:minmax(0,300px) minmax(0,1fr);align-items:start}
+}
+.shot{
+  margin:0;border-radius:14px;overflow:hidden;
+  border:1px solid var(--line);
+  background:rgba(0,0,0,.25);
+}
+.shot img{display:block;width:100%;height:auto}
+.shot figcaption{
+  color:var(--muted);font-weight:600;
+  font-size:clamp(11px,2.2vw,12px);
+  letter-spacing:.1em;text-transform:uppercase;
+  padding:.72em .9em;
+  border-top:1px solid var(--line);
+}
+
+.prompt-head{
+  display:flex;align-items:center;justify-content:space-between;
+  gap:.8em;flex-wrap:wrap;margin-bottom:.7em;
+}
+.prompt-head span{
+  color:var(--gold);font-weight:600;
+  font-size:clamp(11px,2.2vw,12px);
+  letter-spacing:.16em;text-transform:uppercase;
+}
+.copy{
+  appearance:none;border:0;cursor:pointer;
+  font-family:inherit;font-weight:800;
+  font-size:clamp(12.5px,2.5vw,13.5px);
+  letter-spacing:.04em;
+  color:#fff;background:var(--crimson);
+  padding:.72em 1.5em;border-radius:999px;
+  transition:transform .12s, background .2s, box-shadow .2s;
+  box-shadow:0 6px 18px rgba(184,29,44,.32);
+  -webkit-tap-highlight-color:transparent;
+}
+.copy:hover{background:#d0233a;box-shadow:0 8px 22px rgba(184,29,44,.42)}
+.copy:active{transform:translateY(1px)}
+.copy.done{background:#1f7a46;box-shadow:0 6px 18px rgba(31,122,70,.34)}
+
+pre{
+  margin:0;
+  max-height:340px;overflow:auto;
+  background:rgba(0,0,0,.34);
+  border:1px solid var(--line);
+  border-radius:14px;
+  padding:clamp(14px,2.8vw,20px);
+  color:var(--cream);
+  font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  font-size:clamp(12px,2.4vw,13.4px);
+  line-height:1.62;
+  white-space:pre-wrap;
+  word-break:break-word;
+  -webkit-overflow-scrolling:touch;
+}
+pre mark{
+  background:rgba(230,195,122,.2);
+  color:var(--gold);
+  border-radius:4px;padding:.08em .3em;font-weight:700;
+}
+
+.foot{
+  border-top:1px solid var(--line);
+  padding-top:clamp(20px,4vw,28px);
+  color:var(--muted);font-weight:600;
+  font-size:clamp(12.5px,2.5vw,14px);
+  text-align:center;
+}
+.foot a{color:var(--gold);text-decoration:none}
+.foot a:hover{text-decoration:underline}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <a class="back" href="/advent">← До адвент-календаря</a>
+
+  <p class="eyebrow">23 грудня · AI-адвент HOLYSTUDIO</p>
+  <h1>Новорічні постери:<br>3 готові промпти</h1>
+  <p class="lede">Підставте своє фото — і отримайте святковий портрет студійного рівня. Промпти працюють у Midjourney, Nano Banana, Sora та інших генераторах, які приймають зображення-референс.</p>
+
+  <section class="how">
+    <h2>Як користуватися</h2>
+    <ol>
+      <li>Натисніть <b>«Скопіювати промпт»</b> — текст уже в буфері.</li>
+      <li>Вставте його в генератор і прикріпіть <b>своє фото</b> — портрет, де добре видно обличчя.</li>
+      <li>Там, де в тексті стоїть <b>&lt;&lt;&lt;image_1&gt;&gt;&gt;</b> або <b>@image1</b>, модель підставить вас. Нічого замінювати вручну не треба.</li>
+      <li>Обличчя, волосся й колір шкіри залишаться вашими — зміняться вбрання, поза, світло й декорації.</li>
+    </ol>
+  </section>
+
+  <article class="card">
+    <div class="card-head">
+      <span class="num">01</span>
+      <h3>HELLO, 2027!</h3>
+    </div>
+    <p class="card-sub">Глянцевий постер: біла сукня, червоні атласні рукавички й стрічки, скульптура кози у слідах помади та великий напис на весь кадр.</p>
+    <div class="card-body">
+      <figure class="shot">
+        <img src="/advent/files/prompts/hello-2027-example.jpg" alt="Приклад результату: дівчина в білій сукні та червоних рукавичках біля білої скульптури кози, напис HELLO, 2027!" loading="lazy" width="720" height="1280">
+        <figcaption>Приклад результату</figcaption>
+      </figure>
+      <div>
+        <div class="prompt-head">
+          <span>Промпт</span>
+          <button class="copy" type="button" data-target="p1">Скопіювати промпт</button>
+        </div>
+        <pre id="p1">Bold New Year fashion poster photo, vertical 9:16, dramatic and glossy, featuring the girl from &lt;&lt;&lt;image_1&gt;&gt;&gt;.
+
+1. IDENTITY — &lt;&lt;&lt;image_1&gt;&gt;&gt;
+Transfer the girl from &lt;&lt;&lt;image_1&gt;&gt;&gt; into this scene. She must be instantly recognizable as the same person: identical face (facial structure, eyes, nose, lips, brows), the same hair — color, length and texture exactly as in &lt;&lt;&lt;image_1&gt;&gt;&gt; — the same skin tone and body type. Do not change her features or hair. Only her outfit, pose, set and light come from this prompt; ignore the background and clothing of &lt;&lt;&lt;image_1&gt;&gt;&gt;.
+
+2. STYLING
+The girl from &lt;&lt;&lt;image_1&gt;&gt;&gt; wears small white devil horns on a headband, a red lipstick kiss print on her cheek, glam makeup with glossy nude lips that keeps her natural features, crystal drop earrings, a white sleeveless open-back column dress and long red satin opera gloves. Her own hair from &lt;&lt;&lt;image_1&gt;&gt;&gt; falls loose over her shoulders.
+
+3. POSE &amp; COMPOSITION
+Medium-long shot from mid-thigh up. The girl from &lt;&lt;&lt;image_1&gt;&gt;&gt; stands center-right, back turned three-quarters, looking over her shoulder straight into the lens with a confident, sultry gaze. Her arm stretches toward the camera, pulling a huge wave of red satin that billows into the lower-left foreground, large and slightly blurred close to the lens. A giant white goat-head sculpture with long ridged curved horns rises behind her on the left, its cheek almost touching her shoulder. In the top quarter of the frame, huge bold condensed red letters with a subtle 3D shadow read exactly "HELLO, 2027!" across the full width, partly overlapped by one horn.
+
+4. SET &amp; PROPS
+Black velvet backdrop, dark grey floor. Long red satin ribbons fly and swirl around her in loops, frozen mid-air. The white goat sculpture is covered in red lipstick kiss marks.
+
+5. LIGHT
+Hard direct on-camera flash: punchy light on her face, white dress and the sculpture; crisp shadows; glossy specular highlights on the satin; the background falls to near-black. A slight motion blur on the closest fabric.
+
+6. CAMERA &amp; LOOK
+35mm lens, f/5.6, slightly low angle. High contrast, saturated red, pure white, deep black — a striking editorial poster with natural skin texture.
+
+7. AVOID
+Changing her face or hair from &lt;&lt;&lt;image_1&gt;&gt;&gt;, a different woman, extra people, misspelled or extra text, distorted hands, extra fingers, CGI look.</pre>
+      </div>
+    </div>
+  </article>
+
+  <article class="card">
+    <div class="card-head">
+      <span class="num">02</span>
+      <h3>Зимова зйомка зі сніговиком</h3>
+    </div>
+    <p class="card-sub">Святкова студійна зйомка: бордова оксамитова сукня, чорні рукавички, діамантове кольє, сніговик із оксамитовим бантом і сніг у кадрі.</p>
+    <div class="card-body">
+      <figure class="shot">
+        <img src="/advent/files/prompts/snowman-example.jpg" alt="Приклад результату: дівчина в бордовій оксамитовій сукні поруч зі сніговиком, падає сніг" loading="lazy" width="720" height="1280">
+        <figcaption>Приклад результату</figcaption>
+      </figure>
+      <div>
+        <div class="prompt-head">
+          <span>Промпт</span>
+          <button class="copy" type="button" data-target="p2">Скопіювати промпт</button>
+        </div>
+        <pre id="p2">Festive studio fashion photo, vertical 9:16, joyful and glamorous, featuring the girl from &lt;&lt;&lt;image_1&gt;&gt;&gt;.
+
+1. IDENTITY — &lt;&lt;&lt;image_1&gt;&gt;&gt;
+Transfer the girl from &lt;&lt;&lt;image_1&gt;&gt;&gt; into this scene. She must be instantly recognizable as the same person: identical face (facial structure, eyes, nose, lips, brows), the same hair — color, length and texture exactly as in &lt;&lt;&lt;image_1&gt;&gt;&gt; — the same skin tone and body type. Do not change her features or hair. Only her outfit, pose, set and light come from this prompt; ignore the background and clothing of &lt;&lt;&lt;image_1&gt;&gt;&gt;.
+
+2. STYLING
+The girl from &lt;&lt;&lt;image_1&gt;&gt;&gt; wears a deep burgundy velvet mermaid gown with thin straps and a V neckline, long black velvet opera gloves, a statement diamond collar necklace and matching chandelier earrings. Glam makeup with defined brows and glossy lips that keeps her natural features. Her own hair from &lt;&lt;&lt;image_1&gt;&gt;&gt;, worn loose.
+
+3. POSE &amp; COMPOSITION
+Full-length shot. The girl from &lt;&lt;&lt;image_1&gt;&gt;&gt; stands on the right, hip pushed out, one hand behind her head, the other resting on the snowman's head, laughing with her eyes closed and head tilted back — a genuine burst of joy. In the left half stands a giant snowman about as tall as her shoulders: three textured white spheres covered in sparkling artificial snow, black button eyes, an orange carrot nose, a simple black smile, and a huge burgundy velvet bow at the neck with long tails trailing to the floor. Plenty of falling snow above them, white floor below.
+
+4. SET
+A seamless deep wine-burgundy studio backdrop, a white snow-covered floor, snowflakes falling across the whole frame — flakes near the lens big and blurred, far ones small and sharp.
+
+5. LIGHT
+Direct flash freezing the snowflakes as bright white dots, a soft key from the front-right, rich sheen on the velvet, sparkle on the diamonds, a soft shadow of the snowman on the backdrop.
+
+6. CAMERA &amp; LOOK
+35mm lens, f/8, eye level. Palette: burgundy, snow white, black. Glossy holiday campaign with natural skin texture.
+
+7. AVOID
+Changing her face or hair from &lt;&lt;&lt;image_1&gt;&gt;&gt;, a different woman, extra people, distorted hands, extra fingers, text, watermarks.</pre>
+      </div>
+    </div>
+  </article>
+
+  <article class="card">
+    <div class="card-head">
+      <span class="num">03</span>
+      <h3>Подарунок у снігу</h3>
+    </div>
+    <p class="card-sub">Fashion-зйомка з нічним спалахом: червона хутряна шуба, рожеві колготки, велика подарункова коробка з атласним бантом посеред снігу.</p>
+    <div class="card-body">
+      <figure class="shot">
+        <img src="/advent/files/prompts/giftbox-example.jpg" alt="Приклад результату: дівчина в червоній хутряній шубі та рожевих колготках сидить у великій подарунковій коробці на снігу" loading="lazy" width="1080" height="1920">
+        <figcaption>Приклад результату</figcaption>
+      </figure>
+      <div>
+        <div class="prompt-head">
+          <span>Промпт</span>
+          <button class="copy" type="button" data-target="p3">Скопіювати промпт</button>
+        </div>
+        <pre id="p3">Luxury winter fashion editorial, vertical 9:16, bold and sculptural, high-fashion magazine style shot at night with a direct flash, featuring the girl from @image1.
+
+1. IDENTITY — @image1
+Transfer the girl from @image1 into this scene. She must be instantly recognizable as the same person: identical face (facial structure, eyes, nose, lips, brows), the same hair — color, length and texture exactly as in @image1 — the same skin tone and body type. Do not change her features or hair. Only her outfit, pose, set and light come from this prompt; ignore the background and clothing of @image1.
+
+2. STYLING
+The girl from @image1 wears a voluminous cropped red fox-fur coat with huge sleeves, red leather gloves, opaque bubblegum-pink tights, glossy red patent pointed slingback heels and small drop earrings. Clean editorial makeup that keeps her natural features: groomed brows, intense eyes, natural lips. Her own hair from @image1, with a few strands blowing in the cold wind.
+
+3. POSE &amp; COMPOSITION
+The girl from @image1 sits inside a large open dark burgundy gift box, filmed from a slightly low angle. One leg is crossed high over the front edge of the box with the heel toward the camera, the other leg stretched down; her gloved hands rest on the box edges. Head tilted slightly down, she looks straight into the lens with a fierce, unimpressed stare. The box lid leans open behind her, topped with a giant pink satin bow; a wide pink satin ribbon cascades down the front of the box onto the snow. The bow sits in the upper part of the frame, the box in the middle, the ribbon and snow at the bottom.
+
+4. SET
+Night. The box stands in fresh white snow in the middle of nowhere; beyond the reach of the flash everything falls into deep black darkness — no visible sky, no horizon. The box is deep burgundy, almost oxblood, with a subtle satin sheen on its sides and sharp clean edges. Pink tissue paper spills over the edges. A few snowflakes drift through the air.
+
+5. LIGHT — NIGHT FLASH
+- Key: a hard direct on-camera flash, straight from the lens axis — bright, punchy, slightly overexposed on her face, the fur and the satin bow.
+- Falloff: the light drops off fast — the snow right in front of the box glows bright white, the snow further back fades to grey, then to pure black.
+- Shadows: a crisp, dark flash shadow behind her and the lid, hard-edged and close to the subject.
+- Highlights: glossy specular hits on the patent heels, leather gloves, the satin ribbon and the box's sheen; every fur hair at the edges lit like a halo against the black.
+- Snowflakes: flakes near the lens caught by the flash as bright, slightly blurred white dots floating in the dark.
+- Mood: the paparazzi-at-night effect — bright subject, total darkness around.
+
+6. CAMERA &amp; LOOK
+35mm lens, f/8, slightly low angle, flash at the camera. High contrast, deep blacks, saturated colors: red fur, bubblegum-pink tights and bow, dark burgundy box, white snow, black night. Crisp, glossy, editorial flash finish with natural skin texture and a light film grain.
+
+7. AVOID
+Changing her face or hair from @image1, a different woman, daylight, blue sky, soft ambient light, bright red box, extra people, distorted hands, extra fingers, text, watermarks.</pre>
+      </div>
+    </div>
+  </article>
+
+  <p class="foot">AI-адвент <a href="/advent">HOLYSTUDIO</a> · 23 грудня</p>
+
+</div>
+
+<script>
+document.querySelectorAll('.copy').forEach(function(btn){
+  btn.addEventListener('click', function(){
+    var pre = document.getElementById(btn.dataset.target);
+    if(!pre) return;
+    var text = pre.innerText;
+    var done = function(){
+      var old = btn.textContent;
+      btn.textContent = 'Скопійовано ✓';
+      btn.classList.add('done');
+      setTimeout(function(){ btn.textContent = old; btn.classList.remove('done'); }, 2000);
+    };
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(done, function(){ fallback(text, done); });
+    } else {
+      fallback(text, done);
+    }
+  });
+});
+function fallback(text, done){
+  var ta = document.createElement('textarea');
+  ta.value = text;
+  ta.setAttribute('readonly','');
+  ta.style.position = 'fixed';
+  ta.style.top = '-1000px';
+  document.body.appendChild(ta);
+  ta.select();
+  ta.setSelectionRange(0, ta.value.length);
+  try { document.execCommand('copy'); done(); } catch(e) {}
+  document.body.removeChild(ta);
+}
+</script>
+</body>
+</html>
