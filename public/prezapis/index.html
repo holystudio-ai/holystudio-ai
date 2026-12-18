@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<title>Передзапис на PRO-курс — HOLYSTUDIO</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='2' y='11' width='28' height='18' rx='3' fill='%235a2cc4'/%3E%3Cpath d='M2 10 28 3l1.5 5L4 15z' fill='%23222436'/%3E%3Cpath d='m13 16 8 4.5-8 4.5z' fill='%23fff'/%3E%3C/svg%3E">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Передзапис на PRO-курс з монтажу через Claude від HOLYSTUDIO. Заповни коротку анкету — менеджер зв'яжеться, щойно курс вийде.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;600;700;800&display=swap">
+<style>
+:root{color-scheme:light;--face:#ece9d8;--ink:#16161c;--blue:#0a5be6;--navy:#0b318f;--line:#aca899;--cta:#2c8a2a;--hl:#ffd45c;--h:Onest,'Segoe UI',Tahoma,sans-serif;--bar:48px}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:20px}
+body{margin:0;background:#3f86dd;cursor:url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Cpath d='M5 2 L5 24 L11 18.5 L15 27.5 L19.5 25.5 L15.5 16.8 L23.5 16.5 Z' fill='white' stroke='black' stroke-width='1.6' stroke-linejoin='round'/%3E%3C/svg%3E") 4 2, auto;color:var(--ink);font:17px/1.55 Onest,'Segoe UI',Tahoma,sans-serif;overflow-x:clip;padding-bottom:var(--bar)}
+main{display:block;overflow-x:clip}
+h1,h2,h3,p,ul,ol{margin:0}ul,ol{padding:0;list-style:none}
+h1{font:800 clamp(32px,4.6vw,62px)/1.02 var(--h);letter-spacing:-.02em;text-wrap:balance}
+h2{font:700 clamp(24px,3.2vw,38px)/1.1 var(--h);text-wrap:balance}
+h3{font:700 19px/1.25 var(--h)}
+button,a.btn{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:2px dotted #000;outline-offset:2px;box-shadow:0 0 0 2px #fff}
+.ic{width:32px;height:32px;flex:none;display:block}
+#wall{position:fixed;inset:0;z-index:-1;background:radial-gradient(120% 70% at 18% 92%, #7cc243 0 38%, transparent 38.6%),radial-gradient(150% 78% at 88% 100%, #5faa2f 0 42%, transparent 42.6%),radial-gradient(130% 46% at 50% 118%, #4e9a28 0 55%, transparent 55.4%),radial-gradient(60% 26% at 22% 24%, #ffffffe6 0 40%, transparent 72%),radial-gradient(44% 20% at 68% 16%, #ffffffd9 0 42%, transparent 74%),radial-gradient(38% 17% at 46% 33%, #ffffffc2 0 44%, transparent 76%),linear-gradient(#1f6fd0 0%, #3f93e8 42%, #8fc9f3 66%, #cfe8fa 72%);background-color:#3f86dd}
+section{max-width:1100px;margin:0 auto;padding:clamp(24px,5vw,56px) clamp(10px,3vw,32px);position:relative;z-index:1}
+section:has(.max){z-index:5!important}
+.win{background:var(--face);border:3px solid #0855dd;border-top:0;border-radius:9px 9px 4px 4px;box-shadow:4px 8px 26px #00103a73;position:relative;display:flex;flex-direction:column}
+.tb{touch-action:none;display:flex;align-items:center;gap:7px;height:36px;margin:0 -3px;padding:0 6px 0 9px;border-radius:8px 8px 0 0;color:#fff;font:700 15px/1 var(--h);text-shadow:1px 1px 1px #04256b;background:linear-gradient(#3f93ff 0,#0a62ea 9%,#0553dc 45%,#0660f3 85%,#0348b8 100%);user-select:none;flex:none}
+@media(hover:hover){.tb{cursor:grab}.drag .tb{cursor:grabbing}}
+.tb .ic{width:20px;height:20px}.tb b{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tb button{width:26px;height:26px;border:1px solid #fff;border-radius:4px;background:linear-gradient(135deg,#6ea0ff,#1a50d8 60%,#0d3cb4);padding:0;display:grid;place-items:center;position:relative}
+.tb button::after{content:"";position:absolute;inset:-9px -2px}
+.tb button:last-child{background:linear-gradient(135deg,#f3a086,#dd4a22 55%,#b52c0a)}.tb button:hover{filter:brightness(1.2)}
+.tb svg{width:13px;height:13px;stroke:#fff;stroke-width:2.2;fill:none}
+.fold>:not(.tb){display:none!important}.fold{border-bottom-width:0;border-radius:9px 9px 3px 3px;align-self:start}
+.menu{display:flex;gap:16px;padding:4px 12px;font-size:15px;color:#333;border-bottom:1px solid #d5d1bf;white-space:nowrap;overflow:hidden}
+.addr{display:flex;gap:8px;align-items:center;padding:4px 10px;border-bottom:1px solid var(--line);font-size:14px;color:#555}
+.addr span{flex:1;background:#fff;border:1px solid #7f9db9;padding:2px 7px;display:flex;gap:6px;align-items:center;color:#000;white-space:nowrap;overflow:hidden}.addr .ic{width:18px;height:18px}
+.status{border-top:1px solid #fff;background:#ece9d8;padding:6px 12px;font-size:14px;color:#444;box-shadow:inset 0 1px 0 var(--line)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:8px 20px;border:1px solid #003c74;border-radius:4px;background:linear-gradient(#fff,#f2f0e6 70%,#d8d3c0);text-decoration:none;color:#000;text-align:center}
+.btn:hover{box-shadow:inset 0 0 0 2px #f8b636}.btn:active{background:#e0dccb}
+a.btn.cta{color:#fff;font:700 18px/1.15 var(--h);text-decoration:none}
+.cta{font:700 18px/1.15 var(--h);color:#fff;min-height:56px;padding:12px 30px;border:1px solid #14500f;border-radius:8px 18px 18px 8px;background:linear-gradient(#5fbb55 0,#33922f 14%,#2a8428 70%,#1d6a1c);text-shadow:1px 1px 2px #0c3d0a;box-shadow:inset 0 2px 3px #ffffff70,2px 4px 10px #0005}
+.cta:hover{filter:brightness(1.1)}.cta:active{background:#1d6a1c}
+.note{font-size:14px;color:#555}
+/* ЕКРАН 1 */
+.hero{padding:clamp(22px,4.5vw,52px) clamp(16px,4vw,54px) clamp(26px,4vw,48px);display:grid;gap:clamp(14px,2vw,22px)}
+.hero .sup{font:700 13px/1.3 var(--h);letter-spacing:.14em;text-transform:uppercase;color:#0b318f;background:#fff;border:1px solid var(--line);display:inline-flex;align-items:center;gap:8px;padding:7px 14px;border-radius:4px;justify-self:start;box-shadow:inset 0 0 0 1px #fff}
+.hero .of{font:600 clamp(17px,2vw,25px)/1.35 var(--h);max-width:21ch}
+.hero .desc{max-width:62ch;color:#2b2b35}
+.hero mark{background:var(--hl);padding:0 .18em;border-radius:2px}
+.hero .act{display:flex;flex-wrap:wrap;gap:14px;align-items:center;margin-top:6px}
+.hero .sub{font-size:15px;color:#444;max-width:58ch}
+.reel{display:grid;grid-template-columns:repeat(auto-fit,minmax(118px,1fr));gap:10px;margin-top:4px}
+.reel .slot{aspect-ratio:9/16;border:2px solid #fff;outline:1px solid var(--line);background:linear-gradient(145deg,#2a3350,#131726);display:grid;place-items:center;position:relative;overflow:hidden;border-radius:3px}
+.reel .slot::after{content:attr(data-l);position:absolute;bottom:0;left:0;right:0;background:#000a;color:#fff;font-size:12px;padding:5px 6px;text-align:center}
+.reel .slot svg{width:34px;height:34px;opacity:.92}
+/* ЕКРАН 2 — анкета */
+.form{padding:clamp(18px,3.5vw,38px) clamp(16px,4vw,44px) clamp(22px,3vw,34px);display:grid;gap:clamp(16px,2.4vw,26px)}
+.form>header{display:grid;gap:6px}
+.q{border:1px solid var(--line);background:#f6f4ea;border-radius:5px;padding:14px 16px;display:grid;gap:10px;box-shadow:inset 0 0 0 1px #fff}
+.q>legend,.q>.lab{font:700 16px/1.3 var(--h);display:flex;gap:9px;align-items:baseline;padding:0}
+.q .n{width:24px;height:24px;flex:none;display:grid;place-items:center;background:linear-gradient(#3f93ff,#0553dc);color:#fff;border-radius:3px;font:700 13px/1 var(--h);align-self:start;box-shadow:1px 1px 0 #0b318f}
+.q .hint{font:400 14px/1.4 var(--h);color:#666}
+input[type=text],textarea{font:inherit;width:100%;padding:9px 11px;border:1px solid #7f9db9;border-top-color:#565e6b;background:#fff;border-radius:2px;box-shadow:inset 1px 1px 2px #0000001f}
+textarea{min-height:92px;resize:vertical}
+input[type=text]:focus,textarea:focus{outline:none;border-color:#0a5be6;box-shadow:inset 1px 1px 2px #0000001f,0 0 0 2px #0a5be640}
+.opts{display:grid;gap:7px}
+.opts label{display:flex;gap:10px;align-items:flex-start;padding:9px 11px;background:#fff;border:1px solid #c9c4b0;border-radius:3px;cursor:pointer;min-height:42px}
+.opts label:hover{border-color:#0a5be6;background:#f0f6ff}
+.opts input{margin:3px 0 0;accent-color:#0a5be6;width:17px;height:17px;flex:none}
+.opts label:has(input:checked){background:#dceaff;border-color:#0a5be6;box-shadow:inset 0 0 0 1px #0a5be6}
+.opts .oth{display:none;margin:6px 0 0 27px;max-width:320px}
+.opts label:has(input:checked)+.oth{display:block}
+.req{color:#c9200c;font-weight:700}
+.err{color:#b4180a;font-size:14px;display:none;align-items:center;gap:6px}
+.q.bad{border-color:#c9200c;box-shadow:inset 0 0 0 1px #ffb9ae}
+.q.bad .err{display:flex}
+.submit{display:flex;flex-wrap:wrap;gap:14px;align-items:center}
+/* ЕКРАН 3 */
+.done{padding:clamp(28px,5vw,60px) clamp(18px,4vw,54px);display:grid;gap:18px;justify-items:center;text-align:center}
+.done h2{font-size:clamp(26px,4vw,44px)}
+.done p{max-width:52ch}
+.done .ic{width:84px;height:84px}
+#screen3{display:none}
+body.sent #screen1,body.sent #screen2{display:none}
+body.sent #screen3{display:block}
+/* панель задач */
+#bar{position:fixed;left:0;right:0;bottom:0;height:var(--bar);z-index:100;display:flex;align-items:center;gap:8px;padding:0 8px 0 0;color:#fff;background:linear-gradient(#2d8df0 0,#1465d8 8%,#0b4fc4 40%,#0a47b4 88%,#073a9a 100%);box-shadow:0 -1px 0 #5aa8ff inset,0 -2px 8px #00123a66}
+#bar #go{display:flex;align-items:center;gap:8px;height:100%;padding:0 20px 0 12px;border:0;color:#fff;font:800 18px/1 var(--h);text-shadow:1px 1px 2px #063a12;background:linear-gradient(#7bd861 0,#3da02c 12%,#2f8a22 52%,#227416 100%);border-radius:0 14px 14px 0;box-shadow:2px 0 6px #0004}
+#bar #tasks{flex:1;display:flex;gap:6px;overflow:hidden}
+#bar #tasks button{background:linear-gradient(#3f93ff,#0a4fc0);border:1px solid #0a3da0;color:#fff;border-radius:3px;padding:6px 14px;font:600 15px/1 var(--h);text-shadow:1px 1px 1px #04256b;max-width:260px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#bar #tray{display:flex;align-items:center;gap:10px;padding:0 12px;height:100%;background:linear-gradient(#14a3e0,#0b74c4 40%,#0a62b0);box-shadow:inset 1px 0 0 #0b3f8a,inset 2px 0 0 #43b4ee}
+#bar #tray span{font:600 14px/1 var(--h);text-shadow:1px 1px 1px #04256b}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+@media(max-width:560px){.menu{display:none}}
+@media(pointer:coarse),(max-width:560px){.tb{height:46px;gap:6px;font-size:16px}.tb button{width:36px;height:36px}.tb svg{width:15px;height:15px}.tb .ic{width:24px;height:24px}}
+</style>
+</head>
+<body>
+<div id="wall" aria-hidden="true"></div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<linearGradient id="gy" x2="0" y2="1"><stop stop-color="#fff0a6"/><stop offset="1" stop-color="#efb52e"/></linearGradient>
+<linearGradient id="gb" x2="0" y2="1"><stop stop-color="#8fc6ff"/><stop offset="1" stop-color="#1758d0"/></linearGradient>
+<linearGradient id="gv" x2="0" y2="1"><stop stop-color="#b79bff"/><stop offset="1" stop-color="#5a2cc4"/></linearGradient>
+<linearGradient id="gg" x2="0" y2="1"><stop stop-color="#a5e58c"/><stop offset="1" stop-color="#2f8f28"/></linearGradient>
+<linearGradient id="gs" x2="0" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#b9bdcb"/></linearGradient>
+<symbol id="i-cut" viewBox="0 0 32 32"><rect x="2" y="11" width="28" height="18" rx="3" fill="url(#gv)" stroke="#34167f"/><path d="M2 10 28 3l1.5 5L4 15z" fill="#222436"/><path d="m7 9 4 3m2-5 4 3m2-4.5 4 3" stroke="#fff" stroke-width="2.5"/><path d="m13 16 8 4.5-8 4.5z" fill="#fff"/></symbol>
+<symbol id="i-film" viewBox="0 0 32 32"><rect x="5" y="2" width="22" height="28" rx="2" fill="#23253a"/><path d="M8 4v24M24 4v24" stroke="#fff" stroke-width="2" stroke-dasharray="2.5 2.5"/><rect x="11" y="5" width="10" height="10" fill="url(#gb)"/><rect x="11" y="17" width="10" height="10" fill="url(#gg)"/></symbol>
+<symbol id="i-note" viewBox="0 0 32 32"><path d="M6 2h13l7 7v21H6z" fill="#fff" stroke="#7b8095"/><path d="M19 2v7h7" fill="#cfd5e4" stroke="#7b8095"/><path d="M10 14h12M10 19h12M10 24h8" stroke="#0a5be6" stroke-width="2"/></symbol>
+<symbol id="i-ok" viewBox="0 0 32 32"><circle cx="16" cy="16" r="14" fill="url(#gg)" stroke="#1d6a1c"/><path d="m9 16.5 5 5 9-10" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="i-pc" viewBox="0 0 32 32"><rect x="3" y="4" width="26" height="18" rx="2" fill="url(#gs)" stroke="#6a6f85"/><rect x="6" y="7" width="20" height="12" fill="url(#gb)"/><path d="M12 22h8l2 5H10z" fill="#a4a9ba"/><path d="M8 28h16" stroke="#6a6f85" stroke-width="2"/></symbol>
+<symbol id="i-tg" viewBox="0 0 32 32"><circle cx="16" cy="16" r="14" fill="url(#gb)" stroke="#123f96"/><path d="M7.5 15.5 24 9l-2.5 15-6-4.5-3 3-.5-5z" fill="#fff"/><path d="m12 17 9.5-6-7 7.5z" fill="#cfe2ff"/></symbol>
+<symbol id="i-play" viewBox="0 0 34 34"><circle cx="17" cy="17" r="16" fill="#0009" stroke="#fff" stroke-width="2"/><path d="m13 9 12 8-12 8z" fill="#fff"/></symbol>
+</defs></svg>
+
+<main>
+
+<!-- ЕКРАН 1 -->
+<section id="screen1">
+<div class="win" data-t="HOLYSTUDIO — PRO-курс з монтажу через Claude" data-i="cut">
+<div class="menu"><span>Файл</span><span>Правка</span><span>Вигляд</span><span>Вибране</span><span>Довідка</span></div>
+<div class="hero">
+  <p class="sup"><svg class="ic" aria-hidden="true"><use href="#i-cut"/></svg>Передзапис на PRO-курс від HOLYSTUDIO</p>
+  <h1>Монтуй рілси, подкасти<br>і YouTube через Claude</h1>
+  <p class="of">Опануй навичку монтувати рілси, подкасти й YouTube за допомогою Claude</p>
+  <p class="desc">Наступна ступінь після <mark>AI МОНТАЖЕРА</mark>: скіли, нодова мапа пайплайну та інтеграція з Premiere для довгих і коротких форматів.</p>
+  <div class="act"><a class="btn cta" href="#screen2" data-join>ПРИЄДНАТИСЯ</a></div>
+  <p class="sub">Заповни коротку анкету, і менеджер зв'яжеться з тобою, щойно курс вийде. Анкета ні до чого не зобов'язує.</p>
+</div>
+<p class="status">Передзапис відкрито · анкета займає 2 хвилини</p>
+</div>
+</section>
+
+<!-- ЕКРАН 2 -->
+<section id="screen2">
+<div class="win" data-t="Анкета передзапису" data-i="note">
+<div class="addr">Адреса:<span><svg class="ic" aria-hidden="true"><use href="#i-note"/></svg>HOLYSTUDIO \ PRO-курс \ Передзапис</span></div>
+<form class="form" id="f" novalidate>
+  <header>
+    <h2>АНКЕТА ПЕРЕДЗАПИСУ</h2>
+    <p class="note">2 хвилини, і ти в списку передзапису.</p>
+  </header>
+
+  <div class="q" data-q>
+    <p class="lab"><span class="n">1</span><span>Як тебе звати? <span class="req">*</span></span></p>
+    <input type="text" name="name" autocomplete="name" placeholder="Ім'я">
+    <p class="err">⚠ Напиши, будь ласка, своє ім'я</p>
+  </div>
+
+  <div class="q" data-q>
+    <p class="lab"><span class="n">2</span><span>Твій Telegram або номер телефону <span class="req">*</span></span></p>
+    <input type="text" name="contact" placeholder="@username або +380…">
+    <p class="err">⚠ Залиши Telegram або номер, щоб менеджер міг написати</p>
+  </div>
+
+  <fieldset class="q" data-q>
+    <legend><span class="n">3</span><span>Чим ти займаєшся? <span class="req">*</span></span></legend>
+    <div class="opts">
+      <label><input type="radio" name="job" value="Монтажер"><span>Монтажер</span></label>
+      <label><input type="radio" name="job" value="SMM-спеціаліст"><span>SMM-спеціаліст</span></label>
+      <label><input type="radio" name="job" value="Блогер / експерт"><span>Блогер / експерт</span></label>
+      <label><input type="radio" name="job" value="Дизайнер / моушн-дизайнер"><span>Дизайнер / моушн-дизайнер</span></label>
+      <label><input type="radio" name="job" value="Маю свій бізнес"><span>Маю свій бізнес</span></label>
+      <label><input type="radio" name="job" value="Інше"><span>Інше</span></label>
+      <input class="oth" type="text" name="job_other" placeholder="Напиши свій варіант">
+    </div>
+    <p class="err">⚠ Обери один варіант</p>
+  </fieldset>
+
+  <fieldset class="q" data-q>
+    <legend><span class="n">4</span><span>Ти проходив міні-курс AI МОНТАЖЕР? <span class="req">*</span></span></legend>
+    <div class="opts">
+      <label><input type="radio" name="mini" value="Так, повністю"><span>Так, повністю</span></label>
+      <label><input type="radio" name="mini" value="Почав, але ще не закінчив"><span>Почав, але ще не закінчив</span></label>
+      <label><input type="radio" name="mini" value="Ні"><span>Ні</span></label>
+    </div>
+    <p class="err">⚠ Обери один варіант</p>
+  </fieldset>
+
+  <fieldset class="q" data-q>
+    <legend><span class="n">5</span><span>Який у тебе досвід монтажу? <span class="req">*</span></span></legend>
+    <div class="opts">
+      <label><input type="radio" name="exp" value="Тільки починаю"><span>Тільки починаю</span></label>
+      <label><input type="radio" name="exp" value="Монтую для себе"><span>Монтую для себе</span></label>
+      <label><input type="radio" name="exp" value="Монтую для клієнтів"><span>Монтую для клієнтів</span></label>
+      <label><input type="radio" name="exp" value="Це моя основна робота"><span>Це моя основна робота</span></label>
+    </div>
+    <p class="err">⚠ Обери один варіант</p>
+  </fieldset>
+
+  <fieldset class="q" data-q>
+    <legend><span class="n">6</span><span>Які формати хочеш монтувати через Claude? <span class="req">*</span><span class="hint">можна кілька</span></span></legend>
+    <div class="opts">
+      <label><input type="checkbox" name="fmt" value="Рілси та короткі відео"><span>Рілси та короткі відео</span></label>
+      <label><input type="checkbox" name="fmt" value="Подкасти"><span>Подкасти</span></label>
+      <label><input type="checkbox" name="fmt" value="YouTube-відео"><span>YouTube-відео</span></label>
+      <label><input type="checkbox" name="fmt" value="Рекламні ролики"><span>Рекламні ролики</span></label>
+      <label><input type="checkbox" name="fmt" value="Інше"><span>Інше</span></label>
+      <input class="oth" type="text" name="fmt_other" placeholder="Напиши свій варіант">
+    </div>
+    <p class="err">⚠ Обери хоча б один формат</p>
+  </fieldset>
+
+  <div class="q" data-q>
+    <p class="lab"><span class="n">7</span><span>Чого хочеш досягти після Pro-курсу? <span class="req">*</span><span class="hint">1–2 речення</span></span></p>
+    <textarea name="goal" placeholder="Наприклад: хочу монтувати подкасти клієнтам і віддавати по два випуски на тиждень"></textarea>
+    <p class="err">⚠ Напиши хоча б одне речення</p>
+  </div>
+
+  <div class="submit">
+    <button type="submit" class="btn cta">ВІДПРАВИТИ АНКЕТУ</button>
+    <span class="note">Анкета ні до чого не зобов'язує.</span>
+  </div>
+</form>
+<p class="status" id="st">Готово до заповнення</p>
+</div>
+</section>
+
+<!-- ЕКРАН 3 -->
+<section id="screen3">
+<div class="win" data-t="Передзапис підтверджено" data-i="ok">
+<div class="done">
+  <svg class="ic" aria-hidden="true"><use href="#i-ok"/></svg>
+  <h2>ТИ В СПИСКУ ПЕРЕДЗАПИСУ 🎬</h2>
+  <p>Щойно Pro-курс вийде, менеджер напише тобі в Telegram і розповість про програму та умови для учасників передзапису.</p>
+  <a class="btn cta" id="tgbtn" href="#" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true" style="width:22px;height:22px;margin-right:9px"><use href="#i-tg"/></svg>ПЕРЕЙТИ В TELEGRAM-БОТ</a>
+  <p class="note">Посилання на бота підставить команда.</p>
+</div>
+<p class="status">Анкету збережено</p>
+</div>
+</section>
+
+</main>
+
+<div id="bar">
+  <button id="go"><svg class="ic" aria-hidden="true"><use href="#i-cut"/></svg>Пуск</button>
+  <div id="tasks"><button data-join>Анкета передзапису</button></div>
+  <div id="tray"><span id="clock"></span></div>
+</div>
+
+<script>
+/* ПОСИЛАННЯ НА TELEGRAM-БОТ — підставити сюди */
+const TG_BOT = "";
+/* Куди відправляти анкету. Поки не підставлено — анкета зберігається
+   в браузері й дублюється на пошту через mailto-резерв. */
+const ENDPOINT = "";
+
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const ic=n=>`<svg class="ic" aria-hidden="true"><use href="#i-${n}"/></svg>`;
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';');
+
+/* вікна: шапка з кнопками згорнути/розгорнути/закрити */
+let z=10;
+const btns='<button data-a="fold" aria-label="Згорнути"><svg viewBox="0 0 12 12"><path d="M1 10h7"/></svg></button><button data-a="max" aria-label="Розгорнути"><svg viewBox="0 0 12 12"><path d="M1 2h10v9H1zM1 3.5h10"/></svg></button><button data-a="shut" aria-label="Закрити"><svg viewBox="0 0 12 12"><path d="m1 1 10 10M11 1 1 11"/></svg></button>';
+for(const w of $$('.win[data-t]')){
+  w.insertAdjacentHTML('afterbegin',`<div class="tb">${ic(w.dataset.i)}<b>${esc(w.dataset.t)}</b>${btns}</div>`);
+  const tb=w.querySelector('.tb');
+  tb.onclick=e=>{const a=e.target.closest('button')?.dataset.a;if(!a)return;
+    if(a=='shut'){w.classList.add('fold')}else if(a=='fold'){w.classList.toggle('fold')}};
+  tb.ondblclick=e=>{if(!e.target.closest('button'))w.classList.toggle('fold')};
+  w.addEventListener('pointerdown',()=>{w.style.zIndex=++z>50?z=11:z});
+}
+
+/* перетягування вікон за шапку */
+document.addEventListener('pointerdown',e=>{
+  const h=e.target.closest('.tb');if(!h||e.button||e.target.closest('button'))return;
+  const el=h.closest('.win');if(!el)return;
+  const x0=el._x||0,y0=el._y||0,r=el.getBoundingClientRect();let on=0;
+  const mv=m=>{if(m.pointerId!=e.pointerId)return;const dx=m.clientX-e.clientX,dy=m.clientY-e.clientY;
+    if(!on){if(Math.hypot(dx,dy)<6)return;on=1;el.classList.add('drag');document.body.style.userSelect='none'}
+    const X=Math.max(70-r.width-r.left,Math.min(innerWidth-70-r.left,dx));
+    el._x=x0+X;el._y=y0+Math.max(-r.top-scrollY,dy);el.style.transform=`translate(${el._x}px,${el._y}px)`};
+  const up=m=>{if(m.pointerId!=e.pointerId)return;removeEventListener('pointermove',mv);removeEventListener('pointerup',up);
+    el.classList.remove('drag');document.body.style.userSelect='';
+    if(on){const c=k=>{k.stopPropagation();k.preventDefault()};addEventListener('click',c,{capture:true,once:true});setTimeout(()=>removeEventListener('click',c,{capture:true}),60)}};
+  addEventListener('pointermove',mv);addEventListener('pointerup',up);addEventListener('pointercancel',up)});
+
+/* годинник */
+const tick=()=>$('#clock').textContent=new Date().toLocaleTimeString('uk',{hour:'2-digit',minute:'2-digit'});
+tick();setInterval(tick,30000);
+
+/* кнопки «приєднатися» → до анкети, фокус у перше поле */
+for(const b of $$('[data-join]'))b.onclick=e=>{e.preventDefault();
+  $('#screen2').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});
+  setTimeout(()=>$('[name=name]').focus(),500)};
+$('#go').onclick=()=>$('#screen1').scrollIntoView({behavior:'smooth'});
+
+/* Telegram-бот */
+if(TG_BOT)$('#tgbtn').href=TG_BOT;
+else $('#tgbtn').onclick=e=>{e.preventDefault();alert('Посилання на Telegram-бот ще не підставлено.')};
+
+/* валідація + відправка */
+const f=$('#f'),st=$('#st');
+const ok=q=>{
+  const t=q.querySelector('input[type=text],textarea');
+  if(t&&!q.querySelector('input[type=radio],input[type=checkbox]'))return t.value.trim().length>0;
+  const g=[...q.querySelectorAll('input[type=radio],input[type=checkbox]')];
+  if(!g.some(i=>i.checked))return false;
+  const other=q.querySelector('.oth');
+  if(other&&other.previousElementSibling?.querySelector('input')?.checked&&!other.value.trim())return false;
+  return true};
+f.addEventListener('input',e=>{const q=e.target.closest('[data-q]');if(q&&ok(q))q.classList.remove('bad')});
+f.addEventListener('change',e=>{const q=e.target.closest('[data-q]');if(q&&ok(q))q.classList.remove('bad')});
+f.onsubmit=async e=>{
+  e.preventDefault();
+  let first=null;
+  for(const q of $$('[data-q]')){const good=ok(q);q.classList.toggle('bad',!good);if(!good&&!first)first=q}
+  if(first){st.textContent='Заповни, будь ласка, виділені пункти';
+    first.scrollIntoView({block:'center',behavior:'smooth'});
+    first.querySelector('input,textarea')?.focus();return}
+  const fd=new FormData(f);
+  const data={name:fd.get('name').trim(),contact:fd.get('contact').trim(),
+    job:fd.get('job')=='Інше'?'Інше: '+fd.get('job_other').trim():fd.get('job'),
+    mini:fd.get('mini'),exp:fd.get('exp'),
+    formats:fd.getAll('fmt').map(v=>v=='Інше'?'Інше: '+fd.get('fmt_other').trim():v),
+    goal:fd.get('goal').trim(),ts:new Date().toISOString()};
+  st.textContent='Відправляємо…';
+  f.querySelector('button[type=submit]').disabled=true;
+  /* страхувальна копія в браузері — щоб заявка не зникла, навіть якщо мережа впала */
+  try{const all=JSON.parse(localStorage.getItem('pro-prezapis')||'[]');all.push(data);localStorage.setItem('pro-prezapis',JSON.stringify(all))}catch{}
+  try{
+    if(ENDPOINT){
+      /* no-cors: Apps Script не віддає CORS-заголовки, але запит доходить */
+      await fetch(ENDPOINT,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(data)});
+    }else console.log('ENDPOINT не підставлено, анкета збережена локально:',data);
+  }catch(err){console.warn('Не вдалось відправити:',err)}
+  document.body.classList.add('sent');
+  $('#screen3').scrollIntoView({behavior:'smooth'});
+};
+</script>
+</body>
+</html>

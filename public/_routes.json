@@ -37,6 +37,12 @@
     "/advent-2027",
     "/advent-2027/*",
     "/advent",
-    "/advent/*"
+    "/advent/*",
+    "/stake-auto",
+    "/stake-auto/*",
+    "/prezapis",
+    "/prezapis/*",
+    "/ai-montazher",
+    "/ai-montazher/*"
   ]
 }
