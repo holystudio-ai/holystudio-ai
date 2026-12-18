@@ -412,23 +412,23 @@ for(const a of $$('[data-doc]')){const u=DOCS[a.hash.slice(1)];if(u)a.href=u;els
 $('#wave').innerHTML=`<path stroke="#57d27c" stroke-width="1.600" d="${Array.from({length:80},(_,i)=>{const h=(i%10<2?13:4+Math.abs(Math.sin(i*1.7))*6);return`M${i*3+1.500} ${15-h}v${h*2}`}).join('')}"/>`;
 
 /* таймер і ціна */
-if(location.hash=='#reset')store.del('hs-montazh-t');
-let t0=+store.get('hs-montazh-t');if(!t0){t0=Date.now();store.set('hs-montazh-t',t0)}
-let over=null;const clock=$('#clock');
-const tick=()=>{const left=Math.max(0,Math.ceil((t0+MINUTES*6e4-Date.now())/1e3)),s=String(Math.floor(left/60)).padStart(2,'0')+':'+String(left%60).padStart(2,'0');
+let t0=Date.now();
+const over=false;const clock=$('#clock');
+let tmr=null;const tick=()=>{const left=Math.max(0,Math.ceil((t0+MINUTES*6e4-Date.now())/1e3)),s=String(Math.floor(left/60)).padStart(2,'0')+':'+String(left%60).padStart(2,'0');
   $$('[data-timer]').forEach(e=>e.textContent=s);clock.textContent=new Date().toLocaleTimeString('uk',{hour:'2-digit',minute:'2-digit'});
-  if(over!==!left){over=!left;$$('[data-price]').forEach(e=>e.innerHTML=over?OLD+' грн':`${PRICE} грн<s>${OLD}</s>`);$('[data-timer-row]').hidden=over;$('[data-timer-row]').style.display=over?'none':'';$('#tray b').hidden=over;$('#disp').textContent=over?OLD:PRICE;}};
-tick();setInterval(tick,1000);
+  if(!left&&tmr){clearInterval(tmr);tmr=null;setInterval(()=>{clock.textContent=new Date().toLocaleTimeString('uk',{hour:'2-digit',minute:'2-digit'})},1000)}};
+$$('[data-price]').forEach(e=>e.innerHTML=`${PRICE} грн<s>${OLD}</s>`);$('#disp').textContent=PRICE;
+tick();tmr=setInterval(tick,1000);
 
 /* купівля */
 const leadSave=d=>{try{const a=JSON.parse(localStorage.getItem('hs-leads')||'[]');a.push(d);localStorage.setItem('hs-leads',JSON.stringify(a))}catch{}};
-const order=()=>{open('Замовлення','cart',`<div class="m">${ic('cart')}<div><h3>HOLYSTUDIO · AI Монтажер</h3><p>4 уроки, 3 готові ролики, скіл, довідник руху і сертифікат.</p></div></div><p class="price">${over?OLD:PRICE} грн</p><form id="lead" novalidate><label>Ваше ім'я<input name="nm" autocomplete="name" required placeholder="Оля"></label><label>Номер телефону<input name="ph" type="tel" autocomplete="tel" required placeholder="+380 67 123 45 67"></label><p class="err" hidden></p><div class="row"><button class="btn" type="submit">Перейти до оплати</button></div><p class="note">Телефон потрібен, щоб надіслати доступ до курсу.</p></form>`);
+const order=()=>{open('Замовлення','cart',`<div class="m">${ic('cart')}<div><h3>HOLYSTUDIO · AI Монтажер</h3><p>4 уроки, 3 готові ролики, скіл, довідник руху і сертифікат.</p></div></div><p class="price">${PRICE} грн</p><form id="lead" novalidate><label>Ваше ім'я<input name="nm" autocomplete="name" required placeholder="Оля"></label><label>Номер телефону<input name="ph" type="tel" autocomplete="tel" required placeholder="+380 67 123 45 67"></label><p class="err" hidden></p><div class="row"><button class="btn" type="submit">Перейти до оплати</button></div><p class="note">Телефон потрібен, щоб надіслати доступ до курсу.</p></form>`);
   const f=$('#lead'),er=f.querySelector('.err');
   f.onsubmit=async e=>{e.preventDefault();
     const nm=f.nm.value.trim(),ph=f.ph.value.trim(),dig=ph.replace(/\D/g,'');
     if(nm.length<2)return fail('Напишіть, будь ласка, ваше ім\'я');
     if(dig.length<10)return fail('Перевірте номер телефону');
-    const data={name:nm,phone:ph,price:over?OLD:PRICE,ts:new Date().toISOString(),page:location.href};
+    const data={name:nm,phone:ph,price:PRICE,ts:new Date().toISOString(),page:location.href};
     leadSave(data);
     if(LEAD_URL){try{await fetch(LEAD_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)})}catch{}}
     if(PAY_URL){location.href=PAY_URL;return}
@@ -497,7 +497,7 @@ const hush=()=>{say.hidden=true;busy=false;clearTimeout(hideT)};
 const fly=el=>{const r=el.getBoundingClientRect(),h=hlop.getBoundingClientRect(),x=Math.max(6,Math.min(innerWidth-h.width-6,r.right-h.width*.15)),y=Math.max(6,Math.min(innerHeight-$('#bar').offsetHeight-h.height-4,r.top+r.height/2-h.height*.45));put(hlop,(hlop._x||0)+x-h.left,(hlop._y||0)+y-h.top);setTimeout(()=>{place();act('wave',1900);act('hop',1000)},950)};
 const home=()=>{put(hlop,0,0);setTimeout(place,950)};
 const lead=(id,sel,t,opts)=>{hush();to(id);let y=-1e9,n=0,k=0;const f=()=>{const v=$(sel).getBoundingClientRect().top;n=Math.abs(v-y)<1?n+1:0;y=v;if(n<8&&++k<240)return requestAnimationFrame(f);fly($(sel));setTimeout(()=>tell(t,opts||[['Дякую',()=>{hush();home()}],['Ще питання',ask]],true),900)};f()};
-const price=()=>over?OLD:PRICE;
+const price=()=>PRICE;
 const ask=()=>tell('Що підказати?',[['Який урок для мене?',quiz],['Скільки коштує?',()=>lead('tariff','#w-tar .cta',`${price()} грн за 4 уроки, скіл, довідник руху і сертифікат. Окремо потрібна підписка Claude Pro.`)],['Я ніколи не монтував',()=>tell('Це не проблема. Монтує Claude, а ти пояснюєш, що має відбуватися в кадрі. Головне - не пропускай перший урок.',[['Покажи програму',()=>lead('program','#day1 h3','Ось він, перший урок. На ньому тримається все інше.')],['Назад',ask]],true)],['Увімкни музику',()=>{ampShow(true);go2();tell('Погнали! Під музику і рендер швидший.',[['Наступний трек',()=>go2(cur+1)],['Вимкни',()=>{amp.pause();hush()}]],true)}],['Розкажи жарт',joke],['Сховайся',()=>{hush();hlop.hidden=true;muted=true;store.set('hs-montazh-h','off')}]],true);
 const quiz=()=>{const a=(d,t)=>()=>tell(t,[['Покажи цей урок',()=>lead('program',`#day${d} h3`,`День ${d}. Прочитай тези, а знизу жовтим - що матимеш на виході.`,[['Забрати курс',()=>{hush();order()}],['Ще питання',ask]])],['Назад',quiz]],true);
   tell('Хто ти?',[['Монтажер',a(1,'Тобі найбільше дасть День 1: як ставити Claude задачу, щоб віддати йому рутинну роботу.')],['SMM',a(2,'Твій день - другий: рілс із фото й відео клієнта під музику.')],['Блогер або експерт',a(4,'Тобі День 4: відео зі спікером, субтитри, графіка й вертикаль.')],['Дизайнер',a(3,'Твій - День 3: моушн-ролик без жодного вихідного файлу.')]],true)};
