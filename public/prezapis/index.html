@@ -95,6 +95,15 @@ body.sent #screen3{display:block}
 @media(max-width:560px){.menu{display:none}}
 @media(pointer:coarse),(max-width:560px){.tb{height:46px;gap:6px;font-size:16px}.tb button{width:36px;height:36px}.tb svg{width:15px;height:15px}.tb .ic{width:24px;height:24px}}
 </style>
+<style>
+@font-face{font-family:'W95FA';src:url('/prezapis/fonts/W95FA.otf') format('opentype');font-weight:400;font-display:block}
+@font-face{font-family:'W95FA';src:url('/prezapis/fonts/W95FA-Bold.otf') format('opentype');font-weight:700;font-display:block}
+/* W95FA — только латиница (167 глифов). Кириллица падает на Onest. */
+:root{--xp:'W95FA',Onest,'Segoe UI',Tahoma,sans-serif}
+body,p,li,td,th,span,div,a,label,input,textarea,button,small,b,strong,em,figcaption,blockquote,
+.tb,.tb b,.menu,.addr,.status,.btn,.cta,.q>legend,.q>.lab,#start,#tray,.tsk{font-family:var(--xp)}
+h1,h2,h3,h4,h5,h6{font-family:Onest,'Segoe UI',Tahoma,sans-serif}
+</style>
 </head>
 <body>
 <div id="wall" aria-hidden="true"></div>
