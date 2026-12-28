@@ -61,6 +61,8 @@
   const openDialog = (title, content) => {
     dialogTitle.textContent = title;
     dialogBody.replaceChildren(content);
+    /* вертикальный ролик — окно уже; запасной путь без :has() */
+    dialog.classList.toggle('is-vertical', content.tagName === 'VIDEO');
     dialog.showModal();
   };
 

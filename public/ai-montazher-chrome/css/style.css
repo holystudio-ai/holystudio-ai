@@ -3082,3 +3082,11 @@ dialog::backdrop {
     transition: none;
   }
 }
+
+/* вертикальний ролик: вікно звужується під кадр 9:16, щоб не було
+   широких чорних полів навколо. Запасний клас .is-vertical — для
+   браузерів без :has(). */
+#dialog:has(video) #dialog .xp-window,
+#dialog.is-vertical #dialog .xp-window {
+  width: min(520px, 94vw);
+}
