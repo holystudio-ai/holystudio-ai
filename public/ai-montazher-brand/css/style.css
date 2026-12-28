@@ -2693,3 +2693,67 @@ dialog header button:hover { color: var(--white); border-color: var(--purple-500
 @media (max-width: 760px) {
   .hero-actions .price-timer { padding: 9px 12px; }
 }
+
+/* ============================================================
+   ПРАВКИ 28.12.2026 (вариант v4)
+   «Спочатку ціна, потім кнопка, а після кнопки таймер
+    у розмір кнопки» — голосове Олі.
+   ============================================================ */
+
+/* Порядок у розмітці вже ціна → кнопка → таймер.
+   Колонка hero-actions отримує фіксовану ширину треку, і кнопка
+   й таймер розтягуються на весь трек — тоді їх getBoundingClientRect()
+   .width збігається рівно, без зазорів. justify-items: start з v3
+   розтягнутись не дає, тому саме для цих двох ставимо stretch. */
+.hero-actions {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.hero-actions > .btn,
+.hero-actions > .price-timer {
+  justify-self: stretch;
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  box-sizing: border-box;
+}
+
+/* Таймер знову на всю ширину кнопки (v3 звузив його під цифри),
+   підпис «ЦІНА ДІЄ ЩЕ» їде разом із ним і лишається зліва.
+   Типографіку цифр (Unbounded, табличні, підкладка) не чіпаємо. */
+.hero-actions > .price-timer {
+  justify-items: start;
+  padding: 12px 16px;
+}
+
+@media (max-width: 760px) {
+  .hero-actions > .price-timer { padding: 9px 12px; }
+}
+
+/* Цифри розтягуються на всю ширину рамки, інакше плашка з цифрами
+   висить зліва, а праворуч лишається порожнеча — таймер читається
+   як напівпорожня коробка. Тепер це цілісний блок у ширину кнопки.
+   Гарнітуру, табличні цифри й підкладку не чіпаємо. */
+.hero-actions > .price-timer b[data-timer],
+.hero-actions > .price-timer b.timer-digits {
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+  text-align: center;
+}
+
+/* Подвійна рамка (зовнішня коробка + підкладка цифр) читається як
+   артефакт: дві фіолетові лінії за кілька пікселів одна від одної.
+   Зовнішня коробка більше не потрібна — роль блока в ширину кнопки
+   тепер виконує сама підкладка з цифрами. Лишаємо підпис + плашку. */
+.hero-actions > .price-timer {
+  border: 0;
+  background: none;
+  box-shadow: none;
+  padding: 0;
+  gap: 8px;
+}
+
+@media (max-width: 760px) {
+  .hero-actions > .price-timer { padding: 0; gap: 6px; }
+}
