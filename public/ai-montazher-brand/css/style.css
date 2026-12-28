@@ -178,7 +178,7 @@ button {
   right: 16px;
   bottom: 16px;
   z-index: 60;
-  display: none;
+  display: flex;
   justify-content: space-between;
   padding: 16px 26px;
   opacity: 0;
@@ -1641,7 +1641,6 @@ dialog header button:hover { color: var(--white); border-color: var(--purple-500
   .week-day-number b { font-size: 34px; }
   .week-details { padding: 4px 24px 32px; }
 
-  .btn-sticky { display: flex; }
   body { padding-bottom: 88px; }
 }
 
@@ -2812,4 +2811,41 @@ dialog.is-vertical {
   height: 100%;
   object-fit: cover;
   display: block;
+}
+
+/* ============================================================
+   СЛОЙ v6: Липкая плашка видна всегда, включая десктоп (1440px)
+   28.12.2026 — Оля: кнопка должна работать и на компьютере.
+   ============================================================ */
+
+/* На відміну від базової + макс-ширину на десктопе, щоб не розтягнутась
+   на весь 1440px нелюдськи. Контейнер центрується та приймає розумну
+   ширину у стилістиці сайту. Дотримуємо prefers-reduced-motion. */
+@media (min-width: 1001px) {
+  .btn-sticky {
+    width: auto;
+    max-width: 540px;
+    left: 50%;
+    right: auto;
+    transform: translate(calc(-50%), 120%);
+    margin-bottom: 0;
+  }
+
+  .btn-sticky.is-visible {
+    transform: translate(calc(-50%), 0);
+  }
+
+  .btn-sticky.is-visible.is-down {
+    transform: translate(calc(-50%), 0);
+  }
+}
+
+@media (min-width: 1001px) and (prefers-reduced-motion: reduce) {
+  .btn-sticky {
+    transform: translate(calc(-50%), 0);
+  }
+
+  .btn-sticky.is-visible.is-down {
+    transform: translate(calc(-50%), 0);
+  }
 }
