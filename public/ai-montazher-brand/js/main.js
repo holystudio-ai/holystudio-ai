@@ -174,17 +174,28 @@
   const stickyButton = $('.btn-sticky');
   const stickyHideBlocks = $$('[data-sticky-hide]');
   let frame = 0;
+  /* Направление прокрутки: вниз — плашка уезжает, вверх — возвращается.
+     Порог в 6px гасит дрожание от инерционного скролла. */
+  let lastY = scrollY;
 
   const onScroll = () => {
     frame = 0;
     const height = innerHeight;
 
     if (!stickyButton) return;
+    const y = scrollY;
+    const delta = y - lastY;
+    if (Math.abs(delta) > 6) {
+      stickyButton.classList.toggle('is-down', delta > 0);
+      lastY = y;
+    }
+
     const nearOwnButton = stickyHideBlocks.some((block) => {
       const rect = block.getBoundingClientRect();
       return rect.top < height * 0.85 && rect.bottom > height * 0.2;
     });
-    const visible = scrollY > height * 0.8 && !nearOwnButton;
+    /* На первом экране плашку не показываем — там своя кнопка. */
+    const visible = y > height * 0.8 && !nearOwnButton;
     stickyButton.classList.toggle('is-visible', visible);
     stickyButton.inert = !visible;
   };

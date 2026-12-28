@@ -2507,3 +2507,176 @@ dialog header button:hover { color: var(--white); border-color: var(--purple-500
 .timeline ul:hover,
 .timeline .shot:hover ~ * ,
 .timeline:hover ul { animation-play-state: paused; }
+
+/* ============================================================
+   ПРАВКИ 28.12.2026 (вариант v3)
+   Порядок блоков повторяет список правок владельца.
+   ============================================================ */
+
+/* ---------- 1. Логотип HOLYSTUDIO вернулся в шапку ----------
+   Метка мини-курса остаётся рядом с ним; ссылки уходят вправо.
+   Логотип — готовый хромовый файл, без перекраса и свечения. */
+.hero-nav { gap: 20px; }
+
+.hero-nav-logo {
+  flex: none;
+  display: block;
+  text-decoration: none;
+}
+
+.hero-nav-logo img {
+  width: clamp(120px, 11vw, 150px);
+}
+
+.hero-nav-tag {
+  margin: 0;
+  color: var(--purple-500);
+}
+
+.hero-nav-links { margin-left: auto; }
+
+/* ---------- 6. Дескриптор немного крупнее ----------
+   2. ...и воздух после него: место, освободившееся от убранной
+   строки «4 уроки…», уходит сюда, а не делает экран короче. */
+.hero-lead {
+  font-size: clamp(19px, 1.85vw, 26px);
+  line-height: 1.42;
+  margin: 0 0 clamp(26px, 3.2vw, 44px);
+}
+
+/* ---------- 3. Цена по ЛЕВОМУ краю ----------
+   Колонка цена/таймер/кнопка выравнивается по левому краю своей
+   колонки, иначе justify-items: center из v2 тянет цену в центр. */
+.hero-actions {
+  display: grid;
+  justify-items: start;
+  gap: 14px;
+  max-width: 520px;
+}
+
+.hero-price {
+  justify-content: flex-start;
+  align-items: baseline;
+  gap: 16px;
+  margin: 0;
+  text-align: left;
+  width: 100%;
+}
+
+/* ---------- 4. Фирменные цифры таймера ----------
+   Перенесена типографика крупного таймера с /ai-montazher: подложка
+   под разрядами + табличные (моноширинные) цифры. Шрифт там Onest —
+   по брендбуку он недопустим, поэтому взято только начертание и
+   подложка, а гарнитура наша, Unbounded 800. Размер не меняем. */
+.hero-actions .price-timer b[data-timer],
+.hero-actions .price-timer b.timer-digits {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(34px, 4vw, 52px);
+  line-height: 1;
+  /* табличные цифры: разряды не «прыгают» при каждом тике */
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum" 1, "lnum" 1;
+  letter-spacing: 0.04em;
+  color: var(--white);
+  background: rgba(0, 0, 0, 0.55);
+  border: 1px solid var(--purple-600);
+  border-radius: var(--radius-0);
+  padding: 8px 18px 7px;
+  box-shadow: inset 0 0 22px rgba(168, 85, 247, 0.22);
+  text-shadow: 0 0 26px rgba(168, 85, 247, 0.55);
+}
+
+/* ---------- 7. Текст «Ми рекламний відеопродакшн…» по ЛЕВОМУ краю ----------
+   Заголовок «ХТО ТАКІ HOLYSTUDIO» остаётся по центру. */
+.about-text {
+  max-width: 900px;
+  margin: 0 auto;
+  text-align: left;
+}
+
+.about-text p { text-align: left; }
+
+/* ---------- 8. Карточки 12+/2/8+ — всегда ТРИ В РЯД ----------
+   Анимация последовательного появления (.is-in) не трогается. */
+.about-numbers {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+/* ---------- 9. Липкая плашка: текст и цена одной группой по центру ---------- */
+.btn-sticky {
+  justify-content: center;
+  gap: 10px;
+  text-align: center;
+}
+
+/* ---------- Телефон ---------- */
+@media (max-width: 760px) {
+  .hero-nav { justify-content: center; flex-wrap: wrap; gap: 10px; }
+  .hero-nav-logo img { width: 104px; }
+  .hero-nav-tag { font-size: 10px; letter-spacing: 0.1em; margin-left: 0; }
+
+  .hero-lead { font-size: 17px; margin-bottom: 18px; }
+
+  .hero-actions { gap: 12px; max-width: none; width: 100%; justify-items: start; }
+
+  .hero-actions .price-timer b[data-timer],
+  .hero-actions .price-timer b.timer-digits {
+    font-size: 32px;
+    padding: 6px 14px 5px;
+  }
+
+  /* Три карточки в ряд на телефоне: поля и подписи мельче,
+     цифры остаются крупными и фиолетовыми. */
+  .about-numbers {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+    margin-bottom: 48px;
+  }
+
+  .about-numbers li { padding: 14px 8px; gap: 8px; }
+  .about-numbers b { font-size: clamp(22px, 7vw, 30px); color: var(--purple-500); }
+  .about-numbers .ring { padding: 6px 8px; }
+  .about-numbers p { font-size: 11px; line-height: 1.3; }
+
+  /* низ страницы не должен уезжать под липкую плашку */
+  body { padding-bottom: 104px; }
+}
+
+@media (max-width: 400px) {
+  .about-numbers { gap: 6px; }
+  .about-numbers li { padding: 12px 6px; }
+  .about-numbers p { font-size: 10px; }
+}
+
+/* ---------- 9б. Липкая плашка: компактнее + прячется при прокрутке вниз ----------
+   Содержимое теперь одной группой по центру, поэтому плашке не нужна
+   прежняя высота. При прокрутке вниз она уезжает за край, при прокрутке
+   вверх возвращается; на первом экране её нет (класс is-visible ставит JS). */
+.btn-sticky {
+  justify-content: center;
+  gap: 10px;
+  text-align: center;
+  padding: 11px 20px;
+  font-size: 15px;
+  line-height: 1.2;
+}
+
+.btn-sticky span:last-child { font-weight: 800; }
+
+/* Уехала вниз, пока листают вниз */
+.btn-sticky.is-visible.is-down {
+  opacity: 0;
+  transform: translateY(140%);
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btn-sticky { transition: none; }
+  /* без анимации появления: плашка просто есть или её нет */
+  .btn-sticky.is-visible.is-down {
+    opacity: 1;
+    transform: translateY(0);
+    pointer-events: auto;
+  }
+}
