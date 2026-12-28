@@ -43,6 +43,10 @@
     "/prezapis",
     "/prezapis/*",
     "/ai-montazher",
-    "/ai-montazher/*"
+    "/ai-montazher/*",
+    "/ai-montazher-calendar",
+    "/ai-montazher-calendar/*",
+    "/ai-montazher-chrome",
+    "/ai-montazher-chrome/*"
   ]
 }
