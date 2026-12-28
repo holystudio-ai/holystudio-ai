@@ -87,6 +87,51 @@
     if (!dialog.open) dialogBody.replaceChildren();
   });
 
+  /* ---------- Лента кадров: останавливаем, когда к ней тянутся ----------
+     Лента едет непрерывно, и попасть мышью по кадру трудно: он уезжает
+     из-под курсора. Останавливаем её, пока указатель внутри. */
+  const timelineTrack = $('.timeline ul');
+  const timelineBand = $('.timeline');
+  if (timelineTrack && timelineBand) {
+    const setPlay = (state) => { timelineTrack.style.animationPlayState = state; };
+    timelineBand.addEventListener('pointerenter', () => setPlay('paused'));
+    timelineBand.addEventListener('pointerleave', () => setPlay('running'));
+    timelineBand.addEventListener('focusin', () => setPlay('paused'));
+    timelineBand.addEventListener('focusout', () => setPlay('running'));
+  }
+
+  /* ---------- Лента кадров: открыть кадр крупно ----------
+     У этих роликов нет видеофайлов (есть только кадры), поэтому
+     по клику показываем сам кадр во весь экран в том же окне. */
+  $$('[data-shot]').forEach((button) => {
+    button.addEventListener('click', () => {
+      const image = document.createElement('img');
+      image.src = button.dataset.shot;
+      image.alt = 'Кадр із ролика, змонтованого через Claude';
+      openDialog('Змонтовано через Claude', image);
+    });
+  });
+
+  /* ---------- Карточки выезжают по очереди при прокрутке ----------
+     Без поддержки IntersectionObserver и при reduce motion показываем сразу. */
+  const revealItems = $$('[data-reveal]');
+  if (revealItems.length) {
+    if (reducedMotion || !('IntersectionObserver' in window)) {
+      revealItems.forEach((item) => item.classList.add('is-in'));
+    } else {
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          const group = [...entry.target.parentElement.children];
+          entry.target.style.transitionDelay = group.indexOf(entry.target) * 140 + 'ms';
+          entry.target.classList.add('is-in');
+          observer.unobserve(entry.target);
+        });
+      }, { threshold: 0.2 });
+      revealItems.forEach((item) => observer.observe(item));
+    }
+  }
+
   /* ---------- Работы учеников ----------
      Видео загружается только после нажатия на обложку. */
   $$('[data-case]').forEach((button) => {
