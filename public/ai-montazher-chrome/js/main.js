@@ -66,7 +66,7 @@
 
   $$('[data-video]').forEach((button) => {
     button.addEventListener('click', () => {
-      openDialog(button.dataset.title, createVideo(button.dataset.video));
+      openDialog(button.dataset.title, createVideo(button.dataset.video, button.dataset.poster));
     });
   });
 
