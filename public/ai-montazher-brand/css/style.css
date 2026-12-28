@@ -2757,3 +2757,59 @@ dialog header button:hover { color: var(--white); border-color: var(--purple-500
 @media (max-width: 760px) {
   .hero-actions > .price-timer { padding: 0; gap: 6px; }
 }
+
+/* ---------- Слой v5: липкая плашка видна всегда, кроме видимой CTA ----------
+   Прежнее поведение «вниз — прячется, вверх — возвращается» отменено:
+   правило .is-down больше не применяется. Видимостью управляет JS через
+   IntersectionObserver по настоящим кнопкам покупки — класс .is-visible. */
+.btn-sticky.is-visible.is-down {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
+/* низ страницы не уезжает под плашку и на десктопе */
+body {
+  padding-bottom: 96px;
+}
+
+@media (max-width: 760px) {
+  body { padding-bottom: 104px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btn-sticky { transition: none; }
+}
+
+/* ---------- Слой v5б: вертикальные ролики продакшену ----------
+   Ролики 9:16, поэтому окно сужается под кадр, а высота ведёт размер:
+   иначе в широком окне остаются чёрные поля по бокам. */
+dialog:has(.dialog-body video),
+dialog.is-vertical {
+  max-width: min(94vw, 520px);
+}
+
+.dialog-body video {
+  width: auto;
+  max-width: 100%;
+  height: min(78svh, 900px);
+  max-height: 78svh;
+  aspect-ratio: 9 / 16;
+  margin-inline: auto;
+}
+
+@media (max-width: 560px) {
+  .dialog-body video {
+    width: 100%;
+    height: auto;
+    max-height: 74svh;
+  }
+}
+
+/* кнопка-кадр в ленте: постер + иконка play */
+.timeline .shot img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}

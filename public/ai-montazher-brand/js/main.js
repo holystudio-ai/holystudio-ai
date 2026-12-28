@@ -61,12 +61,14 @@
   const openDialog = (title, content) => {
     dialogTitle.textContent = title;
     dialogBody.replaceChildren(content);
+    /* вертикальный ролик — окно уже; запасной путь для браузеров без :has() */
+    dialog.classList.toggle('is-vertical', content.tagName === 'VIDEO');
     dialog.showModal();
   };
 
   $$('[data-video]').forEach((button) => {
     button.addEventListener('click', () => {
-      openDialog(button.dataset.title, createVideo(button.dataset.video));
+      openDialog(button.dataset.title, createVideo(button.dataset.video, button.dataset.poster));
     });
   });
 
@@ -99,18 +101,6 @@
     timelineBand.addEventListener('focusin', () => setPlay('paused'));
     timelineBand.addEventListener('focusout', () => setPlay('running'));
   }
-
-  /* ---------- Лента кадров: открыть кадр крупно ----------
-     У этих роликов нет видеофайлов (есть только кадры), поэтому
-     по клику показываем сам кадр во весь экран в том же окне. */
-  $$('[data-shot]').forEach((button) => {
-    button.addEventListener('click', () => {
-      const image = document.createElement('img');
-      image.src = button.dataset.shot;
-      image.alt = 'Кадр із ролика, змонтованого через Claude';
-      openDialog('Змонтовано через Claude', image);
-    });
-  });
 
   /* ---------- Карточки выезжают по очереди при прокрутке ----------
      Без поддержки IntersectionObserver и при reduce motion показываем сразу. */
@@ -168,43 +158,38 @@
     });
   });
 
-  /* ---------- Прокрутка ----------
-     Кнопка внизу экрана видна на телефоне и планшете после первого экрана
-     и прячется у блоков с data-sticky-hide, где есть своя кнопка. */
+  /* ---------- Липкая кнопка покупки ----------
+     Правило простое: кнопка видна всегда, КРОМЕ случая, когда на экране
+     уже есть настоящая кнопка покупки (первый экран, тариф, финал и т.д.).
+     Считаем это через IntersectionObserver по самим кнопкам — надёжнее,
+     чем мерить пиксели. Прятания "при прокрутке вниз" больше нет. */
   const stickyButton = $('.btn-sticky');
-  const stickyHideBlocks = $$('[data-sticky-hide]');
-  let frame = 0;
-  /* Направление прокрутки: вниз — плашка уезжает, вверх — возвращается.
-     Порог в 6px гасит дрожание от инерционного скролла. */
-  let lastY = scrollY;
 
-  const onScroll = () => {
-    frame = 0;
-    const height = innerHeight;
+  if (stickyButton) {
+    const PAY = 'start=ZGw6MzUxODM2';
+    /* все настоящие CTA с тем же deeplink, кроме самой плашки */
+    const ctas = $$('a[href*="' + PAY + '"], button[data-buy]')
+      .filter((el) => el !== stickyButton && !el.closest('.btn-sticky'));
 
-    if (!stickyButton) return;
-    const y = scrollY;
-    const delta = y - lastY;
-    if (Math.abs(delta) > 6) {
-      stickyButton.classList.toggle('is-down', delta > 0);
-      lastY = y;
+    const onScreen = new Set();
+    const apply = () => {
+      const visible = onScreen.size === 0;
+      stickyButton.classList.toggle('is-visible', visible);
+      stickyButton.inert = !visible;
+    };
+
+    if (ctas.length && 'IntersectionObserver' in window) {
+      const io = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) onScreen.add(entry.target);
+          else onScreen.delete(entry.target);
+        });
+        apply();
+      }, { threshold: 0 });
+      ctas.forEach((el) => io.observe(el));
     }
-
-    const nearOwnButton = stickyHideBlocks.some((block) => {
-      const rect = block.getBoundingClientRect();
-      return rect.top < height * 0.85 && rect.bottom > height * 0.2;
-    });
-    /* На первом экране плашку не показываем — там своя кнопка. */
-    const visible = y > height * 0.8 && !nearOwnButton;
-    stickyButton.classList.toggle('is-visible', visible);
-    stickyButton.inert = !visible;
-  };
-
-  addEventListener('scroll', () => {
-    if (!frame) frame = requestAnimationFrame(onScroll);
-  }, { passive: true });
-  addEventListener('resize', onScroll);
-  onScroll();
+    apply();
+  }
 })();
 
 /* Таймер обратного отсчёта цены: 10 минут от загрузки страницы.
