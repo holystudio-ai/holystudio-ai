@@ -47,6 +47,8 @@
     "/ai-montazher-calendar",
     "/ai-montazher-calendar/*",
     "/ai-montazher-chrome",
-    "/ai-montazher-chrome/*"
+    "/ai-montazher-chrome/*",
+    "/ai-montazher-brand",
+    "/ai-montazher-brand/*"
   ]
 }
