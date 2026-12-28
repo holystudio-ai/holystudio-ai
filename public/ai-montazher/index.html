@@ -126,11 +126,20 @@ a.btn.cta{color:#fff;font:700 18px/1.15 var(--h)}.cta{font:700 18px/1.15 var(--h
 .logos{grid-column:1/-1;border:1px solid #c5c1ae;border-radius:5px;padding:18px 14px 14px;position:relative}.logos>b{position:absolute;top:-12px;left:12px;background:var(--face);padding:0 6px;font-weight:400;color:#0b3fb0}.logos ul{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}@media(max-width:700px){.logos ul{grid-template-columns:repeat(2,minmax(0,1fr))}}.logos li:has(img){border:1px solid #d5d1bf}.logos li{height:58px;background:#fff;border:1px dashed #8a8fa5;display:grid;place-items:center;color:#555;font-size:14px}.logos img{max-width:82%;max-height:38px;filter:brightness(0);opacity:.78}.wm-logo{width:min(330px,80%);display:block;margin:0 0 14px -8px}
 .works{grid-template-columns:repeat(5,minmax(0,1fr));display:grid;gap:12px;background:#fff;padding:clamp(14px,2.4vw,28px)}.works h2{grid-column:1/-1;font-size:clamp(22px,2.4vw,30px)}.works>:is(a,button){border:1px solid transparent;border-radius:3px;background:none;padding:6px;font:inherit;font-size:15px;line-height:1.3;color:inherit;text-decoration:none;text-align:left;cursor:pointer}.works>:is(a,button):hover{background:#dbe7fb;border-color:#7da2ce}.works .th{display:grid;place-items:center;aspect-ratio:16/10;background:#000 center/cover;border:1px solid #444;margin-bottom:7px}.works .th svg{width:42px}.works b{display:block}#w-works{margin-top:24px}
 @media(max-width:760px){.about{grid-template-columns:minmax(0,1fr)}.works{grid-template-columns:repeat(2,minmax(0,1fr));gap:4px}.works>:nth-child(2){grid-column:1/-1}}
+/* Бегущая строка логотипов брендов (правка 28.12).
+   Набор LOGOS дублируется в JS, лента едет translateX 0 -> -50% без стыка. */
+.logos{overflow:visible}
+.logos .logos-marquee{overflow:hidden}
+.logos ul{display:flex;width:max-content;gap:0;grid-template-columns:none;animation:logos-scroll 52s linear infinite}
+.logos li{flex:0 0 auto;width:150px;margin-right:8px}
+@media(max-width:700px){.logos ul{grid-template-columns:none}.logos li{width:124px}}
+@keyframes logos-scroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@media(prefers-reduced-motion:reduce){.logos ul{animation:none}}
 </style>
 <section id="about"><div class="win" data-t="Властивості: HOLYSTUDIO" data-i="pc"><div class="about">
 <div><img class="wm-logo" src="/ai-montazher/img/logo.webp" alt="HOLYSTUDIO"><h2>Хто такі HOLYSTUDIO</h2><p>Ми рекламний відеопродакшн. 12+ років знімаємо й монтуємо рекламу для брендів, а щодня ще й контент для соцмереж: рілси, моушн, відео зі спікерами.</p><p>Два місяці тому ми перевели монтаж рілсів на Claude. Відтоді жоден ролик у нашому продакшені не змонтований руками. Команда пояснює задум, а Claude збирає ролик за нашими правилами.</p></div>
 <ul class="nums"><li><b>12+</b>років у рекламі</li><li><b>2</b>місяці без жодного рілса, змонтованого руками</li><li><b>8+</b>років досвіду в спікера курсу</li></ul>
-<div class="logos"><b>Бренди, з якими ми працювали</b><ul id="logos"></ul></div></div></div>
+<div class="logos"><b>Бренди, з якими ми працювали</b><div class="logos-marquee"><ul id="logos"></ul></div></div></div></div>
 <div class="win" id="w-works" data-t="Наші роботи" data-i="film"><div class="works" id="worksgrid"><h2>Ролики, які ми зробили для брендів</h2></div></div></section>
 
 <style>
@@ -390,7 +399,7 @@ dlg.onclose=()=>{dlg.classList.remove('wide');put(dlg.firstElementChild,0,0);dlg
 const ok='<div class="row"><button class="btn" data-x>OK</button></div>';
 
 /* контент від команди */
-$('#logos').innerHTML=LOGOS.length?LOGOS.map(l=>`<li><img src="${esc(l)}" alt="${esc(l.split('/').pop().split('.')[0])}" loading="lazy"></li>`).join(''):Array(8).fill('<li>логотип</li>').join('');
+$('#logos').innerHTML=LOGOS.length?[...LOGOS,...LOGOS].map((l,i)=>`<li${i>=LOGOS.length?' aria-hidden="true"':''}><img src="${esc(l)}" alt="${i>=LOGOS.length?'':esc(l.split('/').pop().split('.')[0])}" loading="lazy"></li>`).join(''):Array(8).fill('<li>логотип</li>').join('');
 $('#worksgrid').insertAdjacentHTML('beforeend',WORKS.map((w,i)=>{const h=`<span class="th" style="background-image:url(${esc(w.img)})">${play}</span><b>${esc(w.t)}</b>${esc(w.k)}`;return w.yt?`<a href="${esc(w.yt)}" target="_blank" rel="noopener">${h}</a>`:`<button data-w="${i}">${h}</button>`}).join(''));
 $('#worksgrid').onclick=e=>{const b=e.target.closest('[data-w]');if(!b)return;const w=WORKS[b.dataset.w];amp.pause();dlg.classList.add('wide');open(w.t,'film',`<video src="${esc(w.src)}" poster="${esc(w.img)}" controls autoplay playsinline></video>`)};
 const vids=VIDEOS.length?VIDEOS:Array.from({length:20},(_,i)=>({name:`rils_${String(i+1).padStart(2,'0')}.mp4`,i}));

@@ -150,3 +150,21 @@
   addEventListener('resize', onScroll);
   onScroll();
 })();
+
+/* Таймер обратного отсчёта цены: 10 минут от загрузки страницы.
+   Все элементы [data-timer] получают MM:SS каждую секунду, на нуле замирают на 00:00. */
+(() => {
+  const MINUTES = 10;
+  const nodes = document.querySelectorAll('[data-timer]');
+  if (!nodes.length) return;
+  const end = Date.now() + MINUTES * 60000;
+  let id = null;
+  const tick = () => {
+    const left = Math.max(0, Math.ceil((end - Date.now()) / 1000));
+    const text = String(Math.floor(left / 60)).padStart(2, '0') + ':' + String(left % 60).padStart(2, '0');
+    nodes.forEach((n) => { n.textContent = text; });
+    if (!left && id) { clearInterval(id); id = null; }
+  };
+  tick();
+  id = setInterval(tick, 1000);
+})();
