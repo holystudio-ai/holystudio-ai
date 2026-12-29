@@ -3810,16 +3810,20 @@ dialog::backdrop {
     display: block;
     order: -1;
     margin: 0;
-    font-size: calc(15 * var(--unit));
+    /* одна строка под самым верхним краем: кегль ужимается до ширины экрана */
+    font-size: min(calc(13 * var(--unit)), 3.05vw);
     font-weight: 600;
-    line-height: 1.32;
+    line-height: 1.25;
     text-align: center;
-    letter-spacing: -0.01em;
+    letter-spacing: -0.02em;
+    white-space: nowrap;
     z-index: 4;
   }
 
   .hero-course .pixel-logo {
-    --logo-pixel: calc(1.2 * var(--unit));
+    /* логотип в em от кегля подписи: иначе он не ужимается вместе с текстом
+       и строка в nowrap вылезает за край экрана */
+    --logo-pixel: 0.082em;
     display: inline-block;
     vertical-align: baseline;
     margin: 0 0 0 calc(1 * var(--unit));
@@ -3831,7 +3835,7 @@ dialog::backdrop {
     width: calc(390 * var(--unit));
     height: auto;
     min-height: min(100svh, calc(820 * var(--unit)));
-    padding: calc(14 * var(--unit)) calc(20 * var(--unit)) calc(16 * var(--unit));
+    padding: 0 calc(20 * var(--unit)) calc(16 * var(--unit));
     margin: 0 auto;
     box-sizing: border-box;
   }
