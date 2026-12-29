@@ -166,7 +166,7 @@
   const stickyButton = $('.btn-sticky');
 
   if (stickyButton) {
-    const PAY = 'start=ZGw6MzUxODM2';
+    const PAY = 'start=ZGw6MzUyNzA5';
     /* все настоящие CTA с тем же deeplink, кроме самой плашки */
     const ctas = $$('a[href*="' + PAY + '"], button[data-buy]')
       .filter((el) => el !== stickyButton && !el.closest('.btn-sticky'));

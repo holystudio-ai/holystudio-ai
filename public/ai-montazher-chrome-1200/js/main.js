@@ -174,7 +174,7 @@
   const stickyButton = $('.btn-sticky');
 
   if (stickyButton) {
-    const PAY = 'start=ZGw6MzUxODM2';
+    const PAY = 'start=ZGw6MzUyNzA5';
     const ctas = $$('a[href*="' + PAY + '"]').filter((el) => el !== stickyButton);
 
     const onScreen = new Set();
