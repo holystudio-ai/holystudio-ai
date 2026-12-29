@@ -100,15 +100,46 @@
     });
   });
 
-  $$('[data-scroll]').forEach((button) => {
-    button.addEventListener('click', () => {
-      const rail = $('#cases-rail');
-      rail.scrollBy({
-        left: button.dataset.scroll * Math.min(rail.clientWidth * 0.8, 720),
-        behavior: reducedMotion ? 'auto' : 'smooth',
+  /* ---------- Горизонтальные рельсы: работы учеников и лента роликов ----------
+     Стрелки лежат поверх кадров, на краях гаснут. */
+  const bindRail = (rail, buttons) => {
+    if (!rail) return;
+
+    const step = () => Math.min(rail.clientWidth * 0.8, 720);
+
+    const sync = () => {
+      const max = rail.scrollWidth - rail.clientWidth - 2;
+      buttons.forEach((button) => {
+        const back = Number(button.dataset.scroll || button.dataset.railScroll) < 0;
+        button.disabled = back ? rail.scrollLeft <= 2 : rail.scrollLeft >= max;
+      });
+    };
+
+    buttons.forEach((button) => {
+      button.addEventListener('click', () => {
+        const dir = Number(button.dataset.scroll || button.dataset.railScroll);
+        rail.scrollBy({ left: dir * step(), behavior: reducedMotion ? 'auto' : 'smooth' });
       });
     });
-  });
+
+    rail.addEventListener('scroll', sync, { passive: true });
+    addEventListener('resize', sync);
+    sync();
+  };
+
+  bindRail($('#cases-rail'), $$('.cases-rail-wrap [data-scroll]'));
+  bindRail($('#reels-rail'), $$('.timeline [data-rail-scroll]'));
+
+  /* ---------- Спикер: половина регалий, остальное по кнопке ---------- */
+  const speakerMore = $('[data-speaker-more]');
+  if (speakerMore) {
+    const list = $('#speaker-list');
+    speakerMore.addEventListener('click', () => {
+      const open = list.classList.toggle('is-open');
+      speakerMore.setAttribute('aria-expanded', open);
+      speakerMore.textContent = open ? 'Згорнути' : 'Показати всі регалії';
+    });
+  }
 
   /* ---------- Программа: дни курса ----------
      На компьютере один день всегда открыт, на телефоне открытый день можно свернуть. */
@@ -125,32 +156,36 @@
     });
   });
 
-  /* ---------- Прокрутка ----------
-     Кнопка внизу экрана видна на телефоне и планшете после первого экрана
-     и прячется у блоков с data-sticky-hide, где есть своя кнопка. */
+  /* ---------- Липкая кнопка покупки ----------
+     Правило: кнопка видна всегда ниже первого экрана и пропадает,
+     когда в кадре уже есть настоящая кнопка покупки с тем же deeplink.
+     Считаем по самим кнопкам через IntersectionObserver — надёжнее пикселей.
+     Работает и на телефоне, и на компьютере. */
   const stickyButton = $('.btn-sticky');
-  const stickyHideBlocks = $$('[data-sticky-hide]');
-  let frame = 0;
 
-  const onScroll = () => {
-    frame = 0;
-    const height = innerHeight;
+  if (stickyButton) {
+    const PAY = 'start=ZGw6MzUxODM2';
+    const ctas = $$('a[href*="' + PAY + '"]').filter((el) => el !== stickyButton);
 
-    if (!stickyButton) return;
-    const nearOwnButton = stickyHideBlocks.some((block) => {
-      const rect = block.getBoundingClientRect();
-      return rect.top < height * 0.85 && rect.bottom > height * 0.2;
-    });
-    const visible = scrollY > height * 0.8 && !nearOwnButton;
-    stickyButton.classList.toggle('is-visible', visible);
-    stickyButton.inert = !visible;
-  };
+    const onScreen = new Set();
+    const apply = () => {
+      const visible = onScreen.size === 0;
+      stickyButton.classList.toggle('is-visible', visible);
+      stickyButton.inert = !visible;
+    };
 
-  addEventListener('scroll', () => {
-    if (!frame) frame = requestAnimationFrame(onScroll);
-  }, { passive: true });
-  addEventListener('resize', onScroll);
-  onScroll();
+    if (ctas.length && 'IntersectionObserver' in window) {
+      const io = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) onScreen.add(entry.target);
+          else onScreen.delete(entry.target);
+        });
+        apply();
+      }, { threshold: 0 });
+      ctas.forEach((el) => io.observe(el));
+    }
+    apply();
+  }
 })();
 
 /* Таймер обратного отсчёта цены: 10 минут от загрузки страницы.

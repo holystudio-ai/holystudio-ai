@@ -371,6 +371,16 @@ h1 {
   --logo-pixel: 2.2px;
 }
 
+.hero-nav-tag {
+  margin-right: auto;
+  padding-left: calc(18 * var(--unit));
+  font-size: calc(13 * var(--unit));
+  font-weight: 500;
+  line-height: 1.25;
+  color: #4a5562;
+  max-width: calc(260 * var(--unit));
+}
+
 .hero-nav a:first-child {
   margin-right: auto;
 }
@@ -549,7 +559,7 @@ h1 {
 
 .hero .keyboard-wrap {
   left: calc(300 * var(--unit));
-  top: calc(560 * var(--unit));
+  top: calc(478 * var(--unit));
 }
 
 .keyboard {
@@ -662,43 +672,89 @@ h1 {
   z-index: 8;
 }
 
+/* Дескриптор стоит НАД кнопкой — это была главная претензия владельца:
+   раньше он висел сбоку и читался уже после кнопки. Кладём его в свободную
+   левую колонку под заголовком, на лёгкую бумажную подложку, чтобы текст
+   не спорил с 3D-объектами. */
 .hero-lead {
-  left: calc(56 * var(--unit));
+  left: calc(52 * var(--unit));
   top: calc(300 * var(--unit));
-  width: calc(306 * var(--unit));
-  font-size: max(16px, calc(22 * var(--unit)));
+  width: calc(392 * var(--unit));
+  text-align: left;
+  font-size: max(16px, calc(21 * var(--unit)));
   font-weight: 600;
-  line-height: 1.36;
-  z-index: 3;
+  line-height: 1.34;
+  z-index: 7;
+  padding: calc(18 * var(--unit)) calc(22 * var(--unit));
+  border-left: 5px solid var(--blue);
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.86);
+  backdrop-filter: blur(3px);
+  box-shadow: 0 8px 22px rgba(30, 70, 120, 0.14);
 }
 
+/* Цена + таймер — прямо под кнопкой, в её ширину. */
 .hero-price {
-  z-index: 3;
-  left: calc(1128 * var(--unit));
-  top: calc(462 * var(--unit));
-  width: calc(276 * var(--unit));
-  border-left: 5px solid var(--blue);
-  background: #dcecfb;
-  border-radius: 9px;
-  padding: calc(15 * var(--unit)) calc(18 * var(--unit));
+  z-index: 6;
+  left: 50%;
+  translate: -50% 0;
+  top: calc(788 * var(--unit));
+  width: calc(487 * var(--unit));
+  background: none;
+  border: 0;
+  border-radius: 0;
+  padding: 0;
+  box-shadow: none;
   font-size: max(15px, calc(18.5 * var(--unit)));
   line-height: 1.35;
-  box-shadow: 0 6px 16px rgba(30, 70, 120, 0.16);
+  text-align: center;
 }
 
-.hero-price b {
+.hero-price > b {
   display: block;
-  font-size: 1.75em;
-  line-height: 1.1;
+  font-size: calc(44 * var(--unit));
+  line-height: 1.05;
   letter-spacing: -0.045em;
-  margin-bottom: 4px;
+  margin-bottom: calc(7 * var(--unit));
+  font-weight: 800;
+}
+
+/* Перечёркнутая старая цена — красным, как просила владелец. */
+.hero-price > b s {
+  color: #d92c2c;
+  text-decoration-color: #d92c2c;
+  text-decoration-thickness: 0.09em;
+}
+
+/* Таймер — ровно в ширину кнопки. */
+.hero-price .price-timer {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: calc(10 * var(--unit));
+  width: 100%;
+  margin: 0;
+  box-sizing: border-box;
+  min-height: calc(44 * var(--unit));
+  padding: 0 calc(14 * var(--unit));
+  border-radius: calc(12 * var(--unit));
+  background: #dcecfb;
+  border: 1px solid rgba(30, 90, 170, 0.22);
+  font-size: calc(17 * var(--unit));
+  font-weight: 600;
+  color: #1b3f6b;
+}
+
+.hero-price .price-timer b[data-timer] {
+  font-variant-numeric: tabular-nums;
+  font-weight: 800;
+  color: #0c2c54;
 }
 
 .hero-price s {
   font-size: 0.6em;
-  font-weight: 500;
+  font-weight: 600;
   margin-left: 0.4em;
-  color: #4a5562;
 }
 
 .hero-lead small {
@@ -907,28 +963,40 @@ h1 {
 
 .timeline {
   position: relative;
-  margin: 64px 0 60px;
-  height: 462px;
+  margin: 56px 0 56px;
 }
 
+/* Было: абсолютная marquee-лента под декоративной рамкой «кинопленки».
+   Рамка (z-index:3) перекрывала кадры синими полосами и резала их —
+   именно это владелец видела как «зависло, не листается, не видно».
+   Теперь это обычный горизонтальный рельс: листается пальцем, колесом
+   и стрелками, кадр 9:16 виден целиком. */
 .timeline ul {
-  position: absolute;
-  left: 0;
-  top: 18px;
   display: flex;
-  width: max-content;
-  height: 426px;
-  animation: marquee 100s linear infinite;
+  gap: 14px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+  scroll-snap-type: x proximity;
+  padding: 10px max(28px, calc(50vw - 620px));
+  scroll-padding-left: max(28px, calc(50vw - 620px));
 }
 
-.timeline:hover ul {
-  animation-play-state: paused;
+.timeline ul::-webkit-scrollbar {
+  display: none;
 }
 
 .timeline li {
+  flex: 0 0 auto;
+  width: calc(426px * 9 / 16);
   height: 426px;
-  aspect-ratio: 9/16;
-  border-right: 2px solid #fff;
+  border: 0;
+  border-radius: 18px;
+  overflow: hidden;
+  scroll-snap-align: start;
+  background: #0b1016;
+  box-shadow: 0 14px 30px rgba(10, 40, 90, 0.18);
 }
 
 .timeline img {
@@ -937,77 +1005,66 @@ h1 {
   object-fit: cover;
 }
 
-.timeline::before {
-  content: "";
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  width: max(0px, calc(50vw - 640px));
-  background: rgba(243, 246, 249, 0.78);
-  z-index: 2;
-  left: 0;
-}
+/* ---------- Стрелки листания поверх кадров ---------- */
 
-.timeline::after {
-  content: "";
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  width: max(0px, calc(50vw - 640px));
-  background: rgba(243, 246, 249, 0.78);
-  z-index: 2;
-  right: 0;
-}
-
-.timeline-frame {
-  position: absolute;
-  z-index: 3;
-  left: max(6px, calc(50vw - 660px));
-  right: max(6px, calc(50vw - 660px));
-  top: 0;
-  bottom: 0;
-  border: 18px solid var(--blue);
-  border-width: 18px 40px;
-  border-radius: 26px;
-  pointer-events: none;
-  box-shadow: 0 20px 40px rgba(10, 60, 150, 0.3), inset 0 0 0 2px rgba(255, 255, 255, 0.4);
-}
-
-.timeline-frame::before {
-  content: "";
+.rail-arrow {
   position: absolute;
   top: 50%;
-  width: 13px;
-  height: 46px;
-  margin-top: -23px;
-  border: solid #fff;
-  border-width: 0 0 0 6px;
-  border-radius: 3px;
-  left: -23px;
+  translate: 0 -50%;
+  z-index: 4;
+  width: 54px;
+  height: 54px;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.92);
+  box-shadow: 0 6px 18px rgba(10, 40, 90, 0.28);
+  cursor: pointer;
+  transition: background 0.18s, scale 0.18s;
 }
 
-.timeline-frame::after {
-  content: "";
-  position: absolute;
-  top: 50%;
-  width: 13px;
-  height: 46px;
-  margin-top: -23px;
-  border: solid #fff;
-  border-width: 0 0 0 6px;
-  border-radius: 3px;
-  right: -29px;
-}
-
-.timeline-frame i {
-  position: absolute;
-  left: 38%;
-  top: -34px;
-  bottom: -34px;
-  width: 7px;
-  border-radius: 9px;
+.rail-arrow:hover {
   background: #fff;
-  box-shadow: 0 0 0 1px rgba(20, 50, 90, 0.25), 0 4px 12px rgba(0, 20, 50, 0.4);
+  scale: 1.06;
+}
+
+.rail-arrow:active {
+  scale: 0.96;
+}
+
+.rail-arrow:focus-visible {
+  outline: 3px solid var(--blue);
+  outline-offset: 3px;
+}
+
+.rail-arrow::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 13px;
+  height: 13px;
+  border: solid #15385f;
+  border-width: 3px 3px 0 0;
+  margin: -7px 0 0 -9px;
+  rotate: 45deg;
+}
+
+.rail-arrow-prev {
+  left: max(12px, calc(50vw - 648px));
+}
+
+.rail-arrow-prev::before {
+  rotate: -135deg;
+  margin-left: -5px;
+}
+
+.rail-arrow-next {
+  right: max(12px, calc(50vw - 648px));
+}
+
+.rail-arrow[disabled] {
+  opacity: 0;
+  pointer-events: none;
 }
 
 /* ---------- Ошибки ---------- */
@@ -1618,6 +1675,63 @@ h1 {
 
 /* ---------- Цена ---------- */
 
+/* Регалии: видна половина, остальное раскрывается кнопкой. */
+.speaker-list {
+  overflow: hidden;
+}
+
+.speaker-list:not(.is-open) {
+  max-height: 14.5em;
+  mask-image: linear-gradient(#000 60%, transparent);
+  -webkit-mask-image: linear-gradient(#000 60%, transparent);
+}
+
+.speaker-more {
+  margin-top: 18px;
+  padding: 12px 24px;
+  border: 1px solid var(--blue);
+  border-radius: 12px;
+  background: #fff;
+  color: var(--blue);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.18s, color 0.18s;
+}
+
+.speaker-more:hover {
+  background: var(--blue);
+  color: #fff;
+}
+
+.speaker-more:focus-visible {
+  outline: 3px solid var(--blue);
+  outline-offset: 3px;
+}
+
+/* ---------- Таймер в карточке тарифа ---------- */
+.price-card .price-card-timer {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 18px;
+  min-height: 58px;
+  border-radius: 14px;
+  background: #dcecfb;
+  border: 1px solid rgba(30, 90, 170, 0.22);
+  font-size: 19px;
+  font-weight: 600;
+  color: #1b3f6b;
+}
+
+.price-card .price-card-timer b[data-timer] {
+  font-variant-numeric: tabular-nums;
+  font-weight: 800;
+  font-size: 1.12em;
+  color: #0c2c54;
+}
+
 .price-card li::before {
   content: "";
   position: absolute;
@@ -1711,6 +1825,35 @@ h1 {
   font-size: 17px;
 }
 
+/* ---------- Акцентные плашки в тексте ----------
+   Выделяем только смысловое: цифры, названия, суть. */
+
+mark.m-blue,
+mark.m-white,
+mark.m-dark {
+  padding: 0.08em 0.36em;
+  border-radius: 7px;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+  font-weight: 700;
+}
+
+mark.m-blue {
+  background: var(--blue);
+  color: #fff;
+}
+
+mark.m-white {
+  background: #fff;
+  color: #11212f;
+  box-shadow: inset 0 0 0 1px #d2dbe4;
+}
+
+mark.m-dark {
+  background: #13202d;
+  color: #fff;
+}
+
 /* ---------- Работы учеников ---------- */
 
 .cases {
@@ -1731,14 +1874,8 @@ h1 {
   margin-top: 22px;
 }
 
-.cases-arrows {
-  display: flex;
-  gap: 16px;
-}
-
-.cases-arrows .keycap:active {
-  translate: 0 5px;
-  box-shadow: 0 1px 0 #9aa6b4;
+.cases-rail-wrap {
+  position: relative;
 }
 
 #cases-rail {
@@ -1875,8 +2012,10 @@ h1 {
   text-align: center;
   display: grid;
   justify-items: center;
-  padding-top: 110px;
-  padding-bottom: 110px;
+  padding-top: 96px;
+  /* было 110px: вместе с perspective-коробкой клавиатуры внизу
+     оставался пустой кусок почти в экран */
+  padding-bottom: 52px;
   overflow: clip;
 }
 
@@ -1925,6 +2064,8 @@ h1 {
 .final .keyboard-wrap {
   --unit: min(100vw/1000, 1.22px);
   max-width: 100%;
+  /* перспективная коробка выше самой клавиатуры — срезаем лишнее снизу */
+  margin-bottom: calc(-36 * var(--unit));
 }
 
 /* ---------- Подвал ---------- */
@@ -1946,10 +2087,41 @@ footer span {
   margin-right: auto;
 }
 
-/* ---------- Кнопка внизу экрана на телефоне ---------- */
+/* ---------- Липкая кнопка покупки ----------
+   Раньше была только на телефоне (display:none выше 1000px).
+   Владелец подтвердила: нужна и на компьютере. На широком экране
+   это не плашка во всю ширину, а компактная панель по центру. */
 
 .btn-sticky {
-  display: none;
+  position: fixed;
+  z-index: 50;
+  left: 50%;
+  bottom: 22px;
+  translate: -50% 140px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 28px;
+  width: min(520px, calc(100vw - 48px));
+  min-height: 66px;
+  padding: 0 28px;
+  font-size: 21px;
+  opacity: 0;
+  transition: translate 0.28s, opacity 0.28s;
+}
+
+.btn-sticky.is-visible {
+  translate: -50% 0;
+  opacity: 1;
+}
+
+.btn-sticky span:last-child {
+  font-weight: 800;
+}
+
+/* страницу снизу подпираем, чтобы контент не уезжал под плашку */
+body {
+  padding-bottom: 104px;
 }
 
 /* ---------- Окно с видео ---------- */
@@ -2074,6 +2246,12 @@ dialog::backdrop {
   }
 
   .hero-nav a:not(:first-child):not(.hero-nav-icon) {
+    display: none;
+  }
+
+  /* на телефоне подпись студии не помещается рядом с логотипом —
+     первый экран отдаём офферу */
+  .hero-nav-tag {
     display: none;
   }
 
@@ -2217,7 +2395,9 @@ dialog::backdrop {
 
   .hero-lead {
     left: calc(20 * var(--unit));
-    width: calc(350 * var(--unit));
+    right: calc(20 * var(--unit));
+    translate: none;
+    width: auto;
     top: calc(692 * var(--unit));
     font-size: calc(17 * var(--unit));
     text-align: center;
@@ -2339,31 +2519,28 @@ dialog::backdrop {
   }
 
   .timeline {
-    height: 352px;
-    margin: 44px 0 46px;
+    margin: 36px 0 40px;
   }
 
   .timeline ul {
-    height: 324px;
-    top: 14px;
+    gap: 10px;
+    padding: 8px 20px;
+    scroll-padding-left: 20px;
   }
 
   .timeline li {
-    height: 324px;
+    width: calc(330px * 9 / 16);
+    height: 330px;
+    border-radius: 14px;
   }
 
-  .timeline-frame {
-    border-width: 14px 26px;
-    border-radius: 20px;
+  .rail-arrow {
+    width: 44px;
+    height: 44px;
   }
 
-  .timeline-frame::before {
-    left: -15px;
-  }
-
-  .timeline-frame::after {
-    right: -22px;
-  }
+  .rail-arrow-prev { left: 8px; }
+  .rail-arrow-next { right: 8px; }
 
   .errors .errors-alerts {
     height: auto;
@@ -2751,26 +2928,16 @@ dialog::backdrop {
 
   footer {
     flex-direction: column;
-    padding: 26px 20px 104px;
+    padding: 26px 20px 30px;
   }
 
   .btn-sticky {
-    position: fixed;
-    display: flex;
-    left: 14px;
-    right: 14px;
-    bottom: calc(16px + env(safe-area-inset-bottom));
-    z-index: 50;
-    justify-content: space-between;
+    width: calc(100vw - 28px);
+    bottom: calc(14px + env(safe-area-inset-bottom));
     padding: 0 22px;
     min-height: 60px;
     font-size: 19px;
-    translate: 0 110px;
-    transition: translate 0.25s;
-  }
-
-  .btn-sticky.is-visible {
-    translate: 0 0;
+    gap: 16px;
   }
 
 }
@@ -2894,8 +3061,7 @@ dialog::backdrop {
   }
 
   .btn-sticky {
-    left: auto;
-    width: 360px;
+    width: 420px;
   }
 
 }
@@ -2913,10 +3079,6 @@ dialog::backdrop {
 
   html {
     scroll-behavior: auto;
-  }
-
-  .timeline {
-    overflow-x: auto;
   }
 
 }
@@ -3035,63 +3197,45 @@ dialog::backdrop {
   .hero .context-menu { top: calc(344 * var(--unit)); }
   .hero .highlight { top: calc(390 * var(--unit)); }
 
-  /* клавиатура с кнопкой покупки */
-  .hero .keyboard-wrap { top: calc(400 * var(--unit)); }
+  /* клавиатура с кнопкой покупки — сразу под дескриптором */
+  .hero .keyboard-wrap { top: calc(478 * var(--unit)); }
 
-  /* лид поднимаем вплотную под кнопку и ужимаем */
+  /* Дескриптор идёт НАД кнопкой — главная претензия владельца.
+     Порядок на первом экране: дескриптор -> кнопка -> цена -> таймер. */
   .hero-lead {
-    top: calc(620 * var(--unit));
+    top: calc(400 * var(--unit));
     font-size: calc(15.5 * var(--unit));
     line-height: 1.3;
-  }
-
-  .hero-lead small {
-    font-size: 0.86em;
-    margin-top: 0.45em;
-    padding-top: 0.45em;
   }
 
   /* ЦЕНА: на мобильном раньше была display:none — из-за этого
      1500 и 2500 вообще не попадали в первый экран. Возвращаем
      её отдельной плашкой внизу, по центру, вместе с таймером. */
+  /* Цена и таймер — прямо под кнопкой, таймер в ширину кнопки. */
   .hero-price {
-    left: calc(20 * var(--unit));
-    right: calc(20 * var(--unit));
+    left: calc(11.5 * var(--unit));
+    right: calc(11.5 * var(--unit));
     width: auto;
-    top: calc(726 * var(--unit));
-    padding: calc(10 * var(--unit)) calc(14 * var(--unit));
-    font-size: calc(14 * var(--unit));
-    line-height: 1.28;
-    text-align: left;
-    display: flex;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 0 calc(12 * var(--unit));
+    translate: none;
+    display: block;
+    top: calc(676 * var(--unit));
+    padding: 0;
+    background: none;
+    border: 0;
+    box-shadow: none;
+    text-align: center;
   }
 
-  .hero-price b {
-    display: inline-block;
-    margin: 0;
-    font-size: calc(27 * var(--unit));
+  .hero-price > b {
+    font-size: calc(38 * var(--unit));
+    margin-bottom: calc(8 * var(--unit));
   }
 
   .hero-price .price-timer {
-    margin: 0 0 0 auto;
-    gap: calc(7 * var(--unit));
-  }
-
-  .hero-price .price-timer b[data-timer] {
+    min-height: calc(46 * var(--unit));
     font-size: calc(16 * var(--unit));
-    padding: calc(6 * var(--unit)) calc(9 * var(--unit)) calc(7 * var(--unit));
+    border-radius: calc(12 * var(--unit));
   }
-
-  /* подпись «4 уроки…» занимает всю ширину под ценой и таймером */
-  .hero-price .price-meta {
-    flex-basis: 100%;
-    margin-top: calc(4 * var(--unit));
-  }
-
-  /* br внутри оставляем: без него «хвилин» и «1 урок» слипаются */
 }
 
 /* Узкий бюджетный телефон 360x640: холста 830 не хватает,
@@ -3115,10 +3259,15 @@ dialog::backdrop {
 
   .hero .keyboard-wrap { top: calc(318 * var(--unit)); }
 
-  /* на таком экране лид уводим под сгиб: приоритет у связки оффера */
-  .hero-lead { display: none; }
+  /* дескриптор остаётся, но ужимается: порядок важнее иллюстрации */
+  .hero-lead {
+    top: calc(330 * var(--unit));
+    font-size: calc(14 * var(--unit));
+  }
 
-  .hero-price { top: calc(600 * var(--unit)); }
+  .hero .keyboard-wrap { top: calc(400 * var(--unit)); }
+
+  .hero-price { top: calc(566 * var(--unit)); }
 }
 
 /* ---------- Слой v5: ролики продакшену (клікабельні) ---------- */
