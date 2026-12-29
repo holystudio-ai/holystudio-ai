@@ -9,9 +9,9 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600&family=Cormorant:ital,wght@1,600&family=Inter:ital,wght@0,400..800;1,900&family=JetBrains+Mono:wght@400..700&display=swap">
-    <link rel="stylesheet" href="/ai-montazher-chrome/css/style.css?v=20261228d">
+    <link rel="stylesheet" href="/ai-montazher-chrome/css/style.css?v=20261229a">
   </head>
-  <body>
+  <body data-build="chrome-v2-20261229a">
     <div class="page-bg" aria-hidden="true"></div>
     <main>
 
@@ -27,6 +27,7 @@
             <a href="#cases">роботи учнів</a>
             <a href="#tariff">1500 грн</a>
           </div>
+          <span class="hero-nav-tag">Міні-курс від HOLYSTUDIO, рекламного відеопродакшену</span>
         </header>
         <div class="hero-stage">
           <img class="chrome chrome-arch" src="/ai-montazher-chrome/img/chrome-arch.webp" alt width="1300" height="960">
@@ -40,9 +41,7 @@
             <p>Пришвидш свою роботу, делегувавши монтаж Claude: від сирих дублів до готового ролика без жодної монтажної програми</p>
             <a class="btn" href="https://telegram.me/HOLYSTUDIO_AI_bot?start=ZGw6MzUxODM2" target="_blank" rel="noopener">Забрати AI Монтажер</a>
           </div>
-          <p class="hero-note hero-note-course">Міні-курс від HOLYSTUDIO, рекламного відеопродакшену</p>
-          <div class="hero-note hero-note-left"><b>4 уроки</b>1 урок на день</div>
-          <div class="hero-note hero-note-right"><b>1500 грн<s>2500</s></b><span class="price-timer">Ціна діє ще <b data-timer>10:00</b></span>~160 хвилин</div>
+          <div class="hero-note hero-note-right"><b>1500 грн<s>2500</s></b><span class="price-timer">Ціна діє ще <b data-timer>10:00</b></span></div>
         </div>
       </section>
 
@@ -123,8 +122,10 @@
           <h2 class="section-title"><span class="font-display">ось що Claude вже монтує</span> <span class="font-script">в нашому продакшені</span></h2>
           <p>Кожен ролик нижче зібраний через Claude. Ми пояснили задум, дали референси і правили як режисери.</p>
         </div>
-        <div class="marquee">
-          <ul>
+        <div class="marquee reels-rail-wrap">
+          <button class="rail-arrow rail-arrow-prev" type="button" data-rail-scroll="-1" aria-label="Попередні ролики"></button>
+          <button class="rail-arrow rail-arrow-next" type="button" data-rail-scroll="1" aria-label="Наступні ролики"></button>
+          <ul id="reels-rail" tabindex="0" aria-label="Ролики продакшену">
             <li><button class="reel-play" data-video="/ai-montazher/reels/the-book.mp4" data-poster="/ai-montazher/reels/the-book.jpg" data-title="THE BOOK" aria-label="Дивитися: THE BOOK"><img src="/ai-montazher/reels/the-book.jpg" alt="Кадр із ролика" loading="lazy" width="540" height="960"><i class="play-icon"></i></button></li>
             <li><button class="reel-play" data-video="/ai-montazher/reels/amic-30-11.mp4" data-poster="/ai-montazher/reels/amic-30-11.jpg" data-title="AMIC" aria-label="Дивитися: AMIC"><img src="/ai-montazher/reels/amic-30-11.jpg" alt="Кадр із ролика" loading="lazy" width="540" height="960"><i class="play-icon"></i></button></li>
             <li><button class="reel-play" data-video="/ai-montazher/reels/veliki-ekrany.mp4" data-poster="/ai-montazher/reels/veliki-ekrany.jpg" data-title="Великі екрани" aria-label="Дивитися: Великі екрани"><img src="/ai-montazher/reels/veliki-ekrany.jpg" alt="Кадр із ролика" loading="lazy" width="540" height="960"><i class="play-icon"></i></button></li>
@@ -145,26 +146,6 @@
             <li><button class="reel-play" data-video="/ai-montazher/reels/seriya-3-27-11.mp4" data-poster="/ai-montazher/reels/seriya-3-27-11.jpg" data-title="Серія 3" aria-label="Дивитися: Серія 3"><img src="/ai-montazher/reels/seriya-3-27-11.jpg" alt="Кадр із ролика" loading="lazy" width="540" height="960"><i class="play-icon"></i></button></li>
             <li><button class="reel-play" data-video="/ai-montazher/reels/ryls-web-1-09-11.mp4" data-poster="/ai-montazher/reels/ryls-web-1-09-11.jpg" data-title="Рилс веб №1" aria-label="Дивитися: Рилс веб №1"><img src="/ai-montazher/reels/ryls-web-1-09-11.jpg" alt="Кадр із ролика" loading="lazy" width="540" height="960"><i class="play-icon"></i></button></li>
             <li><button class="reel-play" data-video="/ai-montazher/reels/ryls-web-3-13-11.mp4" data-poster="/ai-montazher/reels/ryls-web-3-13-11.jpg" data-title="Рилс веб №3" aria-label="Дивитися: Рилс веб №3"><img src="/ai-montazher/reels/ryls-web-3-13-11.jpg" alt="Кадр із ролика" loading="lazy" width="540" height="960"><i class="play-icon"></i></button></li>
-            <li aria-hidden="true"><button class="reel-play" data-video="/ai-montazher/reels/the-book.mp4" data-poster="/ai-montazher/reels/the-book.jpg" data-title="THE BOOK" tabindex="-1"><img src="/ai-montazher/reels/the-book.jpg" alt loading="lazy" width="540" height="960"><i class="play-icon"></i></button></li>
-            <li aria-hidden="true"><button class="reel-play" data-video="/ai-montazher/reels/amic-30-11.mp4" data-poster="/ai-montazher/reels/amic-30-11.jpg" data-title="AMIC" tabindex="-1"><img src="/ai-montazher/reels/amic-30-11.jpg" alt loading="lazy" width="540" height="960"><i class="play-icon"></i></button></li>
-            <li aria-hidden="true"><button class="reel-play" data-video="/ai-montazher/reels/veliki-ekrany.mp4" data-poster="/ai-montazher/reels/veliki-ekrany.jpg" data-title="Великі екрани" tabindex="-1"><img src="/ai-montazher/reels/veliki-ekrany.jpg" alt loading="lazy" width="540" height="960"><i class="play-icon"></i></button></li>
-            <li aria-hidden="true"><button class="reel-play" data-video="/ai-montazher/reels/try-mentory-18-11.mp4" data-poster="/ai-montazher/reels/try-mentory-18-11.jpg" data-title="Три ментори" tabindex="-1"><img src="/ai-montazher/reels/try-mentory-18-11.jpg" alt loading="lazy" width="540" height="960"><i class="play-icon"></i></button></li>
-            <li aria-hidden="true"><button class="reel-play" data-video="/ai-montazher/reels/intensyv-24-10.mp4" data-poster="/ai-montazher/reels/intensyv-24-10.jpg" data-title="Інтенсив" tabindex="-1"><img src="/ai-montazher/reels/intensyv-24-10.jpg" alt loading="lazy" width="540" height="960"><i class="play-icon"></i></button></li>
-            <li aria-hidden="true"><button class="reel-play" data-video="/ai-montazher/reels/nadyvlenist-25-10.mp4" data-poster="/ai-montazher/reels/nadyvlenist-25-10.jpg" data-title="Надивленість" tabindex="-1"><img src="/ai-montazher/reels/nadyvlenist-25-10.jpg" alt loading="lazy" width="540" height="960"><i class="play-icon"></i></button></li>
-            <li aria-hidden="true"><button class="reel-play" data-video="/ai-montazher/reels/realnist-27-10.mp4" data-poster="/ai-montazher/reels/realnist-27-10.jpg" data-title="Реальність" tabindex="-1"><img src="/ai-montazher/reels/realnist-27-10.jpg" alt loading="lazy" width="540" height="960"><i class="play-icon"></i></button></li>
-            <li aria-hidden="true"><button class="reel-play" data-video="/ai-montazher/reels/ai-chy-realnist-25-12.mp4" data-poster="/ai-montazher/reels/ai-chy-realnist-25-12.jpg" data-title="AI чи реальність" tabindex="-1"><img src="/ai-montazher/reels/ai-chy-realnist-25-12.jpg" alt loading="lazy" width="540" height="960"><i class="play-icon"></i></button></li>
-            <li aria-hidden="true"><button class="reel-play" data-video="/ai-montazher/reels/hochu-poprobuy-09-12.mp4" data-poster="/ai-montazher/reels/hochu-poprobuy-09-12.jpg" data-title="Хочу / Спробуй" tabindex="-1"><img src="/ai-montazher/reels/hochu-poprobuy-09-12.jpg" alt loading="lazy" width="540" height="960"><i class="play-icon"></i></button></li>
-            <li aria-hidden="true"><button class="reel-play" data-video="/ai-montazher/reels/luskunchyk-15-12.mp4" data-poster="/ai-montazher/reels/luskunchyk-15-12.jpg" data-title="Лускунчик" tabindex="-1"><img src="/ai-montazher/reels/luskunchyk-15-12.jpg" alt loading="lazy" width="540" height="960"><i class="play-icon"></i></button></li>
-            <li aria-hidden="true"><button class="reel-play" data-video="/ai-montazher/reels/advent-19-12.mp4" data-poster="/ai-montazher/reels/advent-19-12.jpg" data-title="Адвент — монтаж" tabindex="-1"><img src="/ai-montazher/reels/advent-19-12.jpg" alt loading="lazy" width="540" height="960"><i class="play-icon"></i></button></li>
-            <li aria-hidden="true"><button class="reel-play" data-video="/ai-montazher/reels/advent-zhenya.mp4" data-poster="/ai-montazher/reels/advent-zhenya.jpg" data-title="Адвент: Женя" tabindex="-1"><img src="/ai-montazher/reels/advent-zhenya.jpg" alt loading="lazy" width="540" height="960"><i class="play-icon"></i></button></li>
-            <li aria-hidden="true"><button class="reel-play" data-video="/ai-montazher/reels/katya-advent.mp4" data-poster="/ai-montazher/reels/katya-advent.jpg" data-title="Адвент: Катя" tabindex="-1"><img src="/ai-montazher/reels/katya-advent.jpg" alt loading="lazy" width="540" height="960"><i class="play-icon"></i></button></li>
-            <li aria-hidden="true"><button class="reel-play" data-video="/ai-montazher/reels/ng-14-12.mp4" data-poster="/ai-montazher/reels/ng-14-12.jpg" data-title="Новий рік" tabindex="-1"><img src="/ai-montazher/reels/ng-14-12.jpg" alt loading="lazy" width="540" height="960"><i class="play-icon"></i></button></li>
-            <li aria-hidden="true"><button class="reel-play" data-video="/ai-montazher/reels/backstage-affx-27-11.mp4" data-poster="/ai-montazher/reels/backstage-affx-27-11.jpg" data-title="Бекстейдж AFFX" tabindex="-1"><img src="/ai-montazher/reels/backstage-affx-27-11.jpg" alt loading="lazy" width="540" height="960"><i class="play-icon"></i></button></li>
-            <li aria-hidden="true"><button class="reel-play" data-video="/ai-montazher/reels/seriya-1-25-11.mp4" data-poster="/ai-montazher/reels/seriya-1-25-11.jpg" data-title="Серія 1" tabindex="-1"><img src="/ai-montazher/reels/seriya-1-25-11.jpg" alt loading="lazy" width="540" height="960"><i class="play-icon"></i></button></li>
-            <li aria-hidden="true"><button class="reel-play" data-video="/ai-montazher/reels/seriya-2-26-11.mp4" data-poster="/ai-montazher/reels/seriya-2-26-11.jpg" data-title="Серія 2" tabindex="-1"><img src="/ai-montazher/reels/seriya-2-26-11.jpg" alt loading="lazy" width="540" height="960"><i class="play-icon"></i></button></li>
-            <li aria-hidden="true"><button class="reel-play" data-video="/ai-montazher/reels/seriya-3-27-11.mp4" data-poster="/ai-montazher/reels/seriya-3-27-11.jpg" data-title="Серія 3" tabindex="-1"><img src="/ai-montazher/reels/seriya-3-27-11.jpg" alt loading="lazy" width="540" height="960"><i class="play-icon"></i></button></li>
-            <li aria-hidden="true"><button class="reel-play" data-video="/ai-montazher/reels/ryls-web-1-09-11.mp4" data-poster="/ai-montazher/reels/ryls-web-1-09-11.jpg" data-title="Рилс веб №1" tabindex="-1"><img src="/ai-montazher/reels/ryls-web-1-09-11.jpg" alt loading="lazy" width="540" height="960"><i class="play-icon"></i></button></li>
-            <li aria-hidden="true"><button class="reel-play" data-video="/ai-montazher/reels/ryls-web-3-13-11.mp4" data-poster="/ai-montazher/reels/ryls-web-3-13-11.jpg" data-title="Рилс веб №3" tabindex="-1"><img src="/ai-montazher/reels/ryls-web-3-13-11.jpg" alt loading="lazy" width="540" height="960"><i class="play-icon"></i></button></li>
           </ul>
         </div>
         <img class="chrome chrome-result" src="/ai-montazher-chrome/img/chrome-ribbon.webp" alt loading="lazy">
@@ -648,6 +629,6 @@
         <div class="dialog-body"></div>
       </div>
     </dialog>
-    <script src="/ai-montazher-chrome/js/main.js?v=20261228d"></script>
+    <script src="/ai-montazher-chrome/js/main.js?v=20261229a"></script>
   </body>
 </html>

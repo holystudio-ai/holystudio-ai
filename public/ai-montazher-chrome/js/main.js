@@ -100,37 +100,53 @@
     });
   });
 
-  $$('[data-scroll]').forEach((button) => {
-    button.addEventListener('click', () => {
-      const rail = $('#cases-rail');
-      rail.scrollBy({
-        left: button.dataset.scroll * Math.min(rail.clientWidth * 0.8, 720),
-        behavior: reducedMotion ? 'auto' : 'smooth',
+  /* ---------- Горизонтальные рельсы: работы учеников и лента роликов ----------
+     Стрелки лежат поверх кадров, на краях гаснут. Рельс берёт фокус и
+     листается стрелками клавиатуры. */
+  const bindRail = (rail, buttons) => {
+    if (!rail) return;
+
+    const step = () => Math.min(rail.clientWidth * 0.8, 720);
+
+    const sync = () => {
+      const max = rail.scrollWidth - rail.clientWidth - 2;
+      buttons.forEach((button) => {
+        const back = Number(button.dataset.scroll || button.dataset.railScroll) < 0;
+        button.disabled = back ? rail.scrollLeft <= 2 : rail.scrollLeft >= max;
+      });
+    };
+
+    const scroll = (dir) => {
+      rail.scrollBy({ left: dir * step(), behavior: reducedMotion ? 'auto' : 'smooth' });
+    };
+
+    buttons.forEach((button) => {
+      button.addEventListener('click', () => {
+        scroll(Number(button.dataset.scroll || button.dataset.railScroll));
       });
     });
-  });
 
-  /* ---------- Прокрутка ----------
-     После первого экрана фон темнеет (класс is-scrolled на <html>).
-     Кнопка внизу экрана видна на телефоне и планшете после первого экрана
-     и прячется у блоков с data-sticky-hide, где есть своя кнопка. */
-  const stickyButton = $('.btn-sticky');
-  const stickyHideBlocks = $$('[data-sticky-hide]');
+    rail.addEventListener('keydown', (event) => {
+      if (event.key === 'ArrowRight') scroll(1);
+      else if (event.key === 'ArrowLeft') scroll(-1);
+      else return;
+      event.preventDefault();
+    });
+
+    rail.addEventListener('scroll', sync, { passive: true });
+    addEventListener('resize', sync);
+    sync();
+  };
+
+  bindRail($('#cases-rail'), $$('.cases-arrows [data-scroll]'));
+  bindRail($('#reels-rail'), $$('.marquee [data-rail-scroll]'));
+
+  /* ---------- Прокрутка: фон темнеет после первого экрана ---------- */
   let frame = 0;
 
   const onScroll = () => {
     frame = 0;
-    const height = innerHeight;
-    document.documentElement.classList.toggle('is-scrolled', scrollY > height * 0.55);
-
-    if (!stickyButton) return;
-    const nearOwnButton = stickyHideBlocks.some((block) => {
-      const rect = block.getBoundingClientRect();
-      return rect.top < height * 0.85 && rect.bottom > height * 0.2;
-    });
-    const visible = scrollY > height * 0.8 && !nearOwnButton;
-    stickyButton.classList.toggle('is-visible', visible);
-    stickyButton.inert = !visible;
+    document.documentElement.classList.toggle('is-scrolled', scrollY > innerHeight * 0.55);
   };
 
   addEventListener('scroll', () => {
@@ -138,6 +154,36 @@
   }, { passive: true });
   addEventListener('resize', onScroll);
   onScroll();
+
+  /* ---------- Липкая кнопка покупки ----------
+     Видна всегда и пропадает, когда в кадре уже есть настоящая кнопка
+     покупки с тем же deeplink. Считаем по самим кнопкам через
+     IntersectionObserver — надёжнее пикселей. И на телефоне, и на компьютере. */
+  const stickyButton = $('.btn-sticky');
+
+  if (stickyButton) {
+    const PAY = 'start=ZGw6MzUxODM2';
+    const ctas = $$('a[href*="' + PAY + '"]').filter((el) => el !== stickyButton);
+
+    const onScreen = new Set();
+    const apply = () => {
+      const visible = onScreen.size === 0;
+      stickyButton.classList.toggle('is-visible', visible);
+      stickyButton.inert = !visible;
+    };
+
+    if (ctas.length && 'IntersectionObserver' in window) {
+      const io = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) onScreen.add(entry.target);
+          else onScreen.delete(entry.target);
+        });
+        apply();
+      }, { threshold: 0 });
+      ctas.forEach((el) => io.observe(el));
+    }
+    apply();
+  }
 })();
 
 /* Таймер обратного отсчёта цены: 10 минут от загрузки страницы.
