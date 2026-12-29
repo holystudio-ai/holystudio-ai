@@ -128,7 +128,13 @@
   };
 
   bindRail($('#cases-rail'), $$('.cases-rail-wrap [data-scroll]'));
-  bindRail($('#reels-rail'), $$('.timeline [data-rail-scroll]'));
+
+  /* Рельсы с data-rail: каждая рельса берёт стрелки СВОЕЙ обёртки,
+     поэтому ролики продакшену и кейсы листаются независимо. */
+  $$('[data-rail]').forEach((rail) => {
+    const wrap = rail.closest('.timeline') || rail.parentElement;
+    bindRail(rail, $$('[data-rail-scroll]', wrap));
+  });
 
   /* ---------- Спикер: половина регалий, остальное по кнопке ---------- */
   const speakerMore = $('[data-speaker-more]');
@@ -155,6 +161,26 @@
       });
     });
   });
+
+  /* ---------- Закреплённый таймер сверху ----------
+     На первом экране цена и таймер УЖЕ видны в оффере, поэтому полоска
+     сверху там была бы дублем. Показываем её только когда герой прокручен. */
+  const timerBar = $('.timer-sticky');
+  const hero = $('.hero');
+
+  if (timerBar && hero) {
+    const applyBar = (show) => timerBar.classList.toggle('is-visible', show);
+
+    if ('IntersectionObserver' in window) {
+      const io = new IntersectionObserver(
+        (entries) => entries.forEach((entry) => applyBar(!entry.isIntersecting)),
+        { threshold: 0 },
+      );
+      io.observe(hero);
+    } else {
+      applyBar(true);
+    }
+  }
 
   /* ---------- Липкая кнопка покупки ----------
      Правило: кнопка видна всегда ниже первого экрана и пропадает,

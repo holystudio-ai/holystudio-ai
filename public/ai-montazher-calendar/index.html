@@ -9,9 +9,13 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..800&display=swap">
-    <link rel="stylesheet" href="/ai-montazher-calendar/css/style.css?v=20261228e">
+    <link rel="stylesheet" href="/ai-montazher-calendar/css/style.css?v=20261229c">
   </head>
-  <body data-build="calendar-v2-20261228e">
+  <body data-build="calendar-v2-20261229c">
+    <div class="timer-sticky" role="status">
+      <span class="timer-sticky-price">1500 грн<s>2500</s></span>
+      <span class="timer-sticky-left">Ціна діє ще <b data-timer>10:00</b></span>
+    </div>
     <main>
 
       <!-- Первый экран -->
@@ -46,28 +50,20 @@
             <b style="left: calc(1164 * var(--unit)); top: calc(840 * var(--unit))">23</b>
             <b style="left: calc(1344 * var(--unit)); top: calc(840 * var(--unit))">24</b>
           </div>
-          <h1>AI<br>монтажер</h1>
           <div class="hero-window"></div>
           <img class="hero-robot" src="/ai-montazher-calendar/img/robot.webp" alt="Claude у краватці">
           <div class="selection" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
           <svg data-drag class="ai-badge" viewBox="0 0 120 134" aria-hidden="true"><defs><linearGradient id="h1" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#39a5ff"/><stop offset=".5" stop-color="#0b2b63"/><stop offset="1" stop-color="#ff7a2b"/></linearGradient><linearGradient id="h2" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fff"/><stop offset=".48" stop-color="#8d99a8"/><stop offset=".52" stop-color="#e9eef3"/><stop offset="1" stop-color="#76828f"/></linearGradient></defs><path fill="url(#h1)" d="M60 2 116 35v64L60 132 4 99V35z"/><path fill="#0a0d14" d="M60 9 110 38.500v57L60 125 10 95.500v-57z"/><path fill="none" stroke="#1d7ad8" stroke-width="2" d="M60 19 101 43v48L60 115 19 91V43z"/><text x="60" y="86" text-anchor="middle" font-family="Inter,Arial" font-weight="900" font-size="56" letter-spacing="-3" fill="url(#h2)">AI</text></svg>
           <svg data-drag class="folder" viewBox="0 0 146 116" aria-hidden="true"><defs><linearGradient id="f1" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#a5dcfb"/><stop offset="1" stop-color="#5fb4ee"/></linearGradient></defs><path fill="#4b9fdc" d="M6 14a10 10 0 0 1 10-10h34c5 0 7 2 10 6l3 4h67a10 10 0 0 1 10 10v20H6z"/><path fill="url(#f1)" d="M4 34a9 9 0 0 1 9-9h120a9 9 0 0 1 9 9l-3 69a10 10 0 0 1-10 9H17a10 10 0 0 1-10-9z"/></svg>
           <img class="laptop" data-drag src="/ai-montazher-calendar/img/laptop.webp" alt>
-          <div class="keyboard-wrap">
-            <div class="keyboard">
-              <div aria-hidden="true"><i>й</i><i>ц</i><i>у</i><i>к</i><i>е</i><i>н</i><i>г</i><i>ш</i><i>щ</i><i>з</i><i>х</i></div>
-              <div aria-hidden="true" style="padding: 0 2.5%"><i>ф</i><i>і</i><i>в</i><i>а</i><i>п</i><i>р</i><i>о</i><i>л</i><i>д</i><i>ж</i></div>
-              <div aria-hidden="true"><i class="key-dark">⇧</i><i>я</i><i>ч</i><i>с</i><i>м</i><i>и</i><i>т</i><i>ь</i><i>б</i><i>ю</i><i class="key-dark">⌫</i></div>
-              <div>
-                <i class="key-dark key-numbers" aria-hidden="true">123</i><i class="key-space" aria-hidden="true">пробіл</i>
-                <a href="https://telegram.me/HOLYSTUDIO_AI_bot?start=ZGw6MzUxODM2" target="_blank" rel="noopener">Забрати AI Монтажер</a>
-              </div>
-            </div>
+          <div class="hero-offer">
+            <h1>AI<br>монтажер</h1>
+            <p class="hero-lead">
+              Пришвидш свою роботу, делегувавши монтаж Claude: від сирих дублів до готового ролика без жодної монтажної програми
+            </p>
+            <a class="btn hero-cta" href="https://telegram.me/HOLYSTUDIO_AI_bot?start=ZGw6MzUxODM2" target="_blank" rel="noopener">Забрати AI Монтажер</a>
+            <div class="hero-price"><b>1500 грн<s>2500</s></b><p class="price-timer"><span>Ціна діє ще</span><b data-timer>10:00</b></p></div>
           </div>
-          <p class="hero-lead">
-            Пришвидш свою роботу, делегувавши монтаж Claude: від сирих дублів до готового ролика без жодної монтажної програми
-          </p>
-          <div class="hero-price"><b>1500 грн<s>2500</s></b><p class="price-timer"><span>Ціна діє ще</span><b data-timer>10:00</b></p></div>
         </div>
       </section>
 
@@ -128,14 +124,17 @@
       </section>
       <section class="section brands">
         <h2 class="section-title">Ролики, які ми зробили для брендів</h2>
-        <ul class="brands-list">
+        <div class="timeline brands-rail">
+          <button class="rail-arrow rail-arrow-prev" type="button" data-rail-scroll="-1" aria-label="Попередні кейси"></button>
+          <button class="rail-arrow rail-arrow-next" type="button" data-rail-scroll="1" aria-label="Наступні кейси"></button>
+          <ul class="brands-list" data-rail tabindex="0" aria-label="Кейси продакшену">
           <li>
             <div class="window-wrap">
               <button class="window" data-video="https://holystudio.ai/ai-montazher/works/stake.mp4" data-title="STAKE × F1" aria-label="Дивитися STAKE × F1"><img src="https://holystudio.ai/ai-montazher/img/stake.jpg" alt loading="lazy"><i class="play-icon"></i></button>
               <div class="selection" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
               <span class="highlight">STAKE × F1<i></i><i></i></span>
             </div>
-            <p>Holystudio × Face Protocol</p>
+            <p><b>STAKE × F1</b>Holystudio × Face Protocol</p>
           </li>
           <li>
             <button class="window" data-video="https://holystudio.ai/ai-montazher/works/bugatti.mp4" data-title="Binghatti × Bugatti" aria-label="Дивитися Binghatti × Bugatti"><img src="https://holystudio.ai/ai-montazher/img/bugatti.jpg" alt loading="lazy"><i class="play-icon"></i></button>
@@ -145,7 +144,8 @@
             <a class="window" href="https://www.youtube.com/watch?v=EqJAy6jo438" target="_blank" rel="noopener" aria-label="Дивитися Optima School на YouTube"><img src="https://holystudio.ai/ai-montazher/img/optima.webp" alt loading="lazy"><i class="play-icon"></i></a>
             <p><b>Optima School</b>Рекламний ролик, YouTube</p>
           </li>
-        </ul>
+          </ul>
+        </div>
       </section>
 
       <!-- Ролики для брендов и результат -->
@@ -157,7 +157,7 @@
         <div class="timeline">
           <button class="rail-arrow rail-arrow-prev" type="button" data-rail-scroll="-1" aria-label="Попередні ролики"></button>
           <button class="rail-arrow rail-arrow-next" type="button" data-rail-scroll="1" aria-label="Наступні ролики"></button>
-          <ul id="reels-rail" tabindex="0" aria-label="Ролики продакшену">
+          <ul id="reels-rail" data-rail tabindex="0" aria-label="Ролики продакшену">
             <li><button class="reel-play" data-video="/ai-montazher/reels/the-book.mp4" data-poster="/ai-montazher/reels/the-book.jpg" data-title="THE BOOK" aria-label="Дивитися: THE BOOK"><img src="/ai-montazher/reels/the-book.jpg" alt="Кадр із ролика" loading="lazy" width="540" height="960"><i class="play-icon"></i></button></li>
             <li><button class="reel-play" data-video="/ai-montazher/reels/amic-30-11.mp4" data-poster="/ai-montazher/reels/amic-30-11.jpg" data-title="AMIC" aria-label="Дивитися: AMIC"><img src="/ai-montazher/reels/amic-30-11.jpg" alt="Кадр із ролика" loading="lazy" width="540" height="960"><i class="play-icon"></i></button></li>
             <li><button class="reel-play" data-video="/ai-montazher/reels/veliki-ekrany.mp4" data-poster="/ai-montazher/reels/veliki-ekrany.jpg" data-title="Великі екрани" aria-label="Дивитися: Великі екрани"><img src="/ai-montazher/reels/veliki-ekrany.jpg" alt="Кадр із ролика" loading="lazy" width="540" height="960"><i class="play-icon"></i></button></li>
@@ -612,6 +612,6 @@
         <div class="dialog-body"></div>
       </div>
     </dialog>
-    <script src="/ai-montazher-calendar/js/main.js?v=20261228e"></script>
+    <script src="/ai-montazher-calendar/js/main.js?v=20261229c"></script>
   </body>
 </html>
