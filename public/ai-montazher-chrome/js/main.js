@@ -142,6 +142,17 @@
   bindRail($('#reels-rail'), $$('.marquee [data-rail-scroll]'));
   bindRail($('#brands-rail'), $$('.brands-rail-wrap [data-rail-scroll]'));
 
+  /* ---------- Спикер: часть регалий видна сразу, остальное по кнопке ---------- */
+  const speakerMore = $('[data-speaker-more]');
+  if (speakerMore) {
+    const speakerList = $('#speaker-list');
+    speakerMore.addEventListener('click', () => {
+      const open = speakerList.classList.toggle('is-open');
+      speakerMore.setAttribute('aria-expanded', open);
+      speakerMore.textContent = open ? 'Згорнути' : 'Показати всі регалії';
+    });
+  }
+
   /* ---------- Прокрутка: фон темнеет после первого экрана ---------- */
   let frame = 0;
 

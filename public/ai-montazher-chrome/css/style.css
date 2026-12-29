@@ -355,27 +355,38 @@ h3 .acc {
   letter-spacing: -0.05em;
 }
 
+/* Кнопка play центрируется через translate и grid, а треугольник задан
+   в em от размера кружка. Раньше кружок центрировался отрицательным
+   margin под размер 76px, а треугольник стоял на жёстких left/top под
+   те же 76px, поэтому в лентах с уменьшенным кружком (54px и 44px)
+   иконка уезжала из центра превью. */
 .play-icon {
   position: absolute;
   left: 50%;
   top: 50%;
+  translate: -50% -50%;
+  font-size: 76px;
   width: 76px;
   height: 76px;
-  margin: -38px;
+  margin: 0;
   border-radius: 50%;
   background: var(--metal);
   box-shadow: 0 3px 0 #7d8896, 0 10px 22px rgba(0, 10, 30, 0.6);
   transition: scale 0.15s;
+  display: grid;
+  place-items: center;
 }
 
 .play-icon::after {
   content: "";
-  position: absolute;
-  left: 30px;
-  top: 23px;
-  border: 15px solid transparent;
-  border-left: 24px solid #0d1a38;
+  position: static;
+  width: 0;
+  height: 0;
+  margin-left: 14%;
+  border: 0.19em solid transparent;
+  border-left: 0.3em solid #0d1a38;
   border-right: 0;
+  font-size: inherit;
 }
 
 :hover > span > .play-icon,
@@ -908,7 +919,8 @@ h3 .acc {
 
 .marquee {
   position: relative;
-  margin: 56px -4vw 60px;
+  z-index: 4;
+  margin: 30px -4vw 60px;
   rotate: -3deg;
 }
 
@@ -936,9 +948,13 @@ h3 .acc {
   outline-offset: -3px;
 }
 
+/* Карточки роликов лежат выше декоративной хромовой ленты (.chrome-result,
+   z-index 3). Без этого лента проходила поверх нижней части превью. */
 .marquee li {
   flex: 0 0 auto;
   scroll-snap-align: start;
+  position: relative;
+  z-index: 4;
   width: 254px;
   aspect-ratio: 9/16;
   border-radius: 26px;
@@ -1558,53 +1574,20 @@ h3 .acc {
   max-width: 420px;
 }
 
+/* Регалии: как на календарном — часть списка видна сразу,
+   остальное раскрывается кнопкой. Раньше всё было спрятано в <details>
+   и до клика не было видно ни одного пункта. */
 .speaker-creds {
   margin-top: 34px;
   border-top: 1px solid rgba(255, 255, 255, 0.5);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.5);
-}
-
-.speaker-creds summary {
-  display: grid;
-  grid-template-columns: 1fr 34px;
-  align-items: center;
-  gap: 16px;
-  padding: 20px 0;
-  cursor: pointer;
-  font: var(--heading-weight) calc(27px * var(--heading-scale))/1.2 var(--font-display);
-  letter-spacing: -0.035em;
-}
-
-.speaker-creds summary:hover span {
-  color: var(--accent);
-}
-
-.speaker-creds summary i {
-  justify-self: end;
-  width: 34px;
-  height: 34px;
-  border-radius: 50%;
-  background: var(--accent);
-  color: #3a1c00;
-  font: 600 25px/34px Inter, Arial;
-  text-align: center;
-  box-shadow: inset 0 2px 2px rgba(255, 255, 255, 0.45), 0 3px 0 #a8641a;
-}
-
-.speaker-creds summary i::before {
-  content: "+";
-}
-
-.speaker-creds[open] summary i::before {
-  content: "–";
 }
 
 .speaker .section-title .font-display {
-  font-size: calc(clamp(60px, 9.4vw, 136px) * var(--display-scale));
+  font-size: calc(clamp(48px, 7.2vw, 104px) * var(--display-scale));
 }
 
 .speaker .section-title .font-script {
-  font-size: calc(clamp(62px, 9vw, 130px) * var(--script-scale));
+  font-size: calc(clamp(50px, 6.9vw, 100px) * var(--script-scale));
   margin-left: 0.5em;
 }
 
@@ -1616,13 +1599,23 @@ h3 .acc {
   max-width: 560px;
 }
 
+/* Без columns: многоколоночный контейнер при max-height раскладывал пункты
+   в невидимые колонки вместо того, чтобы обрезать список по вертикали. */
 .speaker-list {
-  columns: 1;
   padding-bottom: 14px;
+  margin: 0;
+  overflow: hidden;
+}
+
+/* До клика видно несколько первых пунктов, низ списка растворяется. */
+.speaker-list:not(.is-open) {
+  max-height: 14.5em;
+  padding-bottom: 0;
+  mask-image: linear-gradient(#000 60%, transparent);
+  -webkit-mask-image: linear-gradient(#000 60%, transparent);
 }
 
 .speaker-list li {
-  break-inside: avoid;
   border-top: 1px solid rgba(255, 255, 255, 0.28);
   padding: 13px 0 14px;
   font-size: 17px;
@@ -1631,6 +1624,30 @@ h3 .acc {
 
 .speaker-list li:first-child {
   border-top: 0;
+}
+
+/* Кнопка-раскрытие в стилистике хромового: оранжевый акцент. */
+.speaker-more {
+  margin-top: 18px;
+  padding: 13px 26px;
+  border: 1px solid var(--accent);
+  border-radius: 12px;
+  background: transparent;
+  color: var(--accent);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.18s, color 0.18s;
+}
+
+.speaker-more:hover {
+  background: var(--accent);
+  color: #3a1c00;
+}
+
+.speaker-more:focus-visible {
+  outline: 3px dashed #fff;
+  outline-offset: 3px;
 }
 
 /* ---------- Цена ---------- */
@@ -2458,8 +2475,10 @@ dialog::backdrop {
     font-size: calc(13.6vw * var(--script-scale));
   }
 
+  /* Заголовок, дескриптор и верх роликов должны читаться на одном экране:
+     подтянули ленту к шапке секции и сняли лишний внутренний отступ. */
   .marquee {
-    margin: 54px -4vw 50px;
+    margin: 14px -4vw 50px;
   }
 
   .marquee li {
@@ -2474,7 +2493,7 @@ dialog::backdrop {
 
   .marquee ul {
     gap: 13px;
-    padding: 22px 20px;
+    padding: 12px 20px 22px;
     scroll-padding-left: 20px;
   }
 
@@ -2710,26 +2729,17 @@ dialog::backdrop {
     max-width: 62%;
   }
 
-  .speaker-creds summary {
-    font-size: calc(24px * var(--heading-scale));
-    padding: 17px 0;
-  }
-
   .speaker .section-title .font-display {
-    font-size: calc(21vw * var(--display-scale));
+    font-size: calc(16.5vw * var(--display-scale));
   }
 
   .speaker .section-title .font-script {
-    font-size: calc(20vw * var(--script-scale));
+    font-size: calc(15.5vw * var(--script-scale));
   }
 
   .speaker .speaker-role {
     font-size: 21px;
     margin-top: 22px;
-  }
-
-  .speaker-list {
-    columns: 1;
   }
 
   .speaker-list li {
@@ -3018,11 +3028,11 @@ dialog::backdrop {
   }
 
   .speaker .section-title .font-display {
-    font-size: calc(130px * var(--display-scale));
+    font-size: calc(100px * var(--display-scale));
   }
 
   .speaker .section-title .font-script {
-    font-size: calc(124px * var(--script-scale));
+    font-size: calc(96px * var(--script-scale));
   }
 
   .price-value {
@@ -3140,28 +3150,96 @@ dialog::backdrop {
 
 }
 
-/* ========== Низкий экран ноутбука ========== */
+/* ========== Невысокий экран ноутбука: до 900px высоты ==========
+   Цена и таймер обязаны помещаться в первый экран без прокрутки.
+   Высота группы складывается так: отступ сверху + монитор + заголовок +
+   дескриптор + кнопка + цена + таймер. Монитор, заголовок и декоративный
+   хром масштабируются через --unit (он привязан к высоте окна), а
+   дескриптор и кнопка заданы в фиксированных px, поэтому на низком окне
+   группа перерастает сцену и таймер упирается в нижнюю границу.
+   Здесь поджимаем декор и вертикальные отступы, кегль цены не трогаем. */
 
-@media (min-width: 1001px) and (max-height: 780px) {
+@media (min-width: 1001px) and (max-height: 900px) {
+
+  .hero-cta {
+    top: calc(584 * var(--unit));
+  }
+
+  .hero-cta p {
+    margin-bottom: calc(14 * var(--unit));
+  }
+
+  .hero-price {
+    margin-top: calc(10 * var(--unit));
+  }
+
+  .hero-price .price-timer {
+    margin-top: calc(8 * var(--unit));
+  }
+
+}
+
+/* ========== Низкий экран ноутбука: до 820px высоты ==========
+   Сюда попадают очень распространённые 1366x768 и 1280x720. Поднимаем
+   группу выше, уменьшаем декоративную графику и заголовок, сжимаем
+   дескриптор и кнопку. Цена остаётся крупной — требование владельца. */
+
+@media (min-width: 1001px) and (max-height: 820px) {
+
+  .hero-monitor {
+    top: calc(52 * var(--unit));
+    width: calc(300 * var(--unit));
+    left: calc(560 * var(--unit));
+  }
+
+  .chrome-arch {
+    top: calc(206 * var(--unit));
+    width: calc(1150 * var(--unit));
+    height: calc(730 * var(--unit));
+    left: calc(145 * var(--unit));
+  }
+
+  .chrome-ribbon {
+    top: calc(196 * var(--unit));
+    width: calc(820 * var(--unit));
+  }
+
+  .hero-text {
+    top: calc(322 * var(--unit));
+  }
+
+  .hero-text .font-display {
+    font-size: calc(104 * var(--unit));
+  }
+
+  .hero-text .font-script {
+    font-size: calc(112 * var(--unit) * var(--script-scale));
+    margin-left: calc(170 * var(--unit));
+  }
 
   .hero-cta p {
     max-width: none;
     width: 600px;
-    font-size: 17px;
-    line-height: 1.35;
+    font-size: 16px;
+    line-height: 1.32;
+    margin-bottom: calc(10 * var(--unit));
   }
 
   .hero-cta a {
-    margin-top: 14px;
-    min-height: 54px;
+    margin-top: 10px;
+    min-height: 50px;
   }
 
   .hero-cta {
-    top: calc(620 * var(--unit));
+    top: calc(556 * var(--unit));
   }
 
+  .hero-price { margin-top: calc(8 * var(--unit)); }
   .hero-price > b { font-size: calc(42 * var(--unit)); }
-  .hero-price .price-timer { min-height: calc(50 * var(--unit)); }
+  .hero-price .price-timer {
+    min-height: calc(48 * var(--unit));
+    margin-top: calc(7 * var(--unit));
+  }
   .hero-price .price-timer b[data-timer] { font-size: calc(27 * var(--unit)); }
 
 }
@@ -3312,9 +3390,10 @@ dialog::backdrop {
 }
 
 .marquee li > .reel-play .play-icon {
+  font-size: 54px;
   width: 54px;
   height: 54px;
-  margin: -27px;
+  margin: 0;
 }
 
 /* вертикальний ролик у модалці: висота веде, ширина рахується */
@@ -3335,9 +3414,10 @@ dialog::backdrop {
     max-height: 74svh;
   }
   .marquee li > .reel-play .play-icon {
+    font-size: 44px;
     width: 44px;
     height: 44px;
-    margin: -22px;
+    margin: 0;
   }
 }
 
