@@ -42,21 +42,6 @@
     "/stake-auto/*",
     "/prezapis",
     "/prezapis/*",
-    "/ai-montazher",
-    "/ai-montazher/*",
-    "/ai-montazher-calendar",
-    "/ai-montazher-calendar/*",
-    "/ai-montazher-chrome",
-    "/ai-montazher-chrome/*",
-    "/ai-montazher-brand",
-    "/ai-montazher-brand/*",
-    "/ai-montazher-1200",
-    "/ai-montazher-1200/*",
-    "/ai-montazher-brand-1200",
-    "/ai-montazher-brand-1200/*",
-    "/ai-montazher-calendar-1200",
-    "/ai-montazher-calendar-1200/*",
-    "/ai-montazher-chrome-1200",
-    "/ai-montazher-chrome-1200/*"
+    "/ai-montazher*"
   ]
 }

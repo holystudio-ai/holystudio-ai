@@ -1,0 +1,633 @@
+<!DOCTYPE html>
+<html lang="uk">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+    <title>AI Монтажер - HOLYSTUDIO</title>
+    <meta name="description" content="Пройди шлях режисера монтажу: від сирої риби до ролика з моушн-графікою за 4 дні через Claude">
+    <meta name="theme-color" content="#2f86ab">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600&family=Cormorant:ital,wght@1,600&family=Inter:ital,wght@0,400..800;1,900&family=JetBrains+Mono:wght@400..700&display=swap">
+    <link rel="stylesheet" href="/ai-montazher-chrome-d3-1200/css/style.css?v=20261229g">
+  </head>
+  <body data-build="chrome-v3-20261229g">
+    <div class="page-bg" aria-hidden="true"></div>
+    <main>
+
+      <!-- Первый экран -->
+      <section class="hero" id="start">
+        <header class="hero-nav">
+          <div class="hero-brand">
+            <b>//:holystudio</b>
+            <span class="hero-brand-sub">рекламний продакшн</span>
+          </div>
+          <div class="hero-nav-links">
+            <a href="#how">як це працює</a>
+            <a href="#program">програма</a>
+            <a href="#cases">роботи учнів</a>
+            <a href="#tariff">1200 грн</a>
+          </div>
+        </header>
+        <div class="hero-stage">
+          <img class="chrome chrome-arch" src="/ai-montazher-chrome/img/chrome-arch.webp" alt width="1300" height="960">
+          <img class="chrome chrome-branch-left" src="/ai-montazher-chrome/img/chrome-branch.webp" alt>
+          <img class="chrome chrome-branch-right" src="/ai-montazher-chrome/img/chrome-branch.webp" alt>
+          <div class="hero-monitor" data-drag><img src="/ai-montazher-chrome/img/monitor.webp" alt="Ретро-монітор летить у небі"></div>
+          <img class="chrome chrome-ribbon" src="/ai-montazher-chrome/img/chrome-ribbon.webp" alt>
+          <div class="hero-veil"></div>
+          <h1 class="hero-text"><span class="font-display">AI монтажер</span> <span class="font-script acc">Claude</span></h1>
+          <div class="hero-text hero-cta">
+            <p>Пройди <span class="acc">шлях режисера монтажу</span>: від сирої риби до ролика з моушн-графікою <span class="acc">за 4 дні через Claude</span></p>
+            <a class="btn" href="https://telegram.me/HOLYSTUDIO_AI_bot?start=ZGw6MzUyNzA5" target="_blank" rel="noopener">Забрати AI Монтажер</a>
+            <div class="hero-price">
+              <b>1200 грн<s>2500</s></b>
+              <p class="price-timer"><span>Ціна діє ще</span><b data-timer>10:00</b></p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- О студии -->
+      <section class="section about" id="about">
+        <h2 class="section-title"><span class="font-script acc">Хто такі</span> <span class="font-display">HOLYSTUDIO</span></h2>
+        <div class="about-text">
+          <p>
+            Ми рекламний відеопродакшн. <span class="acc">12+ років</span> знімаємо й монтуємо рекламу для брендів, а щодня ще й контент для соцмереж: рілси, моушн, відео зі спікерами.
+          </p>
+          <p>
+            <span class="acc">Два місяці тому</span> ми перевели монтаж рілсів на Claude. Відтоді <span class="acc">жоден ролик</span> у нашому продакшені не змонтований руками. Команда пояснює задум, а Claude збирає ролик за нашими правилами.
+          </p>
+        </div>
+        <ul class="about-numbers">
+          <li>
+            <b>12<i>+</i></b>
+            <p>років у рекламі</p>
+          </li>
+          <li>
+            <b>2</b>
+            <p>місяці без жодного рілса, змонтованого руками</p>
+          </li>
+          <li>
+            <b>8<i>+</i></b>
+            <p>років досвіду в спікера курсу</p>
+          </li>
+        </ul>
+        <div class="about-logos">
+          <h3>Бренди, з якими ми працювали</h3>
+          <div class="logos-marquee">
+          <ul>
+            <li><img class="logo-tall" src="https://holystudio.ai/ai-montazher/brands/vw.png" alt="vw" loading="lazy"></li>
+            <li><img src="https://holystudio.ai/ai-montazher/brands/lifecell.png" alt="lifecell" loading="lazy"></li>
+            <li><img src="https://holystudio.ai/ai-montazher/brands/saucony.png" alt="saucony" loading="lazy"></li>
+            <li><img src="https://holystudio.ai/ai-montazher/brands/betterme.png" alt="betterme" loading="lazy"></li>
+            <li><img src="https://holystudio.ai/ai-montazher/brands/amic.png" alt="amic" loading="lazy"></li>
+            <li><img src="https://holystudio.ai/ai-montazher/brands/iqos.png" alt="iqos" loading="lazy"></li>
+            <li><img class="logo-tall" src="https://holystudio.ai/ai-montazher/brands/llumar.png" alt="llumar" loading="lazy"></li>
+            <li><img src="https://holystudio.ai/ai-montazher/brands/doubletop.png" alt="doubletop" loading="lazy"></li>
+            <li><img class="logo-tall" src="https://holystudio.ai/ai-montazher/brands/unfpa.png" alt="unfpa" loading="lazy"></li>
+            <li><img src="https://holystudio.ai/ai-montazher/brands/mou.png" alt="mou" loading="lazy"></li>
+            <li aria-hidden="true"><img class="logo-tall" src="https://holystudio.ai/ai-montazher/brands/vw.png" alt="" loading="lazy"></li>
+            <li aria-hidden="true"><img src="https://holystudio.ai/ai-montazher/brands/lifecell.png" alt="" loading="lazy"></li>
+            <li aria-hidden="true"><img src="https://holystudio.ai/ai-montazher/brands/saucony.png" alt="" loading="lazy"></li>
+            <li aria-hidden="true"><img src="https://holystudio.ai/ai-montazher/brands/betterme.png" alt="" loading="lazy"></li>
+            <li aria-hidden="true"><img src="https://holystudio.ai/ai-montazher/brands/amic.png" alt="" loading="lazy"></li>
+            <li aria-hidden="true"><img src="https://holystudio.ai/ai-montazher/brands/iqos.png" alt="" loading="lazy"></li>
+            <li aria-hidden="true"><img class="logo-tall" src="https://holystudio.ai/ai-montazher/brands/llumar.png" alt="" loading="lazy"></li>
+            <li aria-hidden="true"><img src="https://holystudio.ai/ai-montazher/brands/doubletop.png" alt="" loading="lazy"></li>
+            <li aria-hidden="true"><img class="logo-tall" src="https://holystudio.ai/ai-montazher/brands/unfpa.png" alt="" loading="lazy"></li>
+            <li aria-hidden="true"><img src="https://holystudio.ai/ai-montazher/brands/mou.png" alt="" loading="lazy"></li>
+          </ul>
+        </div>
+        </div>
+      </section>
+      <section class="section brands">
+        <h2 class="section-title"><span class="font-display">Ролики, які ми зробили</span> <span class="font-script acc">для брендів</span></h2>
+        <div class="brands-rail-wrap">
+        <button class="rail-arrow rail-arrow-prev" type="button" data-rail-scroll="-1" aria-label="Попередні ролики брендів"></button>
+        <button class="rail-arrow rail-arrow-next" type="button" data-rail-scroll="1" aria-label="Наступні ролики брендів"></button>
+        <ul class="brands-list" id="brands-rail" tabindex="0" aria-label="Ролики для брендів">
+          <li>
+            <button class="tv" data-video="https://holystudio.ai/ai-montazher/works/stake.mp4" data-title="STAKE × F1" aria-label="Дивитися STAKE × F1"><span><img src="https://holystudio.ai/ai-montazher/img/stake.jpg" alt loading="lazy"><i class="play-icon"></i></span></button>
+            <p><b>STAKE × F1</b>Holystudio × Face Protocol</p>
+          </li>
+          <li>
+            <button class="tv" data-video="https://holystudio.ai/ai-montazher/works/bugatti.mp4" data-title="Binghatti × Bugatti" aria-label="Дивитися Binghatti × Bugatti"><span><img src="https://holystudio.ai/ai-montazher/img/bugatti.jpg" alt loading="lazy"><i class="play-icon"></i></span></button>
+            <p><b>Binghatti × Bugatti</b>Holystudio × Face Protocol</p>
+          </li>
+          <li>
+            <a class="tv" href="https://www.youtube.com/watch?v=EqJAy6jo438" target="_blank" rel="noopener" aria-label="Дивитися Optima School на YouTube"><span><img src="https://holystudio.ai/ai-montazher/img/optima.webp" alt loading="lazy"><i class="play-icon"></i></span></a>
+            <p><b>Optima School</b>Рекламний ролик, YouTube</p>
+          </li>
+        </ul>
+        </div>
+      </section>
+
+      <!-- Ролики для брендов и результат -->
+      <section class="section result" id="works">
+        <div class="section-head">
+          <h2 class="section-title"><span class="font-display">Ось що Claude вже монтує</span> <span class="font-script acc">в нашому продакшені</span></h2>
+          <p>Кожен ролик нижче зібраний через Claude. Ми пояснили задум, дали референси і правили <span class="acc">як режисери</span>.</p>
+        </div>
+        <div class="marquee reels-rail-wrap">
+          <button class="rail-arrow rail-arrow-prev" type="button" data-rail-scroll="-1" aria-label="Попередні ролики"></button>
+          <button class="rail-arrow rail-arrow-next" type="button" data-rail-scroll="1" aria-label="Наступні ролики"></button>
+          <ul id="reels-rail" tabindex="0" aria-label="Ролики продакшену">
+            <li><button class="reel-play" data-video="/ai-montazher/reels/the-book.mp4" data-poster="/ai-montazher/reels/the-book.jpg" data-title="THE BOOK" aria-label="Дивитися: THE BOOK"><img src="/ai-montazher/reels/the-book.jpg" alt="Кадр із ролика" loading="lazy" width="540" height="960"><i class="play-icon"></i></button></li>
+            <li><button class="reel-play" data-video="/ai-montazher/reels/amic-30-11.mp4" data-poster="/ai-montazher/reels/amic-30-11.jpg" data-title="AMIC" aria-label="Дивитися: AMIC"><img src="/ai-montazher/reels/amic-30-11.jpg" alt="Кадр із ролика" loading="lazy" width="540" height="960"><i class="play-icon"></i></button></li>
+            <li><button class="reel-play" data-video="/ai-montazher/reels/veliki-ekrany.mp4" data-poster="/ai-montazher/reels/veliki-ekrany.jpg" data-title="Великі екрани" aria-label="Дивитися: Великі екрани"><img src="/ai-montazher/reels/veliki-ekrany.jpg" alt="Кадр із ролика" loading="lazy" width="540" height="960"><i class="play-icon"></i></button></li>
+            <li><button class="reel-play" data-video="/ai-montazher/reels/try-mentory-18-11.mp4" data-poster="/ai-montazher/reels/try-mentory-18-11.jpg" data-title="Три ментори" aria-label="Дивитися: Три ментори"><img src="/ai-montazher/reels/try-mentory-18-11.jpg" alt="Кадр із ролика" loading="lazy" width="540" height="960"><i class="play-icon"></i></button></li>
+            <li><button class="reel-play" data-video="/ai-montazher/reels/intensyv-24-10.mp4" data-poster="/ai-montazher/reels/intensyv-24-10.jpg" data-title="Інтенсив" aria-label="Дивитися: Інтенсив"><img src="/ai-montazher/reels/intensyv-24-10.jpg" alt="Кадр із ролика" loading="lazy" width="540" height="960"><i class="play-icon"></i></button></li>
+            <li><button class="reel-play" data-video="/ai-montazher/reels/nadyvlenist-25-10.mp4" data-poster="/ai-montazher/reels/nadyvlenist-25-10.jpg" data-title="Надивленість" aria-label="Дивитися: Надивленість"><img src="/ai-montazher/reels/nadyvlenist-25-10.jpg" alt="Кадр із ролика" loading="lazy" width="540" height="960"><i class="play-icon"></i></button></li>
+            <li><button class="reel-play" data-video="/ai-montazher/reels/realnist-27-10.mp4" data-poster="/ai-montazher/reels/realnist-27-10.jpg" data-title="Реальність" aria-label="Дивитися: Реальність"><img src="/ai-montazher/reels/realnist-27-10.jpg" alt="Кадр із ролика" loading="lazy" width="540" height="960"><i class="play-icon"></i></button></li>
+            <li><button class="reel-play" data-video="/ai-montazher/reels/ai-chy-realnist-25-12.mp4" data-poster="/ai-montazher/reels/ai-chy-realnist-25-12.jpg" data-title="AI чи реальність" aria-label="Дивитися: AI чи реальність"><img src="/ai-montazher/reels/ai-chy-realnist-25-12.jpg" alt="Кадр із ролика" loading="lazy" width="540" height="960"><i class="play-icon"></i></button></li>
+            <li><button class="reel-play" data-video="/ai-montazher/reels/hochu-poprobuy-09-12.mp4" data-poster="/ai-montazher/reels/hochu-poprobuy-09-12.jpg" data-title="Хочу / Спробуй" aria-label="Дивитися: Хочу / Спробуй"><img src="/ai-montazher/reels/hochu-poprobuy-09-12.jpg" alt="Кадр із ролика" loading="lazy" width="540" height="960"><i class="play-icon"></i></button></li>
+            <li><button class="reel-play" data-video="/ai-montazher/reels/luskunchyk-15-12.mp4" data-poster="/ai-montazher/reels/luskunchyk-15-12.jpg" data-title="Лускунчик" aria-label="Дивитися: Лускунчик"><img src="/ai-montazher/reels/luskunchyk-15-12.jpg" alt="Кадр із ролика" loading="lazy" width="540" height="960"><i class="play-icon"></i></button></li>
+            <li><button class="reel-play" data-video="/ai-montazher/reels/advent-19-12.mp4" data-poster="/ai-montazher/reels/advent-19-12.jpg" data-title="Адвент — монтаж" aria-label="Дивитися: Адвент — монтаж"><img src="/ai-montazher/reels/advent-19-12.jpg" alt="Кадр із ролика" loading="lazy" width="540" height="960"><i class="play-icon"></i></button></li>
+            <li><button class="reel-play" data-video="/ai-montazher/reels/advent-zhenya.mp4" data-poster="/ai-montazher/reels/advent-zhenya.jpg" data-title="Адвент: Женя" aria-label="Дивитися: Адвент: Женя"><img src="/ai-montazher/reels/advent-zhenya.jpg" alt="Кадр із ролика" loading="lazy" width="540" height="960"><i class="play-icon"></i></button></li>
+            <li><button class="reel-play" data-video="/ai-montazher/reels/katya-advent.mp4" data-poster="/ai-montazher/reels/katya-advent.jpg" data-title="Адвент: Катя" aria-label="Дивитися: Адвент: Катя"><img src="/ai-montazher/reels/katya-advent.jpg" alt="Кадр із ролика" loading="lazy" width="540" height="960"><i class="play-icon"></i></button></li>
+            <li><button class="reel-play" data-video="/ai-montazher/reels/ng-14-12.mp4" data-poster="/ai-montazher/reels/ng-14-12.jpg" data-title="Новий рік" aria-label="Дивитися: Новий рік"><img src="/ai-montazher/reels/ng-14-12.jpg" alt="Кадр із ролика" loading="lazy" width="540" height="960"><i class="play-icon"></i></button></li>
+            <li><button class="reel-play" data-video="/ai-montazher/reels/backstage-affx-27-11.mp4" data-poster="/ai-montazher/reels/backstage-affx-27-11.jpg" data-title="Бекстейдж AFFX" aria-label="Дивитися: Бекстейдж AFFX"><img src="/ai-montazher/reels/backstage-affx-27-11.jpg" alt="Кадр із ролика" loading="lazy" width="540" height="960"><i class="play-icon"></i></button></li>
+            <li><button class="reel-play" data-video="/ai-montazher/reels/seriya-1-25-11.mp4" data-poster="/ai-montazher/reels/seriya-1-25-11.jpg" data-title="Серія 1" aria-label="Дивитися: Серія 1"><img src="/ai-montazher/reels/seriya-1-25-11.jpg" alt="Кадр із ролика" loading="lazy" width="540" height="960"><i class="play-icon"></i></button></li>
+            <li><button class="reel-play" data-video="/ai-montazher/reels/seriya-2-26-11.mp4" data-poster="/ai-montazher/reels/seriya-2-26-11.jpg" data-title="Серія 2" aria-label="Дивитися: Серія 2"><img src="/ai-montazher/reels/seriya-2-26-11.jpg" alt="Кадр із ролика" loading="lazy" width="540" height="960"><i class="play-icon"></i></button></li>
+            <li><button class="reel-play" data-video="/ai-montazher/reels/seriya-3-27-11.mp4" data-poster="/ai-montazher/reels/seriya-3-27-11.jpg" data-title="Серія 3" aria-label="Дивитися: Серія 3"><img src="/ai-montazher/reels/seriya-3-27-11.jpg" alt="Кадр із ролика" loading="lazy" width="540" height="960"><i class="play-icon"></i></button></li>
+            <li><button class="reel-play" data-video="/ai-montazher/reels/ryls-web-1-09-11.mp4" data-poster="/ai-montazher/reels/ryls-web-1-09-11.jpg" data-title="Рилс веб №1" aria-label="Дивитися: Рилс веб №1"><img src="/ai-montazher/reels/ryls-web-1-09-11.jpg" alt="Кадр із ролика" loading="lazy" width="540" height="960"><i class="play-icon"></i></button></li>
+            <li><button class="reel-play" data-video="/ai-montazher/reels/ryls-web-3-13-11.mp4" data-poster="/ai-montazher/reels/ryls-web-3-13-11.jpg" data-title="Рилс веб №3" aria-label="Дивитися: Рилс веб №3"><img src="/ai-montazher/reels/ryls-web-3-13-11.jpg" alt="Кадр із ролика" loading="lazy" width="540" height="960"><i class="play-icon"></i></button></li>
+          </ul>
+        </div>
+        <img class="chrome chrome-result" src="/ai-montazher-chrome/img/chrome-ribbon.webp" alt loading="lazy">
+        <div class="section-cta">
+          <a class="btn" href="https://telegram.me/HOLYSTUDIO_AI_bot?start=ZGw6MzUyNzA5" target="_blank" rel="noopener">Хочу монтувати так само</a>
+        </div>
+      </section>
+
+      <!-- Ошибки -->
+      <section class="section errors" id="errors">
+        <h2 class="section-title"><span class="font-display">Якщо ти монтуєш сам,</span> <span class="font-script acc">то це про тебе</span></h2>
+        <div class="errors-windows">
+          <div class="err-card" data-error>
+            <h3>Галерея не відповідає</h3>
+            <p>В галереї <span class="acc">сотні фото й відео</span>, а змонтувати руки так і не дійшли</p>
+            <button class="err-button" data-error-toggle>це про мене</button>
+          </div>
+          <div class="err-card" data-error>
+            <h3>Вечір втрачено</h3>
+            <p>На один рілс іде <span class="acc">цілий вечір</span>, а контент потрібен щодня</p>
+            <button class="err-button" data-error-toggle>це про мене</button>
+          </div>
+          <div class="err-card" data-error>
+            <h3>Результат: посередньо</h3>
+            <p>Ти вже просив Claude «змонтуй красиво», і вийшло <span class="acc">посередньо</span></p>
+            <button class="err-button" data-error-toggle>це про мене</button>
+          </div>
+          <div class="err-card" data-error>
+            <h3>After Effects: залишився тиждень</h3>
+            <p>Моушн-графіка здається чимось <span class="acc">на тиждень в After Effects</span></p>
+            <button class="err-button" data-error-toggle>це про мене</button>
+          </div>
+        </div>
+        <p class="errors-note">Проблема зазвичай у тому, <span class="acc">як ставити Claude задачу</span>. На курсі ми передаємо тобі систему, за якою монтує наш продакшн.</p>
+      </section>
+
+      <!-- Как это работает -->
+      <section class="section steps" id="how">
+        <img class="chrome chrome-steps" src="/ai-montazher-chrome/img/chrome-ribbon.webp" alt loading="lazy">
+        <h2 class="section-title"><span class="font-display">Монтаж через Claude</span> <span class="font-script acc">за 3 кроки</span></h2>
+        <ul class="steps-list">
+          <li>
+            <span class="pill">1</span>
+            <h3>Ти пояснюєш задум</h3>
+            <p>Даєш матеріали, референси й описуєш, яким має бути ролик.</p>
+            <div class="terminal"><b>ти:</b> збери рілс із відпустки, різко в біт, як у референсі</div>
+          </li>
+          <li>
+            <span class="pill">2</span>
+            <h3>Claude збирає ролик</h3>
+            <p>Він бачить відео кадр за кадром, чує музику і монтує за скілами та правилами, які ти налаштуєш на курсі.</p>
+            <div class="terminal"><b>Claude:</b> передивився матеріали, чую сильну долю кожні дві секунди. Збираю рибу</div>
+          </li>
+          <li>
+            <span class="pill">3</span>
+            <h3>Ти правиш як режисер</h3>
+            <p>Кажеш, що змінити, а Claude доводить ролик до фіналу.</p>
+            <div class="terminal"><b>ти:</b> другий план коротший, титри більші<br><b>Claude:</b> готово, дивись</div>
+          </li>
+        </ul>
+      </section>
+
+      <!-- Программа -->
+      <section class="program" id="program">
+        <div class="program-screen">
+          <h2><span class="font-display">Програма</span> <span class="font-script acc">на 4 дні</span></h2>
+          <p class="program-intro">
+            4 дні, щодня новий урок о 12:00 у Telegram-боті. Після кожного уроку практичне завдання, щоб до наступного в тебе вже був готовий результат.
+          </p>
+          <div class="program-days">
+            <details open>
+              <summary>
+                <b>день 1 &gt;</b>
+                <h3>Як навчити Claude монтувати за твоїм задумом</h3>
+                <i></i>
+              </summary>
+              <div class="program-day-body">
+                <ul>
+                  <li><b>Як Claude бачить відео кадр за кадром</b> і чує звук через вейвформу</li>
+                  <li><b>Як навести лад у робочих папках</b>, щоб Claude швидко знаходив потрібні файли</li>
+                  <li><b>Що таке MD-файли та скіли</b> і чим вони відрізняються</li>
+                  <li><b>Як Claude збирає відео шарами</b>, наче колаж, і в якому порядку працює з сенсом, музикою та ефектами</li>
+                  <li><b>Як працювати з лімітами</b> й переносити проєкт у нову сесію без втрати контексту</li>
+                </ul>
+                <p>Урок теоретичний, на ньому тримається все, що буде далі.</p>
+                <p class="program-result"><b>результат:</b> ти розумієш, як мислить Claude, і ставиш йому задачі так, щоб він монтував те, що ти задумав.</p>
+              </div>
+            </details>
+            <details>
+              <summary>
+                <b>день 2 &gt;</b>
+                <h3>Динамічний рілс із твоїх фото й відео під музику</h3>
+                <i></i>
+              </summary>
+              <div class="program-day-body">
+                <ul>
+                  <li><b>Як встановити Claude</b> і працювати в Claude Code</li>
+                  <li><b>Де шукати референси</b> і як перетворити їх на конкретні монтажні рішення</li>
+                  <li><b>Як підібрати трек і змонтувати першу динамічну рибу в біт</b></li>
+                  <li><b>Як відшліфувати ролик ефектами</b>, шрифтами й фотографіями</li>
+                  <li><b>Бонус: скіл, з яким Claude робить таку роботу майже автоматично</b></li>
+                </ul>
+                <p class="program-result"><b>результат:</b> готовий рілс із матеріалів, які місяцями лежали в галереї.</p>
+              </div>
+            </details>
+            <details>
+              <summary>
+                <b>день 3 &gt;</b>
+                <h3>Моушн-ролик без жодного вихідного файлу</h3>
+                <i></i>
+              </summary>
+              <div class="program-day-body">
+                <ul>
+                  <li><b>Як влаштований моушн у Claude</b> і як графіка, текст та камера рухаються в унісон з музикою</li>
+                  <li><b>Як перетворити ідею та референси на чітке ТЗ</b> для Claude</li>
+                  <li><b>Як зібрати дошку референсів</b> і пояснити Claude, що саме взяти з кожного</li>
+                  <li><b>Як описувати рух словами за довідником руху</b></li>
+                  <li><b>Як підкласти звук</b>, щоб ролик звучав так само добре, як виглядає</li>
+                </ul>
+                <p class="program-result"><b>результат:</b> перший моушн-ролик, який можна показувати клієнтам як візитку.</p>
+              </div>
+            </details>
+            <details>
+              <summary>
+                <b>день 4 &gt;</b>
+                <h3>Відео зі спікером, моушн-графікою, 2D та 3D</h3>
+                <i></i>
+              </summary>
+              <div class="program-day-body">
+                <ul>
+                  <li><b>Як пройти шлях від дублів до сирої риби</b> в розмовному відео</li>
+                  <li><b>Як поєднати моушн-графіку з класичним монтажем</b>, щоб вони працювали як один ролик</li>
+                  <li><b>Як зібрати паперовий колаж, 3D-персонажа</b> і перехід через екран</li>
+                  <li><b>Як розмістити спікера в кадрі</b>, поставити субтитри й адаптувати горизонтальний формат під вертикаль</li>
+                  <li><b>Як підсилити історію монтажем</b>, щоб глядач додивився ролик до кінця</li>
+                </ul>
+                <p class="program-result"><b>результат:</b> формат, який щодня потрібен блогерам і експертам.</p>
+              </div>
+            </details>
+          </div>
+          <div class="program-extra">
+            <h3>Додаткові матеріали</h3>
+            <ul>
+              <li>скіл для монтажу рілсів</li>
+              <li>довідник руху для моушну</li>
+              <li>сертифікат HOLYSTUDIO після проходження курсу</li>
+            </ul>
+          </div>
+        </div>
+        <div class="program-brand">//:holystudio<i></i></div>
+      </section>
+      <div class="price-strip">
+        <div>
+          <span class="font-display">1200 грн</span>
+          <p>4 практичні уроки за 4 дні, разом ~160 хвилин</p>
+          <a class="btn" href="https://telegram.me/HOLYSTUDIO_AI_bot?start=ZGw6MzUyNzA5" target="_blank" rel="noopener">Забрати AI Монтажер</a>
+        </div>
+      </div>
+
+      <!-- Кому подходит -->
+      <section class="section audience" id="who">
+        <h2 class="section-title"><span class="font-script acc">Кому підходить</span> <span class="font-display">AI Монтажер</span></h2>
+        <ul class="audience-list">
+          <li>
+            <img src="/ai-montazher-chrome/img/clapperboard.webp" alt loading="lazy" data-drag>
+            <div>
+              <h3>Монтажери</h3>
+              <p>
+                Делегуй Claude рутинну роботу: нарізку, синхрон під біт, субтитри, адаптацію під формати. Ти лишаєшся режисером монтажу, а проєктів встигаєш удвічі більше.
+              </p>
+            </div>
+          </li>
+          <li>
+            <img src="/ai-montazher-chrome/img/phone.webp" alt loading="lazy" data-drag>
+            <div>
+              <h3>SMM-спеціалісти</h3>
+              <p>Рілси для клієнтів щодня, без черги до монтажера. Збирай динамічні ролики з фото й відео, які дає клієнт, і моушн для анонсів без жодної зйомки.</p>
+            </div>
+          </li>
+          <li>
+            <img src="/ai-montazher-chrome/img/microphone.webp" alt loading="lazy" data-drag>
+            <div>
+              <h3>Блогери та експерти</h3>
+              <p>Говориш на камеру, а Claude монтує: прибирає зайві дублі, ставить субтитри, додає графіку, яка підсилює кожну твою думку.</p>
+            </div>
+          </li>
+          <li>
+            <img src="/ai-montazher-chrome/img/cursor.webp" alt loading="lazy" data-drag>
+            <div>
+              <h3>Дизайнери та креатори</h3>
+              <p>Оживи свій візуал. Моушн-ролики, 2D і 3D-елементи, колажі та переходи, описані словами, без годин в After Effects.</p>
+            </div>
+          </li>
+        </ul>
+      </section>
+
+      <!-- Что нужно -->
+      <section class="section needs" id="need">
+        <h2 class="section-title"><span class="font-display">Що потрібно,</span> <span class="font-script acc">щоб почати</span></h2>
+        <ul class="needs-list">
+          <li>
+            <img src="/ai-montazher-chrome/img/monitor.webp" alt loading="lazy" data-drag>
+            <h3>Комп'ютер</h3>
+            <p>Ноутбук або ПК з доступом до інтернету. Монтуємо в Claude Code, тому смартфона для практики недостатньо.</p>
+          </li>
+          <li>
+            <img src="/ai-montazher-chrome/img/key.webp" alt loading="lazy" data-drag>
+            <h3>Підписка Claude Pro</h3>
+            <p>Єдина платна підписка на курсі. Як встановити Claude і перейти в Claude Code, Даня показує в Уроці 2.</p>
+          </li>
+          <li>
+            <img src="/ai-montazher-chrome/img/camera.webp" alt loading="lazy" data-drag>
+            <h3>Твої матеріали</h3>
+            <p>Фото й відео з галереї, запис себе на камеру, референси, які подобаються. Для моушн-ролика вихідні файли не потрібні.</p>
+          </li>
+        </ul>
+        <p class="needs-note">Більше нічого купувати не треба. Монтажні програми та досвід монтажу не обов'язкові.</p>
+      </section>
+
+      <!-- Спикер -->
+      <section class="section speaker" id="speaker">
+        <div class="speaker-photo">
+          <div class="tv"><span><img src="https://holystudio.ai/ai-montazher/img/danya.jpg" alt="Даниіл Гребенюк, спікер курсу" loading="lazy"></span></div>
+        </div>
+        <div class="speaker-info">
+          <h2 class="section-title"><span class="font-display">Даниіл</span> <span class="font-script acc">Гребенюк</span></h2>
+          <p class="speaker-role">Режисер монтажу, AI-відеокреатор, автор і спікер курсу <span class="acc">«Відео через Claude»</span></p>
+          <div class="speaker-creds">
+            <ul class="speaker-list" id="speaker-list">
+              <li><span class="acc">8 років у монтажі</span>: реклама, документальні проєкти, YouTube-формати, кліпи</li>
+              <li><span class="acc">HOLYSTUDIO</span>, з початку 2026: автор і спікер курсу «Відео через Claude», рілси, моушн, AI-відео</li>
+              <li><span class="acc">SHOTS Creative Agency</span>, AI Art Director: візуальні концепції, AI-персонажі та рекламні креативи</li>
+              <li><span class="acc">ViralCut.io</span>, AI Creator: AI-відео та візуальні стилі для платформи коротких роликів</li>
+              <li>«Як звучить Україна», проєкт Євгена Синельникова: <span class="acc">режисер монтажу</span></li>
+              <li>«Фантастичні Українці»: монтаж інтерв'ю та документальних сегментів</li>
+              <li>«Сільпо»: <span class="acc">режисер реклами</span></li>
+              <li>«Ігромаг»: розробка формату YouTube-каналу, монтаж, візуал</li>
+              <li>The Book: Ultimate Guide to Rebuild Civilization — AI-відео й монтаж реклами</li>
+              <li>З <span class="acc">2023 року</span> працює з AI-відео: поєднує генерації з реальними зйомками</li>
+              <li>Освіта: режисер кіно і телебачення (КНУКіМ), актор театру та кіно (КиМУ)</li>
+              <li>Додатково: Ukrainian Film School, Inter School, ProDuck School, Big Money University</li>
+            </ul>
+            <button class="speaker-more" type="button" data-speaker-more aria-expanded="false" aria-controls="speaker-list">Показати всі регалії</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Цена -->
+      <section class="section price" id="tariff" data-sticky-hide>
+        <div class="price-card">
+          <h2>HOLYSTUDIO · AI Монтажер</h2>
+          <div class="price-buy">
+            <p class="price-value"><s>2500</s>1200<small>грн</small></p>
+            <p class="price-card-timer"><span>Ціна діє ще</span><b data-timer>10:00</b></p>
+            <a class="btn btn-blue" href="https://telegram.me/HOLYSTUDIO_AI_bot?start=ZGw6MzUyNzA5" target="_blank" rel="noopener">Забрати AI Монтажер</a>
+            <p class="price-note">Для навчання потрібна підписка Claude Pro.</p>
+          </div>
+          <ul>
+            <li>4 практичні уроки за 4 дні, разом ~160 хвилин</li>
+            <li>Практичне завдання після кожного уроку</li>
+            <li>Скіл для монтажу рілсів і довідник руху для моушну</li>
+            <li>3 готові ролики: рілс, моушн і відео зі спікером</li>
+            <li>Сертифікат HOLYSTUDIO</li>
+          </ul>
+        </div>
+        <img class="price-camera" src="/ai-montazher-chrome/img/cursor.webp" alt loading="lazy" data-drag>
+      </section>
+
+      <!-- Работы учеников -->
+      <section class="section cases" id="cases">
+        <div class="section-head">
+          <div>
+            <h2 class="section-title"><span class="font-display">Що змонтували наші учні</span> <span class="font-script acc">через Claude</span></h2>
+            <p>Реальні роботи учнів, зроблені на курсі.</p>
+          </div>
+        </div>
+        <div class="cases-rail-wrap">
+        <button class="rail-arrow rail-arrow-prev" type="button" data-rail-scroll="-1" aria-label="Попередні роботи"></button>
+        <button class="rail-arrow rail-arrow-next" type="button" data-rail-scroll="1" aria-label="Наступні роботи"></button>
+        <ul id="cases-rail" tabindex="0" aria-label="Роботи учнів">
+          <li class="case">
+            <div class="tv">
+              <span><button data-case="https://holystudio.ai/ai-montazher/works/students/v03.mp4" aria-label="Дивитися роботу 1"><img src="https://holystudio.ai/ai-montazher/works/students/v03.webp" alt loading="lazy"><i class="play-icon"></i></button></span>
+            </div>
+          </li>
+          <li class="case case-wide">
+            <div class="tv">
+              <span><button data-case="https://holystudio.ai/ai-montazher/works/students/v01.mp4" aria-label="Дивитися роботу 2"><img src="https://holystudio.ai/ai-montazher/works/students/v01.webp" alt loading="lazy"><i class="play-icon"></i></button></span>
+            </div>
+          </li>
+          <li class="case">
+            <div class="tv">
+              <span><button data-case="https://holystudio.ai/ai-montazher/works/students/v13.mp4" aria-label="Дивитися роботу 3"><img src="https://holystudio.ai/ai-montazher/works/students/v13.webp" alt loading="lazy"><i class="play-icon"></i></button></span>
+            </div>
+          </li>
+          <li class="case case-wide">
+            <div class="tv">
+              <span><button data-case="https://holystudio.ai/ai-montazher/works/students/v08.mp4" aria-label="Дивитися роботу 4"><img src="https://holystudio.ai/ai-montazher/works/students/v08.webp" alt loading="lazy"><i class="play-icon"></i></button></span>
+            </div>
+          </li>
+          <li class="case">
+            <div class="tv">
+              <span><button data-case="https://holystudio.ai/ai-montazher/works/students/v12.mp4" aria-label="Дивитися роботу 5"><img src="https://holystudio.ai/ai-montazher/works/students/v12.webp" alt loading="lazy"><i class="play-icon"></i></button></span>
+            </div>
+          </li>
+          <li class="case">
+            <div class="tv">
+              <span><button data-case="https://holystudio.ai/ai-montazher/works/students/v22.mp4" aria-label="Дивитися роботу 6"><img src="https://holystudio.ai/ai-montazher/works/students/v22.webp" alt loading="lazy"><i class="play-icon"></i></button></span>
+            </div>
+          </li>
+          <li class="case case-wide">
+            <div class="tv">
+              <span><button data-case="https://holystudio.ai/ai-montazher/works/students/v21.mp4" aria-label="Дивитися роботу 7"><img src="https://holystudio.ai/ai-montazher/works/students/v21.webp" alt loading="lazy"><i class="play-icon"></i></button></span>
+            </div>
+          </li>
+          <li class="case">
+            <div class="tv">
+              <span><button data-case="https://holystudio.ai/ai-montazher/works/students/v07.mp4" aria-label="Дивитися роботу 8"><img src="https://holystudio.ai/ai-montazher/works/students/v07.webp" alt loading="lazy"><i class="play-icon"></i></button></span>
+            </div>
+          </li>
+          <li class="case">
+            <div class="tv">
+              <span><button data-case="https://holystudio.ai/ai-montazher/works/students/v11.mp4" aria-label="Дивитися роботу 9"><img src="https://holystudio.ai/ai-montazher/works/students/v11.webp" alt loading="lazy"><i class="play-icon"></i></button></span>
+            </div>
+          </li>
+          <li class="case case-wide">
+            <div class="tv">
+              <span><button data-case="https://holystudio.ai/ai-montazher/works/students/v02.mp4" aria-label="Дивитися роботу 10"><img src="https://holystudio.ai/ai-montazher/works/students/v02.webp" alt loading="lazy"><i class="play-icon"></i></button></span>
+            </div>
+          </li>
+          <li class="case">
+            <div class="tv">
+              <span><button data-case="https://holystudio.ai/ai-montazher/works/students/v06.mp4" aria-label="Дивитися роботу 11"><img src="https://holystudio.ai/ai-montazher/works/students/v06.webp" alt loading="lazy"><i class="play-icon"></i></button></span>
+            </div>
+          </li>
+          <li class="case">
+            <div class="tv">
+              <span><button data-case="https://holystudio.ai/ai-montazher/works/students/v10.mp4" aria-label="Дивитися роботу 12"><img src="https://holystudio.ai/ai-montazher/works/students/v10.webp" alt loading="lazy"><i class="play-icon"></i></button></span>
+            </div>
+          </li>
+          <li class="case case-wide">
+            <div class="tv">
+              <span><button data-case="https://holystudio.ai/ai-montazher/works/students/v19.mp4" aria-label="Дивитися роботу 13"><img src="https://holystudio.ai/ai-montazher/works/students/v19.webp" alt loading="lazy"><i class="play-icon"></i></button></span>
+            </div>
+          </li>
+          <li class="case">
+            <div class="tv">
+              <span><button data-case="https://holystudio.ai/ai-montazher/works/students/v15.mp4" aria-label="Дивитися роботу 14"><img src="https://holystudio.ai/ai-montazher/works/students/v15.webp" alt loading="lazy"><i class="play-icon"></i></button></span>
+            </div>
+          </li>
+          <li class="case">
+            <div class="tv">
+              <span><button data-case="https://holystudio.ai/ai-montazher/works/students/v09.mp4" aria-label="Дивитися роботу 15"><img src="https://holystudio.ai/ai-montazher/works/students/v09.webp" alt loading="lazy"><i class="play-icon"></i></button></span>
+            </div>
+          </li>
+          <li class="case case-wide">
+            <div class="tv">
+              <span><button data-case="https://holystudio.ai/ai-montazher/works/students/v05.mp4" aria-label="Дивитися роботу 16"><img src="https://holystudio.ai/ai-montazher/works/students/v05.webp" alt loading="lazy"><i class="play-icon"></i></button></span>
+            </div>
+          </li>
+          <li class="case">
+            <div class="tv">
+              <span><button data-case="https://holystudio.ai/ai-montazher/works/students/v20.mp4" aria-label="Дивитися роботу 17"><img src="https://holystudio.ai/ai-montazher/works/students/v20.webp" alt loading="lazy"><i class="play-icon"></i></button></span>
+            </div>
+          </li>
+          <li class="case">
+            <div class="tv">
+              <span><button data-case="https://holystudio.ai/ai-montazher/works/students/v04.mp4" aria-label="Дивитися роботу 18"><img src="https://holystudio.ai/ai-montazher/works/students/v04.webp" alt loading="lazy"><i class="play-icon"></i></button></span>
+            </div>
+          </li>
+          <li class="case">
+            <div class="tv">
+              <span><button data-case="https://holystudio.ai/ai-montazher/works/students/v17.mp4" aria-label="Дивитися роботу 19"><img src="https://holystudio.ai/ai-montazher/works/students/v17.webp" alt loading="lazy"><i class="play-icon"></i></button></span>
+            </div>
+          </li>
+          <li class="case">
+            <div class="tv">
+              <span><button data-case="https://holystudio.ai/ai-montazher/works/students/v23.mp4" aria-label="Дивитися роботу 20"><img src="https://holystudio.ai/ai-montazher/works/students/v23.webp" alt loading="lazy"><i class="play-icon"></i></button></span>
+            </div>
+          </li>
+        </ul>
+        </div>
+        <div class="section-cta">
+          <a class="btn" href="https://telegram.me/HOLYSTUDIO_AI_bot?start=ZGw6MzUyNzA5" target="_blank" rel="noopener">Хочу такий самий результат</a>
+        </div>
+      </section>
+
+      <!-- Вопросы -->
+      <section class="section faq" id="faq">
+        <i style="left: 34px; top: 34px"></i>
+        <i style="right: 34px; top: 34px"></i>
+        <i style="left: 34px; bottom: 34px"></i>
+        <i style="right: 34px; bottom: 34px"></i>
+        <h2 class="section-title"><span class="font-display">Часті</span> <span class="font-script acc">запитання</span></h2>
+        <details open>
+          <summary>Хто такі HOLYSTUDIO і чому вам вірити?</summary>
+          <p>
+            Ми рекламний відеопродакшн із 12+ роками досвіду. Систему, якій вчимо на курсі, ми щодня використовуємо на реальних проєктах. Приклади роликів дивись у блоці вище.
+          </p>
+        </details>
+        <details>
+          <summary>Навіщо курс, якщо можна просто попросити Claude змонтувати?</summary>
+          <p>
+            На запит «змонтуй красиво» Claude видасть середній ролик, схожий на тисячі інших. Він не знає твого задуму, стилю й того, що для тебе означає «красиво». На курсі ти вчишся ставити йому задачу так, як це робить рекламний продакшн: з референсами, скілами й чіткою логікою монтажних рішень.
+          </p>
+        </details>
+        <details>
+          <summary>Я ніколи не монтував. Це для мене?</summary>
+          <p>
+            Так. Монтує Claude, а ти пояснюєш, що має відбуватися в кадрі. Перший урок пояснює, як Claude мислить, і саме на ньому тримається все, що буде далі. Тому не пропускай його, навіть якщо вже працював із Claude.
+          </p>
+        </details>
+        <details>
+          <summary>Що потрібно для проходження?</summary>
+          <ul>
+            <li>Ноутбук або ПК з інтернетом: монтуємо в Claude Code.</li>
+            <li>Підписка Claude Pro: єдина платна підписка на курсі.</li>
+            <li>Telegram: уроки приходять у бот.</li>
+            <li>Твої фото, відео й референси. Для моушн-ролика вихідники не потрібні.</li>
+          </ul>
+        </details>
+        <details>
+          <summary>Скільки часу це займає?</summary>
+          <p>
+            4 уроки, разом близько 160 хвилин. Новий урок відкривається щодня о 12:00, після нього практичне завдання. Його краще зробити в той самий день, щоб до наступного уроку вже був готовий результат.
+          </p>
+        </details>
+        <details>
+          <summary>А якщо Claude не виконує мої правки?</summary>
+          <p>
+            Часто це через те, як Claude переглядає відео: кадр за кадром і звук через вейвформу. У першому уроці Даня пояснює, чому одні правки він виконує ідеально, а інші пропускає, і як формулювати їх так, щоб результат був передбачуваним.
+          </p>
+        </details>
+        <details>
+          <summary>Чи вистачить лімітів Claude Pro?</summary>
+          <p>У першому уроці ти дізнаєшся, як працювати з лімітами й переносити проєкт у нову сесію без втрати контексту.</p>
+        </details>
+        <details>
+          <summary>Що далі після курсу?</summary>
+          <p>
+            Після фінального уроку в тебе буде 3 готові ролики й сертифікат HOLYSTUDIO. Хто хоче піти глибше, може заповнити анкету передзапису на Pro-курс з монтажу через Claude: фабрика рілсів, довгий контент і подкасти.
+          </p>
+        </details>
+      </section>
+
+      <!-- Финальный экран -->
+      <section class="section final" id="final" data-sticky-hide>
+        <img class="chrome chrome-final-top" src="/ai-montazher-chrome/img/chrome-ribbon.webp" alt loading="lazy">
+        <img class="chrome chrome-final-left" src="/ai-montazher-chrome/img/chrome-branch.webp" alt loading="lazy">
+        <img class="chrome chrome-final-right" src="/ai-montazher-chrome/img/chrome-branch.webp" alt loading="lazy">
+        <h2><span class="font-script">Почни сьогодні,</span> <span class="font-display">і за&nbsp;4&nbsp;дні монтуватимеш <span class="acc">по-новому</span></span></h2>
+        <p>4 уроки, 3 готові ролики і система монтажу, якою працює рекламний продакшн.</p>
+        <div class="price-value">1200 грн<s>2500</s></div>
+        <a class="btn" href="https://telegram.me/HOLYSTUDIO_AI_bot?start=ZGw6MzUyNzA5" target="_blank" rel="noopener">Забрати AI Монтажер</a>
+        <img class="final-object final-object-1" src="/ai-montazher-chrome/img/monitor.webp" alt loading="lazy" data-drag>
+        <img class="final-object final-object-2" src="/ai-montazher-chrome/img/clapperboard.webp" alt loading="lazy" data-drag>
+        <img class="final-object final-object-3" src="/ai-montazher-chrome/img/phone.webp" alt loading="lazy" data-drag>
+      </section>
+    </main>
+    <footer>
+      <span>© 2026 HOLYSTUDIO PRODUCTION. Усі права захищені.</span>
+      <a href="#privacy" data-doc>Політика конфіденційності</a>
+      <a href="#terms" data-doc>Умови використання</a>
+      <a href="#offer" data-doc>Публічна оферта</a>
+    </footer>
+    <a class="btn btn-sticky" href="https://telegram.me/HOLYSTUDIO_AI_bot?start=ZGw6MzUyNzA5" target="_blank" rel="noopener"><span>Забрати курс</span><span>1200 грн</span></a>
+    <dialog id="dialog">
+      <div class="xp-window">
+        <div class="xp-titlebar">
+          <span class="dialog-title"></span>
+          <button data-close aria-label="Закрити">×</button>
+        </div>
+        <div class="dialog-body"></div>
+      </div>
+    </dialog>
+    <script src="/ai-montazher-chrome-d3-1200/js/main.js?v=20261229g"></script>
+  </body>
+</html>
