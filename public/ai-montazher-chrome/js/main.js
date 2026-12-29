@@ -138,8 +138,9 @@
     sync();
   };
 
-  bindRail($('#cases-rail'), $$('.cases-arrows [data-scroll]'));
+  bindRail($('#cases-rail'), $$('.cases [data-rail-scroll]'));
   bindRail($('#reels-rail'), $$('.marquee [data-rail-scroll]'));
+  bindRail($('#brands-rail'), $$('.brands-rail-wrap [data-rail-scroll]'));
 
   /* ---------- Прокрутка: фон темнеет после первого экрана ---------- */
   let frame = 0;

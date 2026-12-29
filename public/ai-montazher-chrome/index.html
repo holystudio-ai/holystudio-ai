@@ -9,25 +9,25 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600&family=Cormorant:ital,wght@1,600&family=Inter:ital,wght@0,400..800;1,900&family=JetBrains+Mono:wght@400..700&display=swap">
-    <link rel="stylesheet" href="/ai-montazher-chrome/css/style.css?v=20261229a">
+    <link rel="stylesheet" href="/ai-montazher-chrome/css/style.css?v=20261229f">
   </head>
-  <body data-build="chrome-v2-20261229a">
+  <body data-build="chrome-v3-20261229f">
     <div class="page-bg" aria-hidden="true"></div>
     <main>
 
       <!-- Первый экран -->
       <section class="hero" id="start">
         <header class="hero-nav">
-          <div>
+          <div class="hero-brand">
+            <b>//:holystudio</b>
+            <span class="hero-brand-sub">рекламний продакшн</span>
+          </div>
+          <div class="hero-nav-links">
             <a href="#how">як це працює</a>
             <a href="#program">програма</a>
-          </div>
-          <b>//:holystudio</b>
-          <div>
             <a href="#cases">роботи учнів</a>
             <a href="#tariff">1500 грн</a>
           </div>
-          <span class="hero-nav-tag">Міні-курс від HOLYSTUDIO, рекламного відеопродакшену</span>
         </header>
         <div class="hero-stage">
           <img class="chrome chrome-arch" src="/ai-montazher-chrome/img/chrome-arch.webp" alt width="1300" height="960">
@@ -36,24 +36,27 @@
           <div class="hero-monitor" data-drag><img src="/ai-montazher-chrome/img/monitor.webp" alt="Ретро-монітор летить у небі"></div>
           <img class="chrome chrome-ribbon" src="/ai-montazher-chrome/img/chrome-ribbon.webp" alt>
           <div class="hero-veil"></div>
-          <h1 class="hero-text"><span class="font-display">AI монтажер</span> <span class="font-script">Claude</span></h1>
+          <h1 class="hero-text"><span class="font-display">AI монтажер</span> <span class="font-script acc">Claude</span></h1>
           <div class="hero-text hero-cta">
-            <p>Пришвидш свою роботу, делегувавши монтаж Claude: від сирих дублів до готового ролика без жодної монтажної програми</p>
+            <p>Пришвидш свою роботу, <span class="acc">делегувавши монтаж Claude</span>: від сирих дублів до готового ролика <span class="acc">без жодної монтажної програми</span></p>
             <a class="btn" href="https://telegram.me/HOLYSTUDIO_AI_bot?start=ZGw6MzUxODM2" target="_blank" rel="noopener">Забрати AI Монтажер</a>
+            <div class="hero-price">
+              <b>1500 грн<s>2500</s></b>
+              <p class="price-timer"><span>Ціна діє ще</span><b data-timer>10:00</b></p>
+            </div>
           </div>
-          <div class="hero-note hero-note-right"><b>1500 грн<s>2500</s></b><span class="price-timer">Ціна діє ще <b data-timer>10:00</b></span></div>
         </div>
       </section>
 
       <!-- О студии -->
       <section class="section about" id="about">
-        <h2 class="section-title"><span class="font-script">хто такі</span> <span class="font-display">HOLYSTUDIO</span></h2>
+        <h2 class="section-title"><span class="font-script acc">Хто такі</span> <span class="font-display">HOLYSTUDIO</span></h2>
         <div class="about-text">
           <p>
-            Ми рекламний відеопродакшн. 12+ років знімаємо й монтуємо рекламу для брендів, а щодня ще й контент для соцмереж: рілси, моушн, відео зі спікерами.
+            Ми рекламний відеопродакшн. <span class="acc">12+ років</span> знімаємо й монтуємо рекламу для брендів, а щодня ще й контент для соцмереж: рілси, моушн, відео зі спікерами.
           </p>
           <p>
-            Два місяці тому ми перевели монтаж рілсів на Claude. Відтоді жоден ролик у нашому продакшені не змонтований руками. Команда пояснює задум, а Claude збирає ролик за нашими правилами.
+            <span class="acc">Два місяці тому</span> ми перевели монтаж рілсів на Claude. Відтоді <span class="acc">жоден ролик</span> у нашому продакшені не змонтований руками. Команда пояснює задум, а Claude збирає ролик за нашими правилами.
           </p>
         </div>
         <ul class="about-numbers">
@@ -71,7 +74,7 @@
           </li>
         </ul>
         <div class="about-logos">
-          <h3>бренди, з якими ми працювали</h3>
+          <h3>Бренди, з якими ми працювали</h3>
           <div class="logos-marquee">
           <ul>
             <li><img class="logo-tall" src="https://holystudio.ai/ai-montazher/brands/vw.png" alt="vw" loading="lazy"></li>
@@ -99,8 +102,11 @@
         </div>
       </section>
       <section class="section brands">
-        <h2 class="section-title"><span class="font-display">ролики, які ми зробили</span> <span class="font-script">для брендів</span></h2>
-        <ul class="brands-list">
+        <h2 class="section-title"><span class="font-display">Ролики, які ми зробили</span> <span class="font-script acc">для брендів</span></h2>
+        <div class="brands-rail-wrap">
+        <button class="rail-arrow rail-arrow-prev" type="button" data-rail-scroll="-1" aria-label="Попередні ролики брендів"></button>
+        <button class="rail-arrow rail-arrow-next" type="button" data-rail-scroll="1" aria-label="Наступні ролики брендів"></button>
+        <ul class="brands-list" id="brands-rail" tabindex="0" aria-label="Ролики для брендів">
           <li>
             <button class="tv" data-video="https://holystudio.ai/ai-montazher/works/stake.mp4" data-title="STAKE × F1" aria-label="Дивитися STAKE × F1"><span><img src="https://holystudio.ai/ai-montazher/img/stake.jpg" alt loading="lazy"><i class="play-icon"></i></span></button>
             <p><b>STAKE × F1</b>Holystudio × Face Protocol</p>
@@ -114,13 +120,14 @@
             <p><b>Optima School</b>Рекламний ролик, YouTube</p>
           </li>
         </ul>
+        </div>
       </section>
 
       <!-- Ролики для брендов и результат -->
       <section class="section result" id="works">
         <div class="section-head">
-          <h2 class="section-title"><span class="font-display">ось що Claude вже монтує</span> <span class="font-script">в нашому продакшені</span></h2>
-          <p>Кожен ролик нижче зібраний через Claude. Ми пояснили задум, дали референси і правили як режисери.</p>
+          <h2 class="section-title"><span class="font-display">Ось що Claude вже монтує</span> <span class="font-script acc">в нашому продакшені</span></h2>
+          <p>Кожен ролик нижче зібраний через Claude. Ми пояснили задум, дали референси і правили <span class="acc">як режисери</span>.</p>
         </div>
         <div class="marquee reels-rail-wrap">
           <button class="rail-arrow rail-arrow-prev" type="button" data-rail-scroll="-1" aria-label="Попередні ролики"></button>
@@ -156,52 +163,40 @@
 
       <!-- Ошибки -->
       <section class="section errors" id="errors">
-        <h2 class="section-title"><span class="font-display">якщо ти монтуєш сам,</span> <span class="font-script">то це про тебе</span></h2>
+        <h2 class="section-title"><span class="font-display">Якщо ти монтуєш сам,</span> <span class="font-script acc">то це про тебе</span></h2>
         <div class="errors-windows">
-          <div class="xp-window" data-error data-drag>
-            <div class="xp-titlebar"><span>Галерея не відповідає</span><em aria-hidden="true">×</em></div>
-            <div class="xp-message">
-              <img src="/ai-montazher-chrome/img/xp-error.webp" alt>
-              <p>В галереї сотні фото й відео, а змонтувати руки так і не дійшли</p>
-            </div>
-            <div class="xp-actions"><button class="xp-button" data-error-toggle>це про мене</button></div>
+          <div class="err-card" data-error>
+            <h3>Галерея не відповідає</h3>
+            <p>В галереї <span class="acc">сотні фото й відео</span>, а змонтувати руки так і не дійшли</p>
+            <button class="err-button" data-error-toggle>це про мене</button>
           </div>
-          <div class="xp-window" data-error data-drag>
-            <div class="xp-titlebar"><span>Вечір втрачено</span><em aria-hidden="true">×</em></div>
-            <div class="xp-message">
-              <img src="/ai-montazher-chrome/img/xp-warning.webp" alt>
-              <p>На один рілс іде цілий вечір, а контент потрібен щодня</p>
-            </div>
-            <div class="xp-actions"><button class="xp-button" data-error-toggle>це про мене</button></div>
+          <div class="err-card" data-error>
+            <h3>Вечір втрачено</h3>
+            <p>На один рілс іде <span class="acc">цілий вечір</span>, а контент потрібен щодня</p>
+            <button class="err-button" data-error-toggle>це про мене</button>
           </div>
-          <div class="xp-window" data-error data-drag>
-            <div class="xp-titlebar"><span>Результат: посередньо</span><em aria-hidden="true">×</em></div>
-            <div class="xp-message">
-              <img src="/ai-montazher-chrome/img/xp-warning.webp" alt>
-              <p>Ти вже просив Claude «змонтуй красиво», і вийшло посередньо</p>
-            </div>
-            <div class="xp-actions"><button class="xp-button" data-error-toggle>це про мене</button></div>
+          <div class="err-card" data-error>
+            <h3>Результат: посередньо</h3>
+            <p>Ти вже просив Claude «змонтуй красиво», і вийшло <span class="acc">посередньо</span></p>
+            <button class="err-button" data-error-toggle>це про мене</button>
           </div>
-          <div class="xp-window" data-error data-drag>
-            <div class="xp-titlebar"><span>After Effects: залишився 1 тиждень</span><em aria-hidden="true">×</em></div>
-            <div class="xp-message">
-              <img src="/ai-montazher-chrome/img/xp-error.webp" alt>
-              <p>Моушн-графіка здається чимось на тиждень в After Effects</p>
-            </div>
-            <div class="xp-actions"><button class="xp-button" data-error-toggle>це про мене</button></div>
+          <div class="err-card" data-error>
+            <h3>After Effects: залишився тиждень</h3>
+            <p>Моушн-графіка здається чимось <span class="acc">на тиждень в After Effects</span></p>
+            <button class="err-button" data-error-toggle>це про мене</button>
           </div>
         </div>
-        <p class="errors-note">Проблема зазвичай у тому, як ставити Claude задачу. На курсі ми передаємо тобі систему, за якою монтує наш продакшн.</p>
+        <p class="errors-note">Проблема зазвичай у тому, <span class="acc">як ставити Claude задачу</span>. На курсі ми передаємо тобі систему, за якою монтує наш продакшн.</p>
       </section>
 
       <!-- Как это работает -->
       <section class="section steps" id="how">
         <img class="chrome chrome-steps" src="/ai-montazher-chrome/img/chrome-ribbon.webp" alt loading="lazy">
-        <h2 class="section-title"><span class="font-display">монтаж через Claude</span> <span class="font-script">за 3 кроки</span></h2>
+        <h2 class="section-title"><span class="font-display">Монтаж через Claude</span> <span class="font-script acc">за 3 кроки</span></h2>
         <ul class="steps-list">
           <li>
             <span class="pill">1</span>
-            <h3>ти пояснюєш задум</h3>
+            <h3>Ти пояснюєш задум</h3>
             <p>Даєш матеріали, референси й описуєш, яким має бути ролик.</p>
             <div class="terminal"><b>ти:</b> збери рілс із відпустки, різко в біт, як у референсі</div>
           </li>
@@ -213,7 +208,7 @@
           </li>
           <li>
             <span class="pill">3</span>
-            <h3>ти правиш як режисер</h3>
+            <h3>Ти правиш як режисер</h3>
             <p>Кажеш, що змінити, а Claude доводить ролик до фіналу.</p>
             <div class="terminal"><b>ти:</b> другий план коротший, титри більші<br><b>Claude:</b> готово, дивись</div>
           </li>
@@ -223,7 +218,7 @@
       <!-- Программа -->
       <section class="program" id="program">
         <div class="program-screen">
-          <h2><span class="font-display">програма</span> <span class="font-script">на 4 дні</span></h2>
+          <h2><span class="font-display">Програма</span> <span class="font-script acc">на 4 дні</span></h2>
           <p class="program-intro">
             4 дні, щодня новий урок о 12:00 у Telegram-боті. Після кожного уроку практичне завдання, щоб до наступного в тебе вже був готовий результат.
           </p>
@@ -231,7 +226,7 @@
             <details open>
               <summary>
                 <b>день 1 &gt;</b>
-                <h3>як навчити Claude монтувати за твоїм задумом</h3>
+                <h3>Як навчити Claude монтувати за твоїм задумом</h3>
                 <i></i>
               </summary>
               <div class="program-day-body">
@@ -249,7 +244,7 @@
             <details>
               <summary>
                 <b>день 2 &gt;</b>
-                <h3>динамічний рілс із твоїх фото й відео під музику</h3>
+                <h3>Динамічний рілс із твоїх фото й відео під музику</h3>
                 <i></i>
               </summary>
               <div class="program-day-body">
@@ -266,7 +261,7 @@
             <details>
               <summary>
                 <b>день 3 &gt;</b>
-                <h3>моушн-ролик без жодного вихідного файлу</h3>
+                <h3>Моушн-ролик без жодного вихідного файлу</h3>
                 <i></i>
               </summary>
               <div class="program-day-body">
@@ -283,7 +278,7 @@
             <details>
               <summary>
                 <b>день 4 &gt;</b>
-                <h3>відео зі спікером, моушн-графікою, 2D та 3D</h3>
+                <h3>Відео зі спікером, моушн-графікою, 2D та 3D</h3>
                 <i></i>
               </summary>
               <div class="program-day-body">
@@ -299,7 +294,7 @@
             </details>
           </div>
           <div class="program-extra">
-            <h3>додаткові матеріали</h3>
+            <h3>Додаткові матеріали</h3>
             <ul>
               <li>скіл для монтажу рілсів</li>
               <li>довідник руху для моушну</li>
@@ -319,12 +314,12 @@
 
       <!-- Кому подходит -->
       <section class="section audience" id="who">
-        <h2 class="section-title"><span class="font-script">кому підходить</span> <span class="font-display">AI Монтажер</span></h2>
+        <h2 class="section-title"><span class="font-script acc">Кому підходить</span> <span class="font-display">AI Монтажер</span></h2>
         <ul class="audience-list">
           <li>
             <img src="/ai-montazher-chrome/img/clapperboard.webp" alt loading="lazy" data-drag>
             <div>
-              <h3>монтажери</h3>
+              <h3>Монтажери</h3>
               <p>
                 Делегуй Claude рутинну роботу: нарізку, синхрон під біт, субтитри, адаптацію під формати. Ти лишаєшся режисером монтажу, а проєктів встигаєш удвічі більше.
               </p>
@@ -340,14 +335,14 @@
           <li>
             <img src="/ai-montazher-chrome/img/microphone.webp" alt loading="lazy" data-drag>
             <div>
-              <h3>блогери та експерти</h3>
+              <h3>Блогери та експерти</h3>
               <p>Говориш на камеру, а Claude монтує: прибирає зайві дублі, ставить субтитри, додає графіку, яка підсилює кожну твою думку.</p>
             </div>
           </li>
           <li>
             <img src="/ai-montazher-chrome/img/cursor.webp" alt loading="lazy" data-drag>
             <div>
-              <h3>дизайнери та креатори</h3>
+              <h3>Дизайнери та креатори</h3>
               <p>Оживи свій візуал. Моушн-ролики, 2D і 3D-елементи, колажі та переходи, описані словами, без годин в After Effects.</p>
             </div>
           </li>
@@ -356,21 +351,21 @@
 
       <!-- Что нужно -->
       <section class="section needs" id="need">
-        <h2 class="section-title"><span class="font-display">що потрібно,</span> <span class="font-script">щоб почати</span></h2>
+        <h2 class="section-title"><span class="font-display">Що потрібно,</span> <span class="font-script acc">щоб почати</span></h2>
         <ul class="needs-list">
           <li>
             <img src="/ai-montazher-chrome/img/monitor.webp" alt loading="lazy" data-drag>
-            <h3>комп'ютер</h3>
+            <h3>Комп'ютер</h3>
             <p>Ноутбук або ПК з доступом до інтернету. Монтуємо в Claude Code, тому смартфона для практики недостатньо.</p>
           </li>
           <li>
             <img src="/ai-montazher-chrome/img/key.webp" alt loading="lazy" data-drag>
-            <h3>підписка Claude Pro</h3>
+            <h3>Підписка Claude Pro</h3>
             <p>Єдина платна підписка на курсі. Як встановити Claude і перейти в Claude Code, Даня показує в Уроці 2.</p>
           </li>
           <li>
             <img src="/ai-montazher-chrome/img/camera.webp" alt loading="lazy" data-drag>
-            <h3>твої матеріали</h3>
+            <h3>Твої матеріали</h3>
             <p>Фото й відео з галереї, запис себе на камеру, референси, які подобаються. Для моушн-ролика вихідні файли не потрібні.</p>
           </li>
         </ul>
@@ -379,27 +374,30 @@
 
       <!-- Спикер -->
       <section class="section speaker" id="speaker">
-        <div>
+        <div class="speaker-photo">
           <div class="tv"><span><img src="https://holystudio.ai/ai-montazher/img/danya.jpg" alt="Даниіл Гребенюк, спікер курсу" loading="lazy"></span></div>
         </div>
-        <div>
-          <h2 class="section-title"><span class="font-display">Даниіл</span> <span class="font-script">Гребенюк</span></h2>
-          <p class="speaker-role">Режисер монтажу, AI-відеокреатор, автор і спікер курсу «Відео через Claude»</p>
+        <div class="speaker-info">
+          <h2 class="section-title"><span class="font-display">Даниіл</span> <span class="font-script acc">Гребенюк</span></h2>
+          <p class="speaker-role">Режисер монтажу, AI-відеокреатор, автор і спікер курсу <span class="acc">«Відео через Claude»</span></p>
+          <details class="speaker-creds">
+            <summary><span>Регалії та досвід</span><i></i></summary>
+            <ul class="speaker-list">
+              <li><span class="acc">8 років у монтажі</span>: реклама, документальні проєкти, YouTube-формати, кліпи</li>
+              <li><span class="acc">HOLYSTUDIO</span>, з початку 2026: автор і спікер курсу «Відео через Claude», рілси, моушн, AI-відео</li>
+              <li><span class="acc">SHOTS Creative Agency</span>, AI Art Director: візуальні концепції, AI-персонажі та рекламні креативи</li>
+              <li><span class="acc">ViralCut.io</span>, AI Creator: AI-відео та візуальні стилі для платформи коротких роликів</li>
+              <li>«Як звучить Україна», проєкт Євгена Синельникова: <span class="acc">режисер монтажу</span></li>
+              <li>«Фантастичні Українці»: монтаж інтерв'ю та документальних сегментів</li>
+              <li>«Сільпо»: <span class="acc">режисер реклами</span></li>
+              <li>«Ігромаг»: розробка формату YouTube-каналу, монтаж, візуал</li>
+              <li>The Book: Ultimate Guide to Rebuild Civilization — AI-відео й монтаж реклами</li>
+              <li>З <span class="acc">2023 року</span> працює з AI-відео: поєднує генерації з реальними зйомками</li>
+              <li>Освіта: режисер кіно і телебачення (КНУКіМ), актор театру та кіно (КиМУ)</li>
+              <li>Додатково: Ukrainian Film School, Inter School, ProDuck School, Big Money University</li>
+            </ul>
+          </details>
         </div>
-        <ul class="speaker-list">
-          <li>8 років у монтажі: реклама, документальні проєкти, YouTube-формати, кліпи</li>
-          <li>HOLYSTUDIO, з початку 2026: автор і спікер курсу «Відео через Claude», рілси, моушн, AI-відео</li>
-          <li>SHOTS Creative Agency, AI Art Director: візуальні концепції, AI-персонажі та рекламні креативи</li>
-          <li>ViralCut.io, AI Creator: AI-відео та візуальні стилі для платформи коротких роликів</li>
-          <li>«Як звучить Україна», проєкт Євгена Синельникова: режисер монтажу</li>
-          <li>«Фантастичні Українці»: монтаж інтерв'ю та документальних сегментів</li>
-          <li>«Сільпо»: режисер реклами</li>
-          <li>«Ігромаг»: розробка формату YouTube-каналу, монтаж, візуал</li>
-          <li>The Book: Ultimate Guide to Rebuild Civilization — AI-відео й монтаж реклами</li>
-          <li>З 2023 року працює з AI-відео: поєднує генерації з реальними зйомками</li>
-          <li>Освіта: режисер кіно і телебачення (КНУКіМ), актор театру та кіно (КиМУ)</li>
-          <li>Додатково: Ukrainian Film School, Inter School, ProDuck School, Big Money University</li>
-        </ul>
       </section>
 
       <!-- Цена -->
@@ -408,6 +406,7 @@
           <h2>HOLYSTUDIO · AI Монтажер</h2>
           <div class="price-buy">
             <p class="price-value"><s>2500</s>1500<small>грн</small></p>
+            <p class="price-card-timer"><span>Ціна діє ще</span><b data-timer>10:00</b></p>
             <a class="btn btn-blue" href="https://telegram.me/HOLYSTUDIO_AI_bot?start=ZGw6MzUxODM2" target="_blank" rel="noopener">Забрати AI Монтажер</a>
             <p class="price-note">Для навчання потрібна підписка Claude Pro.</p>
           </div>
@@ -426,14 +425,13 @@
       <section class="section cases" id="cases">
         <div class="section-head">
           <div>
-            <h2 class="section-title"><span class="font-display">що змонтували наші учні</span> <span class="font-script">через Claude</span></h2>
+            <h2 class="section-title"><span class="font-display">Що змонтували наші учні</span> <span class="font-script acc">через Claude</span></h2>
             <p>Реальні роботи учнів, зроблені на курсі.</p>
           </div>
-          <div class="cases-arrows">
-            <button data-scroll="-1" aria-label="Попередні роботи"></button>
-            <button data-scroll="1" aria-label="Наступні роботи"></button>
-          </div>
         </div>
+        <div class="cases-rail-wrap">
+        <button class="rail-arrow rail-arrow-prev" type="button" data-rail-scroll="-1" aria-label="Попередні роботи"></button>
+        <button class="rail-arrow rail-arrow-next" type="button" data-rail-scroll="1" aria-label="Наступні роботи"></button>
         <ul id="cases-rail" tabindex="0" aria-label="Роботи учнів">
           <li class="case">
             <div class="tv">
@@ -536,6 +534,7 @@
             </div>
           </li>
         </ul>
+        </div>
         <div class="section-cta">
           <a class="btn" href="https://telegram.me/HOLYSTUDIO_AI_bot?start=ZGw6MzUxODM2" target="_blank" rel="noopener">Хочу такий самий результат</a>
         </div>
@@ -547,27 +546,27 @@
         <i style="right: 34px; top: 34px"></i>
         <i style="left: 34px; bottom: 34px"></i>
         <i style="right: 34px; bottom: 34px"></i>
-        <h2 class="section-title"><span class="font-display">часті</span> <span class="font-script">запитання</span></h2>
+        <h2 class="section-title"><span class="font-display">Часті</span> <span class="font-script acc">запитання</span></h2>
         <details open>
-          <summary>хто такі HOLYSTUDIO і чому вам вірити?</summary>
+          <summary>Хто такі HOLYSTUDIO і чому вам вірити?</summary>
           <p>
             Ми рекламний відеопродакшн із 12+ роками досвіду. Систему, якій вчимо на курсі, ми щодня використовуємо на реальних проєктах. Приклади роликів дивись у блоці вище.
           </p>
         </details>
         <details>
-          <summary>навіщо курс, якщо можна просто попросити Claude змонтувати?</summary>
+          <summary>Навіщо курс, якщо можна просто попросити Claude змонтувати?</summary>
           <p>
             На запит «змонтуй красиво» Claude видасть середній ролик, схожий на тисячі інших. Він не знає твого задуму, стилю й того, що для тебе означає «красиво». На курсі ти вчишся ставити йому задачу так, як це робить рекламний продакшн: з референсами, скілами й чіткою логікою монтажних рішень.
           </p>
         </details>
         <details>
-          <summary>я ніколи не монтував. це для мене?</summary>
+          <summary>Я ніколи не монтував. Це для мене?</summary>
           <p>
             Так. Монтує Claude, а ти пояснюєш, що має відбуватися в кадрі. Перший урок пояснює, як Claude мислить, і саме на ньому тримається все, що буде далі. Тому не пропускай його, навіть якщо вже працював із Claude.
           </p>
         </details>
         <details>
-          <summary>що потрібно для проходження?</summary>
+          <summary>Що потрібно для проходження?</summary>
           <ul>
             <li>Ноутбук або ПК з інтернетом: монтуємо в Claude Code.</li>
             <li>Підписка Claude Pro: єдина платна підписка на курсі.</li>
@@ -576,23 +575,23 @@
           </ul>
         </details>
         <details>
-          <summary>скільки часу це займає?</summary>
+          <summary>Скільки часу це займає?</summary>
           <p>
             4 уроки, разом близько 160 хвилин. Новий урок відкривається щодня о 12:00, після нього практичне завдання. Його краще зробити в той самий день, щоб до наступного уроку вже був готовий результат.
           </p>
         </details>
         <details>
-          <summary>а якщо Claude не виконує мої правки?</summary>
+          <summary>А якщо Claude не виконує мої правки?</summary>
           <p>
             Часто це через те, як Claude переглядає відео: кадр за кадром і звук через вейвформу. У першому уроці Даня пояснює, чому одні правки він виконує ідеально, а інші пропускає, і як формулювати їх так, щоб результат був передбачуваним.
           </p>
         </details>
         <details>
-          <summary>чи вистачить лімітів Claude Pro?</summary>
+          <summary>Чи вистачить лімітів Claude Pro?</summary>
           <p>У першому уроці ти дізнаєшся, як працювати з лімітами й переносити проєкт у нову сесію без втрати контексту.</p>
         </details>
         <details>
-          <summary>що далі після курсу?</summary>
+          <summary>Що далі після курсу?</summary>
           <p>
             Після фінального уроку в тебе буде 3 готові ролики й сертифікат HOLYSTUDIO. Хто хоче піти глибше, може заповнити анкету передзапису на Pro-курс з монтажу через Claude: фабрика рілсів, довгий контент і подкасти.
           </p>
@@ -604,7 +603,7 @@
         <img class="chrome chrome-final-top" src="/ai-montazher-chrome/img/chrome-ribbon.webp" alt loading="lazy">
         <img class="chrome chrome-final-left" src="/ai-montazher-chrome/img/chrome-branch.webp" alt loading="lazy">
         <img class="chrome chrome-final-right" src="/ai-montazher-chrome/img/chrome-branch.webp" alt loading="lazy">
-        <h2><span class="font-script">почни сьогодні,</span> <span class="font-display">і за&nbsp;4&nbsp;дні монтуватимеш по-новому</span></h2>
+        <h2><span class="font-script">Почни сьогодні,</span> <span class="font-display">і за&nbsp;4&nbsp;дні монтуватимеш <span class="acc">по-новому</span></span></h2>
         <p>4 уроки, 3 готові ролики і система монтажу, якою працює рекламний продакшн.</p>
         <div class="price-value">1500 грн<s>2500</s></div>
         <a class="btn" href="https://telegram.me/HOLYSTUDIO_AI_bot?start=ZGw6MzUxODM2" target="_blank" rel="noopener">Забрати AI Монтажер</a>
@@ -629,6 +628,6 @@
         <div class="dialog-body"></div>
       </div>
     </dialog>
-    <script src="/ai-montazher-chrome/js/main.js?v=20261229a"></script>
+    <script src="/ai-montazher-chrome/js/main.js?v=20261229f"></script>
   </body>
 </html>
