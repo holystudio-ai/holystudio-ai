@@ -918,6 +918,9 @@ h1 {
 
 .brands {
   padding-top: 30px;
+  /* рельса сама несёт нижний паддинг (под скролл и подписи),
+     поэтому полный отступ секции снизу давал двойную пустоту */
+  padding-bottom: 72px;
 }
 
 .brands-list {
@@ -2346,8 +2349,21 @@ dialog::backdrop {
   }
 
   .hero-stage {
+    position: relative;
+    left: auto;
+    transform: none;
+    margin: 0 auto;
     width: calc(390 * var(--unit));
-    height: 100%;
+    height: auto;
+    /* сцена всё ещё рисует декор absolute-ом от своего верха,
+       поэтому верх сцены обязан совпадать с верхом первого экрана */
+    padding-top: 1px;
+    margin-top: -1px;
+  }
+
+  /* оффер единственный элемент сцены в потоке — он и задаёт высоту */
+  .hero-stage > .hero-offer {
+    position: static;
   }
 
   .hero-nav {
@@ -2505,11 +2521,13 @@ dialog::backdrop {
     display: none;
   }
 
+  /* Телефон: оффер выходит из absolute в поток, поэтому высота сцены и
+     всего первого экрана следует за реальным контентом. Раньше высота была
+     жёстко задана (858 * unit) и под таймером оставалась пустая бумага. */
   .hero-offer {
-    left: calc(16 * var(--unit));
-    right: calc(16 * var(--unit));
+    position: static;
     width: auto;
-    top: calc(392 * var(--unit));
+    margin: calc(392 * var(--unit)) calc(16 * var(--unit)) 0;
     gap: calc(10 * var(--unit));
     text-align: center;
   }
@@ -2537,7 +2555,15 @@ dialog::backdrop {
   }
 
   .hero {
-    height: calc(858 * var(--unit));
+    height: auto;
+    min-height: 0;
+    padding-bottom: calc(12 * var(--unit));
+  }
+
+  /* стык «таймер -> Хто такі HOLYSTUDIO»: первый экран заканчивается
+     плотным CTA-блоком, поэтому полный отступ секции читается провалом */
+  .hero + .about {
+    padding-top: 56px;
   }
 
   .hero-lead small {
@@ -2592,6 +2618,11 @@ dialog::backdrop {
 
   .about-logos li {
     height: 104px;
+  }
+
+  /* рельса несёт свой нижний паддинг — секции хватает укороченного */
+  .brands {
+    padding-bottom: 46px;
   }
 
   .brands-list {
@@ -3289,8 +3320,10 @@ dialog::backdrop {
    ============================================================ */
 @media (max-width: 1000px) {
 
-  /* высота холста: было 858 — больше экрана 844 */
-  .hero { height: calc(830 * var(--unit)); }
+  /* Высота больше не задаётся числом: она следует за оффером,
+     который на телефоне лежит в потоке. Раньше пин 830 оставлял
+     под таймером ~100px пустой бумаги. */
+  .hero { height: auto; }
 
   h1 { top: calc(54 * var(--unit)); }
 
@@ -3321,7 +3354,7 @@ dialog::backdrop {
   .hero .highlight { top: calc(390 * var(--unit)); }
 
   /* Порядок на первом экране: заголовок -> дескриптор -> кнопка -> цена+таймер */
-  .hero-offer { top: calc(380 * var(--unit)); }
+  .hero-offer { margin-top: calc(380 * var(--unit)); }
 
   .hero-lead {
     font-size: calc(15 * var(--unit));
@@ -3343,7 +3376,7 @@ dialog::backdrop {
 /* Узкий бюджетный телефон 360x640: холста 830 не хватает,
    ужимаем иллюстрацию сильнее и прячем необязательную подпись. */
 @media (max-width: 1000px) and (max-height: 700px) {
-  .hero { height: calc(700 * var(--unit)); }
+  .hero { height: auto; }
 
   /* 62, а не 44: на 360x640 заголовок наезжал на логотип HOLYSTUDIO */
   h1 { font-size: calc(44 * var(--unit)); }
@@ -3532,8 +3565,14 @@ dialog::backdrop {
 
   .brands-rail .brands-list > li p,
   .brands-rail .brands-list > li:nth-child(n) p {
-    margin: 28px 0 0;
+    margin: 14px 0 0;
     font-size: 14px;
+  }
+
+  /* только у первого кейса сверху висит бейдж STAKE — отступ нужен ему одному */
+  .brands-rail .brands-list > li:nth-child(1) p,
+  .brands-rail .brands-list > li:nth-child(1):nth-child(n) p {
+    margin-top: 28px;
   }
 
   .brands-rail .brands-list .highlight {
