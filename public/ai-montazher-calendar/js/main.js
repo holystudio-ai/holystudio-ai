@@ -215,17 +215,33 @@
 })();
 
 /* Таймер обратного отсчёта цены: 10 минут от загрузки страницы.
-   Все элементы [data-timer] получают MM:SS каждую секунду, на нуле замирают на 00:00. */
+   Все элементы [data-timer] получают MM:SS каждую секунду, флип-табло
+   [data-timer-flip] раскладывает те же цифры по плиткам. На нуле замирает. */
 (() => {
   const MINUTES = 10;
   const nodes = document.querySelectorAll('[data-timer]');
-  if (!nodes.length) return;
+  const flips = document.querySelectorAll('[data-timer-flip]');
+  if (!nodes.length && !flips.length) return;
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const end = Date.now() + MINUTES * 60000;
   let id = null;
   const tick = () => {
     const left = Math.max(0, Math.ceil((end - Date.now()) / 1000));
-    const text = String(Math.floor(left / 60)).padStart(2, '0') + ':' + String(left % 60).padStart(2, '0');
-    nodes.forEach((n) => { n.textContent = text; });
+    const mm = String(Math.floor(left / 60)).padStart(2, '0');
+    const ss = String(left % 60).padStart(2, '0');
+    nodes.forEach((n) => { n.textContent = mm + ':' + ss; });
+    const raw = mm + ss;
+    flips.forEach((flip) => {
+      flip.querySelectorAll('[data-digit]').forEach((digit, i) => {
+        if (digit.textContent === raw[i]) return;
+        digit.textContent = raw[i];
+        if (!reduced && digit.animate) {
+          digit.animate([{ translate: '0 4px' }, { translate: '0 0' }], { duration: 180, easing: 'ease-out' });
+        }
+      });
+      const box = flip.closest('.hero-timer');
+      if (box) box.hidden = left === 0;
+    });
     if (!left && id) { clearInterval(id); id = null; }
   };
   tick();

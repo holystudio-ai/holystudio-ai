@@ -287,17 +287,11 @@ h1 {
   letter-spacing: -0.065em;
 }
 
-/* Неоновая синяя подсветка заголовка: сам текст — глубокий синий,
-   свечение собрано из нескольких мягких слоёв (без «кислоты»),
-   на светлой бумаге читается как подсвеченная вывеска. */
+/* Заголовок по макету владельца (29.12): чёрный, крупный, лежит поверх робота.
+   Прежняя неоновая синяя подсветка убрана — макет новее просьбы про неон. */
 .hero-offer h1 {
-  color: #0b4ecb;
-  text-shadow:
-    0 0 1px rgba(255, 255, 255, 0.9),
-    0 0 10px rgba(59, 155, 255, 0.55),
-    0 0 26px rgba(43, 120, 255, 0.42),
-    0 0 52px rgba(20, 90, 230, 0.3),
-    0 calc(4 * var(--unit)) calc(18 * var(--unit)) rgba(10, 50, 130, 0.18);
+  color: var(--ink);
+  text-shadow: 0 calc(3 * var(--unit)) calc(14 * var(--unit)) rgba(240, 244, 248, 0.85);
 }
 
 .keyboard a:active {
@@ -3582,4 +3576,443 @@ dialog::backdrop {
 
   .brands-rail .rail-arrow-prev { left: 8px; }
   .brands-rail .rail-arrow-next { right: 8px; }
+}
+
+/* ============================================================
+   СЛОЙ v3 (29.12): первый экран по макету владельца.
+   Переносим из макета: чёрный крупный заголовок поверх робота,
+   дескриптор без белой плашки с синими акцентами, цена крупно
+   в белой карточке, флип-табло таймера, подпись-шапка по центру.
+   Всё остальное (sticky-таймер, рельсы, спикер, статистика)
+   не трогаем — слой затрагивает только герой.
+   ============================================================ */
+
+:root {
+  --blue-button: #1877f8;
+}
+
+/* строка «Міні-курс від HOLYSTUDIO…» — только на телефоне (в шапке
+   на компьютере эту роль играет .hero-nav-tag) */
+.hero-course {
+  display: none;
+}
+
+.hero-art {
+  display: contents;
+}
+
+/* элементы коллажа стали внучатыми для .hero-stage, поэтому правило
+   `.hero-stage > *` их больше не ловит — позиционируем их явно */
+.hero-art > * {
+  position: absolute;
+}
+
+/* Дескриптор: белая плашка убрана, текст прямо на бумаге,
+   «монтаж Claude» и «без жодної монтажної програми» — синим жирным. */
+.hero-offer .hero-lead {
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  backdrop-filter: none;
+  box-shadow: none;
+}
+
+.hero-lead em {
+  font-style: normal;
+  font-weight: 800;
+  color: var(--blue-button);
+}
+
+/* Кнопка + цена + таймер живут в одном блоке .hero-buy */
+.hero-buy {
+  display: flex;
+  flex-direction: column;
+  gap: calc(14 * var(--unit));
+}
+
+/* Цена: очень крупно чёрным в белой скруглённой карточке, 2500 зачёркнуто */
+.hero-buy-price {
+  display: flex;
+  justify-content: center;
+  align-items: baseline;
+  gap: calc(14 * var(--unit));
+  margin: 0;
+  padding: calc(8 * var(--unit)) calc(16 * var(--unit)) calc(10 * var(--unit));
+  border-radius: calc(16 * var(--unit));
+  background: linear-gradient(#fff, #eef2f6);
+  box-shadow: 0 calc(6 * var(--unit)) 0 #76828f, inset 0 1px 0 #fff;
+  color: var(--ink);
+  font-weight: 800;
+  font-size: calc(46 * var(--unit));
+  line-height: 1;
+  letter-spacing: -0.055em;
+  white-space: nowrap;
+}
+
+.hero-buy-price small {
+  font-size: 0.78em;
+  font-weight: 800;
+  letter-spacing: -0.05em;
+  margin-left: 0.1em;
+}
+
+.hero-buy-price s {
+  font-size: calc(26 * var(--unit));
+  font-weight: 700;
+  color: #3d4854;
+  text-decoration: line-through calc(3 * var(--unit)) #e0322b;
+}
+
+/* Флип-табло: подпись «ціна діє ще» слева в две строки, цифры в белых плитках */
+.hero-timer {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  gap: calc(10 * var(--unit));
+}
+
+.hero-timer[hidden] {
+  display: none;
+}
+
+.hero-timer .timer-label {
+  width: calc(62 * var(--unit));
+  margin: 0;
+  padding-left: calc(4 * var(--unit));
+  font-size: calc(17 * var(--unit));
+  font-weight: 700;
+  line-height: 1.12;
+  letter-spacing: -0.03em;
+  text-align: left;
+  color: var(--ink);
+}
+
+.hero-timer .timer-digits {
+  display: grid;
+  grid-template-columns: 1fr 1fr calc(14 * var(--unit)) 1fr 1fr;
+  gap: calc(7 * var(--unit));
+  align-items: center;
+  font-variant-numeric: tabular-nums;
+}
+
+.hero-timer .timer-digits i {
+  height: calc(74 * var(--unit));
+  border-radius: calc(14 * var(--unit));
+  background: linear-gradient(#fff, #eef2f6);
+  box-shadow: 0 calc(6 * var(--unit)) 0 #76828f, inset 0 1px 0 #fff;
+  font-style: normal;
+  font-size: calc(60 * var(--unit));
+  font-weight: 800;
+  line-height: calc(73 * var(--unit));
+  letter-spacing: -0.05em;
+  text-align: center;
+  color: var(--ink);
+}
+
+/* две последние цифры (секунды) — синие, как в макете */
+.hero-timer .timer-digits span ~ i {
+  color: var(--blue-button);
+}
+
+.hero-timer .timer-digits span {
+  font-size: calc(40 * var(--unit));
+  font-weight: 800;
+  line-height: 1;
+  text-align: center;
+  color: var(--ink);
+  translate: 0 calc(-4 * var(--unit));
+}
+
+/* ---------- Компьютер: левая колонка оффера ---------- */
+@media (min-width: 1001px) {
+  .hero-offer {
+    width: calc(560 * var(--unit));
+    top: calc(132 * var(--unit));
+    gap: calc(18 * var(--unit));
+  }
+
+  .hero-offer h1 {
+    font-size: calc(118 * var(--unit));
+  }
+
+  .hero-offer .hero-lead {
+    font-size: max(16px, calc(22 * var(--unit)));
+    width: calc(470 * var(--unit));
+  }
+
+  .hero-buy {
+    gap: calc(12 * var(--unit));
+  }
+
+  .hero-buy-price {
+    font-size: calc(54 * var(--unit));
+  }
+
+  .hero-timer .timer-digits i {
+    height: calc(68 * var(--unit));
+    font-size: calc(54 * var(--unit));
+    line-height: calc(67 * var(--unit));
+  }
+
+  /* окна ниже 900px: --unit задаётся высотой, фиксированные px не жмутся.
+     Тиры страхуют, чтобы цена и таймер оставались над сгибом. */
+  @media (max-height: 900px) {
+    .hero-offer {
+      top: calc(122 * var(--unit));
+      gap: calc(14 * var(--unit));
+    }
+    .hero-offer h1 { font-size: calc(104 * var(--unit)); }
+    .hero-cta { min-height: calc(76 * var(--unit)); }
+    .hero-buy-price { font-size: calc(48 * var(--unit)); }
+    .hero-timer .timer-digits i {
+      height: calc(60 * var(--unit));
+      font-size: calc(48 * var(--unit));
+      line-height: calc(59 * var(--unit));
+    }
+  }
+
+  @media (max-height: 820px) {
+    .hero-offer {
+      top: calc(116 * var(--unit));
+      gap: calc(11 * var(--unit));
+    }
+    .hero-offer h1 { font-size: calc(92 * var(--unit)); }
+    .hero-offer .hero-lead { font-size: max(15px, calc(20 * var(--unit))); }
+    .hero-cta {
+      min-height: calc(68 * var(--unit));
+      font-size: max(16px, calc(23 * var(--unit)));
+    }
+    .hero-buy-price {
+      font-size: calc(42 * var(--unit));
+      padding: calc(6 * var(--unit)) calc(14 * var(--unit)) calc(8 * var(--unit));
+    }
+    .hero-buy-price s { font-size: calc(23 * var(--unit)); }
+    .hero-timer .timer-digits i {
+      height: calc(54 * var(--unit));
+      font-size: calc(43 * var(--unit));
+      line-height: calc(53 * var(--unit));
+    }
+  }
+}
+
+/* ---------- Телефон и планшет: одна колонка по макету ----------
+   Порядок: подпись сверху -> коллаж с роботом -> заголовок поверх него
+   -> дескриптор -> кнопка -> цена -> таймер. */
+@media (max-width: 1000px) {
+
+  /* в шапке остаётся только подпись по центру: логотип и иконки прячем */
+  .hero-nav {
+    display: none;
+  }
+
+  .hero-course {
+    display: block;
+    order: -1;
+    margin: 0;
+    font-size: calc(15 * var(--unit));
+    font-weight: 600;
+    line-height: 1.32;
+    text-align: center;
+    letter-spacing: -0.01em;
+    z-index: 4;
+  }
+
+  .hero-course .pixel-logo {
+    --logo-pixel: calc(1.2 * var(--unit));
+    display: inline-block;
+    vertical-align: baseline;
+    margin: 0 0 0 calc(1 * var(--unit));
+  }
+
+  .hero-stage {
+    display: flex;
+    flex-direction: column;
+    width: calc(390 * var(--unit));
+    height: auto;
+    min-height: min(100svh, calc(820 * var(--unit)));
+    padding: calc(14 * var(--unit)) calc(20 * var(--unit)) calc(16 * var(--unit));
+    margin: 0 auto;
+    box-sizing: border-box;
+  }
+
+  .hero-stage > * {
+    position: relative;
+    inset: auto;
+  }
+
+  .hero-calendar {
+    position: absolute;
+    inset: 0;
+  }
+
+  /* коллаж — отдельный контейнер, заголовок ложится на него сверху */
+  .hero-art {
+    display: block;
+    position: relative;
+    order: 0;
+    flex: 1 1 0;
+    min-height: calc(150 * var(--unit));
+    max-height: calc(232 * var(--unit));
+    margin: calc(4 * var(--unit)) 0 calc(-104 * var(--unit));
+    container-type: size;
+  }
+
+  .hero-art > * {
+    position: absolute;
+    --a: min(1cqh, 2.62 * var(--unit));
+  }
+
+  .hero-window {
+    left: calc(50% - 40 * var(--a));
+    top: calc(100cqh - 100 * var(--a));
+    width: calc(80 * var(--a));
+    height: calc(100 * var(--a));
+    border-radius: 18px;
+  }
+
+  .hero-robot {
+    left: calc(50% - 57 * var(--a));
+    top: calc(100cqh - 82 * var(--a));
+    width: calc(114 * var(--a));
+    scale: -1 1;
+  }
+
+  .hero .selection {
+    left: calc(50% - 39 * var(--a));
+    top: calc(100cqh - 87 * var(--a));
+    width: calc(78 * var(--a));
+    height: calc(72 * var(--a));
+  }
+
+  .hero .ai-badge {
+    left: calc(50% + 32 * var(--a));
+    top: calc(100cqh - 101 * var(--a));
+    width: calc(27 * var(--a));
+  }
+
+  .hero .folder {
+    left: calc(50% - 59 * var(--a));
+    top: calc(100cqh - 94 * var(--a));
+    width: calc(27 * var(--a));
+  }
+
+  .hero .laptop,
+  .hero-pill,
+  .hero-nav-tag {
+    display: none;
+  }
+
+  .hero-offer {
+    position: static;
+    order: 1;
+    width: auto;
+    margin: 0;
+    gap: 0;
+    text-align: center;
+  }
+
+  .hero-offer h1 {
+    font-size: calc(76 * var(--unit));
+    line-height: 0.88;
+    letter-spacing: -0.068em;
+    text-align: left;
+    white-space: nowrap;
+    position: relative;
+    z-index: 6;
+  }
+
+  .hero-offer .hero-lead {
+    font-size: calc(17 * var(--unit));
+    line-height: 1.34;
+    letter-spacing: -0.022em;
+    text-align: right;
+    text-wrap: pretty;
+    padding: calc(62 * var(--unit)) 0 calc(14 * var(--unit));
+    margin: 0;
+    border: 0;
+  }
+
+  /* объёмная серая подложка под кнопкой-ценой-таймером, как в макете */
+  .hero-buy {
+    margin: 0 calc(-10 * var(--unit));
+    padding: calc(11 * var(--unit)) calc(10 * var(--unit)) calc(14 * var(--unit));
+    border-radius: calc(24 * var(--unit));
+    background: linear-gradient(#c9d2dd, #a3b0bf);
+    box-shadow:
+      0 calc(7 * var(--unit)) 0 #8593a4,
+      0 calc(22 * var(--unit)) calc(30 * var(--unit)) rgba(20, 40, 70, 0.32),
+      inset 0 2px 0 rgba(255, 255, 255, 0.7);
+    gap: calc(15 * var(--unit));
+  }
+
+  .hero-cta {
+    min-height: calc(78 * var(--unit));
+    font-size: calc(28 * var(--unit));
+    font-weight: 800;
+    letter-spacing: -0.04em;
+    border-radius: calc(16 * var(--unit));
+    box-shadow:
+      inset 0 2px 1px rgba(255, 255, 255, 0.55),
+      0 calc(7 * var(--unit)) 0 #0a3fa8,
+      0 calc(12 * var(--unit)) calc(24 * var(--unit)) rgba(0, 72, 255, 0.6);
+  }
+
+  .hero {
+    height: auto;
+    min-height: 0;
+    padding-bottom: 0;
+    overflow: clip visible;
+  }
+
+  /* время вышло: таймера нет, экран становится короче */
+  .hero-stage:has(.hero-timer[hidden]) {
+    min-height: 0;
+  }
+
+  .hero-stage:has(.hero-timer[hidden]) .hero-art {
+    flex: none;
+    height: calc(262 * var(--unit));
+  }
+}
+
+/* невысокие телефоны: панель компактнее, робот остаётся заметным */
+@media (max-width: 1000px) and (max-height: 740px) {
+  .hero-stage {
+    min-height: min(100svh, calc(760 * var(--unit)));
+  }
+
+  .hero-offer h1 {
+    font-size: calc(68 * var(--unit));
+  }
+
+  .hero-offer .hero-lead {
+    font-size: calc(15 * var(--unit));
+    padding: calc(52 * var(--unit)) 0 calc(10 * var(--unit));
+  }
+
+  .hero-buy {
+    gap: calc(11 * var(--unit));
+    padding-bottom: calc(11 * var(--unit));
+  }
+
+  .hero-cta {
+    min-height: calc(66 * var(--unit));
+    font-size: calc(24 * var(--unit));
+  }
+
+  .hero-buy-price {
+    font-size: calc(40 * var(--unit));
+    padding: calc(5 * var(--unit)) calc(14 * var(--unit)) calc(7 * var(--unit));
+  }
+
+  .hero-buy-price s {
+    font-size: calc(22 * var(--unit));
+  }
+
+  .hero-timer .timer-digits i {
+    height: calc(62 * var(--unit));
+    font-size: calc(52 * var(--unit));
+    line-height: calc(61 * var(--unit));
+  }
 }
