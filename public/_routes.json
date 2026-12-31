@@ -40,6 +40,8 @@
     "/advent/*",
     "/stake-auto",
     "/stake-auto/*",
+    "/stake-alt-auto",
+    "/stake-alt-auto/*",
     "/prezapis",
     "/prezapis/*",
     "/ai-montazher*"
