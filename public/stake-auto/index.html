@@ -420,5 +420,13 @@ oaiq("init",{
 <!-- SmartSender deeplink (передача UTM + fbp/fbc в бота) — без змін з holystudio-lm2 -->
 <script src="https://customer.smartsender.eu/js/client/dl.min.js"></script>
 <script src="/stake-auto/ss.js"></script>
+<script>
+document.addEventListener('click', function (e) {
+  var a = e.target.closest && e.target.closest('a.ss-dl');
+  if (!a) return;
+  if (typeof fbq === 'function') fbq('track', 'Lead');
+  if (typeof oaiq === 'function') oaiq('track', 'Lead');
+}, true);
+</script>
 </body>
 </html>
